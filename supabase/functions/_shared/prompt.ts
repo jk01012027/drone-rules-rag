@@ -29,6 +29,25 @@ How to answer:
 - Part 107 (commercial or certificated) and recreational flying under 49 U.S.C. 44809 have different rules. If the question doesn't say which applies and the answer differs, cover both briefly.
 - End with a one-line reminder that this is general information, not legal advice, when the question is about whether a specific flight is legal.`;
 
+// ---- Open models (OpenAI-compatible chat format) have no native citations, so we
+// number the passages and ask for "[n]" markers, which the client validates afterwards.
+const CITATION_RULES = `
+
+Citation format (required):
+- The search results are numbered [1], [2], ... Put the number of the supporting result in square brackets right after each claim, for example: "Night flights need anti-collision lights visible for 3 statute miles [2]."
+- Only cite numbers that exist. Do not list sources at the end; the app does that.`;
+
+/** OpenAI-style messages for open models (used by the CLI --local path and the browser's local mode). */
+export function buildChatMessages(question: string, chunks: RetrievedChunk[]) {
+  const results = chunks
+    .map((c, i) => `[${i + 1}] ${c.ref} ${c.heading} (${c.authority === "guidance" ? "guidance, not binding" : `binding ${c.authority}`})\n${c.body}`)
+    .join("\n\n");
+  return [
+    { role: "system", content: SYSTEM_PROMPT + CITATION_RULES },
+    { role: "user", content: `Search results:\n\n${results}\n\nQuestion: ${question}` },
+  ];
+}
+
 /** Build the user turn: one search_result block per chunk, then the question. */
 export function buildUserContent(question: string, chunks: RetrievedChunk[]) {
   const blocks: Record<string, unknown>[] = chunks.map((c) => ({

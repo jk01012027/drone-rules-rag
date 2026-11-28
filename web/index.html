@@ -9,31 +9,56 @@
   :root {
     --bg: #f6f7f9; --panel: #fff; --ink: #14171c; --muted: #5b6573; --line: #e3e6ea;
     --accent: #1f5fd1; --accent-soft: #e8f0fd; --bind: #0f7a4a; --bind-soft: #e5f4ec; --guide: #8a5a00; --guide-soft: #fbf1dc;
+    --bad: #c62828; --bad-soft: #fdecea;
     --radius: 10px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #0f1216; --panel: #171b21; --ink: #e8ebef; --muted: #9aa4b2; --line: #2a3038;
-      --accent: #7aa7ff; --accent-soft: #1b2a45; --bind: #5fd29a; --bind-soft: #12301f; --guide: #f0c060; --guide-soft: #33280f; }
+      --accent: #7aa7ff; --accent-soft: #1b2a45; --bind: #5fd29a; --bind-soft: #12301f; --guide: #f0c060; --guide-soft: #33280f;
+      --bad: #ff8a80; --bad-soft: #3a1714; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
   main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
   header h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
   header p { margin: 0; color: var(--muted); }
-  form { display: flex; gap: 8px; margin: 24px 0 10px; }
-  input[type=text] { flex: 1; padding: 12px 14px; font: inherit; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); }
-  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  form { display: flex; gap: 8px; margin: 20px 0 10px; }
+  input[type=text] { flex: 1; padding: 12px 14px; font: inherit; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); min-width: 0; }
+  input[type=text]:focus, .settings input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   button { padding: 12px 18px; font: inherit; font-weight: 600; border: 0; border-radius: var(--radius); background: var(--accent); color: #fff; cursor: pointer; }
   button:disabled { opacity: .55; cursor: progress; }
   .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
   .examples button { background: var(--panel); color: var(--ink); border: 1px solid var(--line); font-weight: 400; font-size: 14px; padding: 6px 10px; }
   .examples button:hover { border-color: var(--accent); }
+
+  /* engine switch */
+  .engine { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; font-size: 14px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); padding: 3px; }
+  .seg label { padding: 6px 12px; border-radius: 999px; cursor: pointer; color: var(--muted); user-select: none; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg input:checked + span { color: #fff; }
+  .seg label:has(input:checked) { background: var(--accent); color: #fff; }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .status { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .dot.ok { background: var(--bind); } .dot.off { background: var(--bad); }
+  .engine details { flex-basis: 100%; }
+  .engine summary { cursor: pointer; color: var(--muted); width: max-content; }
+  .settings { display: grid; grid-template-columns: max-content 1fr; gap: 8px 10px; align-items: center; margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+  .settings input { font: inherit; font-family: var(--mono); font-size: 13px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+  .settings .full { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+  .settings code, .help code { font-family: var(--mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px; }
+
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
   .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
   #answer p { margin: 0 0 .7em; } #answer ul { margin: 0 0 .7em; padding-left: 1.3em; }
   #answer:empty::before { content: "Ask a question to get a cited answer."; color: var(--muted); }
-  sup.cite a { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 6px; text-decoration: none; margin-left: 2px; }
+  sup.cite a, sup.cite span { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 6px; text-decoration: none; margin-left: 2px; }
+  sup.cite.bad span { color: var(--bad); background: var(--bad-soft); }
   .meta { font-size: 13px; color: var(--muted); margin-top: 8px; font-family: var(--mono); }
+  .warn { font-size: 13px; color: var(--bad); margin-top: 6px; }
+  .help { font-size: 14px; color: var(--muted); border-left: 3px solid var(--bad); padding: 4px 0 4px 12px; margin-top: 8px; }
+  .help ol { margin: 6px 0 0; padding-left: 1.2em; }
   .src { border-top: 1px solid var(--line); padding: 10px 0; }
   .src:first-of-type { border-top: 0; padding-top: 0; }
   .src summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
@@ -51,9 +76,9 @@
   .pipeline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
   .pipeline span { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
   .pipeline i { font-style: normal; opacity: .6; }
-  .error { color: #c62828; }
+  .error { color: var(--bad); }
   footer { font-size: 13px; color: var(--muted); margin-top: 28px; }
-  footer a { color: var(--accent); }
+  footer a, .card a { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -62,6 +87,23 @@
     <h1>Drone Rules Assistant</h1>
     <p>Ask about U.S. FAA small-drone rules. Answers are generated only from the regulations below, and every claim links to its source.</p>
   </header>
+
+  <div class="engine" role="group" aria-label="Answer engine">
+    <span>Answer engine</span>
+    <div class="seg">
+      <label><input type="radio" name="engine" value="cloud"><span>Claude (cloud)</span></label>
+      <label><input type="radio" name="engine" value="local"><span>Local model (this PC)</span></label>
+    </div>
+    <span class="status" id="localStatus"><span class="dot" id="localDot"></span><span id="localText">checking for a local model…</span></span>
+    <details id="settingsBox">
+      <summary>Local model settings</summary>
+      <div class="settings">
+        <label for="localUrl">Endpoint</label><input id="localUrl" type="text" spellcheck="false">
+        <label for="localModel">Model</label><input id="localModel" type="text" spellcheck="false">
+        <div class="full">Any OpenAI-compatible server works: Ollama (default), LM Studio, vLLM. Search still runs in the cloud; your browser sends the retrieved passages straight to the model on this computer, so answers cost $0. Allow this site in Ollama with <code>OLLAMA_ORIGINS=https://jk01012027.github.io</code>.</div>
+      </div>
+    </details>
+  </div>
 
   <form id="f">
     <input id="q" type="text" maxlength="500" autocomplete="off" placeholder="e.g. Can I fly over people at a wedding?" aria-label="Your question" required>
@@ -72,6 +114,7 @@
   <section class="card">
     <h2>Answer</h2>
     <div id="answer" aria-live="polite"></div>
+    <div id="warnings"></div>
     <div class="meta" id="meta"></div>
   </section>
 
@@ -85,9 +128,9 @@
     <div class="pipeline">
       <span>question</span><i>→</i><span>thesaurus expansion</span><i>→</i>
       <span>keyword search (Postgres FTS)</span><i>+</i><span>vector search (gte-small, pgvector)</span><i>→</i>
-      <span>weighted rank fusion</span><i>→</i><span>≥3 binding rules guaranteed</span><i>→</i><span>Claude with native citations</span>
+      <span>weighted rank fusion</span><i>→</i><span>≥3 binding rules guaranteed</span><i>→</i><span>Claude with native citations <b>or</b> a local model with checked [n] citations</span>
     </div>
-    <p class="meta" style="font-family:inherit">Indexed: 14 CFR Parts 107, 89, 48 (eCFR), 49 U.S.C. § 44809, FAA AC 107-2A. “kw / vec” shows the rank each search method gave a passage.</p>
+    <p class="meta" style="font-family:inherit">Indexed: 14 CFR Parts 107, 89, 48 (eCFR), 49 U.S.C. § 44809, FAA AC 107-2A. “kw / vec” shows the rank each search method gave a passage. Local-model citations are written by the model and checked for invalid numbers, but a valid number on the wrong claim can't be detected automatically, so open the source to verify.</p>
   </section>
 
   <footer>
@@ -99,6 +142,7 @@
 <script>
 // ---- configuration (public values only: the endpoint is rate-limited server-side)
 const API_URL = "https://huskvceitxdqwgcieyok.supabase.co/functions/v1/ask";
+const LOCAL_DEFAULTS = { url: "http://localhost:11434/v1", model: "drone-qwen" };
 document.getElementById("repo").href = "https://github.com/jk01012027/drone-rules-rag";
 
 const EXAMPLES = [
@@ -110,7 +154,7 @@ const EXAMPLES = [
   "How often is recurrent training required?",
 ];
 const $ = (id) => document.getElementById(id);
-const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 for (const ex of EXAMPLES) {
   const b = document.createElement("button");
@@ -119,16 +163,61 @@ for (const ex of EXAMPLES) {
   $("examples").appendChild(b);
 }
 
-// The answer arrives as a sequence of text blocks; some carry citations.
+// ---------------------------------------------------------------- engine selection
+const store = {
+  get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+$("localUrl").value = store.get("localUrl", LOCAL_DEFAULTS.url);
+$("localModel").value = store.get("localModel", LOCAL_DEFAULTS.model);
+const localCfg = () => ({ url: $("localUrl").value.trim().replace(/\/$/, ""), model: $("localModel").value.trim() });
+const engine = () => document.querySelector('input[name="engine"]:checked')?.value ?? "cloud";
+function setEngine(v) { document.querySelector(`input[name="engine"][value="${v}"]`).checked = true; }
+
+let localReady = false;
+async function probeLocal() {
+  const { url, model } = localCfg();
+  $("localDot").className = "dot"; $("localText").textContent = "checking for a local model…";
+  try {
+    const res = await fetch(`${url}/models`, { signal: AbortSignal.timeout(2500) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const ids = ((await res.json()).data ?? []).map((m) => m.id);
+    const found = ids.some((id) => id === model || id === `${model}:latest`);
+    localReady = found;
+    $("localDot").className = found ? "dot ok" : "dot off";
+    $("localText").textContent = found ? `local model ready: ${model}` : `server found, but no model "${model}" (have: ${ids.slice(0, 3).join(", ") || "none"})`;
+  } catch {
+    localReady = false;
+    $("localDot").className = "dot off";
+    $("localText").textContent = "no local model detected";
+  }
+  return localReady;
+}
+for (const id of ["localUrl", "localModel"]) $(id).addEventListener("change", () => { store.set(id, $(id).value.trim()); probeLocal(); });
+document.querySelectorAll('input[name="engine"]').forEach((r) => r.addEventListener("change", () => store.set("engine", engine())));
+
+// Default: the user's last choice; otherwise local if one is running, else cloud.
+setEngine(store.get("engine", "cloud"));
+probeLocal().then((ok) => { if (!store.get("engine", null) && ok) setEngine("local"); });
+
+// ---------------------------------------------------------------- rendering
+// Answer = sequence of text segments. Claude segments carry native citations (Set of n);
+// local-model text carries inline "[n]" markers that we turn into links here.
 let segments = []; // [{ text, cites: Set<n> }]
 let sources = [];
+let inlineCites = false; // true for local-model answers
+
+function citeSup(n) {
+  if (n >= 1 && n <= sources.length) return `<sup class="cite"><a href="#src-${n}" title="${esc(sources[n - 1].ref)}">${n}</a></sup>`;
+  return `<sup class="cite bad"><span title="This number doesn't match any retrieved source">${n}?</span></sup>`;
+}
 
 function renderAnswer() {
   // Escape first, then apply a tiny safe markdown subset (bold, bullets, paragraphs).
   let html = segments.map((s) => {
     let t = esc(s.text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-    const sups = [...s.cites].sort((a, b) => a - b).map((n) => `<sup class="cite"><a href="#src-${n}" title="${esc(sources[n - 1]?.ref ?? "")}">${n}</a></sup>`).join("");
-    return t + sups;
+    if (inlineCites) t = t.replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (_, nums) => nums.split(",").map((x) => citeSup(Number(x.trim()))).join(""));
+    return t + [...s.cites].sort((a, b) => a - b).map(citeSup).join("");
   }).join("");
   html = html.split(/\n{2,}/).map((para) => {
     const lines = para.split("\n");
@@ -139,6 +228,8 @@ function renderAnswer() {
   }).join("");
   $("answer").innerHTML = html;
 }
+
+function markCited(n) { document.getElementById(`src-${n}`)?.classList.add("cited"); }
 
 function renderSources() {
   $("sourcesCard").hidden = !sources.length;
@@ -153,34 +244,49 @@ function renderSources() {
   }).join("");
 }
 
+// Minimal Server-Sent Events reader for a fetch() response body.
+async function readSSE(res, onEvent) {
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += value.replace(/\r\n/g, "\n");
+    let i;
+    while ((i = buf.indexOf("\n\n")) >= 0) {
+      const raw = buf.slice(0, i); buf = buf.slice(i + 2);
+      const ev = raw.match(/^event: ?(.*)$/m)?.[1] ?? "message";
+      const data = raw.match(/^data: ?(.*)$/m)?.[1];
+      if (data !== undefined) onEvent(ev, data);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- asking
 async function ask(question) {
   question = question.trim();
   if (!question) return;
+  const mode = engine();
   $("go").disabled = true;
-  segments = []; sources = [];
-  $("answer").innerHTML = ""; $("meta").textContent = "searching…"; renderSources();
+  segments = []; sources = []; inlineCites = mode === "local";
+  $("answer").innerHTML = ""; $("warnings").innerHTML = ""; $("meta").textContent = "searching…"; renderSources();
   const t0 = performance.now();
+  let localPrompt = null;
   try {
-    const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
+    // 1) Retrieval always runs in the cloud. In local mode we ask for the prompt
+    //    instead of a generated answer (generate: false).
+    const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, generate: mode !== "local" }) });
     if (!res.ok || !res.body) {
       const err = await res.json().catch(() => ({}));
       throw new Error(err.error || `HTTP ${res.status}`);
     }
-    // Parse Server-Sent Events from the streamed response body.
-    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-    let buf = "";
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buf += value;
-      let i;
-      while ((i = buf.indexOf("\n\n")) >= 0) {
-        const raw = buf.slice(0, i); buf = buf.slice(i + 2);
-        const ev = raw.match(/^event: (.*)$/m)?.[1];
-        const data = JSON.parse(raw.match(/^data: (.*)$/m)?.[1] ?? "null");
-        handle(ev, data, t0);
-      }
-    }
+    await readSSE(res, (ev, data) => {
+      const d = JSON.parse(data);
+      if (ev === "prompt") localPrompt = d.messages;
+      else handleCloud(ev, d, t0, mode);
+    });
+    // 2) Local mode: the browser streams the answer from the model on this computer.
+    if (mode === "local" && localPrompt) await generateLocally(localPrompt, t0);
   } catch (e) {
     $("answer").innerHTML = `<p class="error">${esc(e.message)}</p>`;
     $("meta").textContent = "";
@@ -189,25 +295,88 @@ async function ask(question) {
   }
 }
 
-function handle(ev, d, t0) {
+function handleCloud(ev, d, t0, mode) {
   if (ev === "sources") {
     sources = d; renderSources();
-    $("meta").textContent = `retrieved ${d.length} passages in ${Math.round(performance.now() - t0)} ms · generating…`;
+    $("meta").textContent = `retrieved ${d.length} passages in ${Math.round(performance.now() - t0)} ms · generating ${mode === "local" ? "on this PC" : "in the cloud"}…`;
   } else if (ev === "text") {
     segments[d.block] ??= { text: "", cites: new Set() };
     segments[d.block].text += d.text; renderAnswer();
   } else if (ev === "citation") {
     segments[d.block] ??= { text: "", cites: new Set() };
     const n = d.citation.search_result_index + 1;   // index into the sources we sent
-    segments[d.block].cites.add(n);
-    document.getElementById(`src-${n}`)?.classList.add("cited");
+    segments[d.block].cites.add(n); markCited(n);
     renderAnswer();
-  } else if (ev === "done") {
+  } else if (ev === "done" && mode !== "local") {
     const u = d.usage || {};
     $("meta").textContent = `${(d.latencyMs / 1000).toFixed(1)} s` + (d.model ? ` · ${d.model} · ${u.input_tokens ?? "?"} in / ${u.output_tokens ?? "?"} out tokens` : " · retrieval only");
   } else if (ev === "error") {
     $("answer").insertAdjacentHTML("beforeend", `<p class="error">${esc(d.message)}</p>`);
   }
+}
+
+async function generateLocally(messages, t0) {
+  const { url, model } = localCfg();
+  segments = [{ text: "", cites: new Set() }];
+  let res;
+  try {
+    res = await fetch(`${url}/chat/completions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      // reasoning_effort "none": skip the model's hidden "thinking" — on consumer
+      // hardware it multiplies latency and rarely helps passage-grounded answers.
+      body: JSON.stringify({ model, messages, stream: true, max_tokens: 1500, reasoning_effort: "none", stream_options: { include_usage: true } }),
+    });
+  } catch {
+    showLocalHelp(url);
+    return;
+  }
+  if (!res.ok || !res.body) throw new Error(`Local model error: HTTP ${res.status} ${await res.text().catch(() => "")}`.trim());
+
+  const tGen = performance.now();
+  let first = 0, usage = {}, inThink = false;
+  await readSSE(res, (_ev, data) => {
+    if (data === "[DONE]") return;
+    const j = JSON.parse(data);
+    if (j.usage) usage = j.usage;
+    let delta = j.choices?.[0]?.delta?.content ?? "";
+    if (!delta) return;
+    // Some models still emit <think>…</think> inline; never show it.
+    if (delta.includes("<think>")) { inThink = true; delta = delta.split("<think>")[0]; }
+    if (inThink) { if (!delta.includes("</think>")) return; inThink = false; delta = delta.split("</think>").pop(); }
+    first ||= performance.now();
+    segments[0].text += delta;
+    renderAnswer();
+  });
+
+  // Validate prompted citations: mark cited sources, flag invented numbers / none at all.
+  const nums = [...segments[0].text.matchAll(/\[(\d+(?:\s*,\s*\d+)*)\]/g)].flatMap((m) => m[1].split(",").map((x) => Number(x.trim())));
+  const valid = [...new Set(nums.filter((n) => n >= 1 && n <= sources.length))];
+  const invalid = [...new Set(nums.filter((n) => n < 1 || n > sources.length))];
+  valid.forEach(markCited);
+  const warns = [];
+  if (invalid.length) warns.push(`The model cited source number(s) ${invalid.join(", ")}, which don't exist. Treat those claims with suspicion.`);
+  if (!nums.length) warns.push("No citations: fine if the model said it couldn't find the answer; otherwise treat the answer as unverified.");
+  $("warnings").innerHTML = warns.map((w) => `<div class="warn">⚠ ${esc(w)}</div>`).join("");
+
+  const total = (performance.now() - t0) / 1000;
+  const out = usage.completion_tokens;
+  const tps = out && first ? (out / ((performance.now() - first) / 1000)).toFixed(0) : "?";
+  $("meta").textContent = `${total.toFixed(1)} s · ${model} on this PC · ${usage.prompt_tokens ?? "?"} in / ${out ?? "?"} out tokens · ${tps} tok/s · $0` +
+    ` · first token ${((first - tGen) / 1000).toFixed(1)} s`;
+}
+
+function showLocalHelp(url) {
+  probeLocal();
+  $("answer").innerHTML = `<p class="error">Couldn't reach a local model at ${esc(url)}.</p>
+    <div class="help">The sources below were still retrieved. To get answers generated on this computer:
+      <ol>
+        <li>Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> and create the model: <code>ollama pull qwen3:8b</code>, then <code>ollama create drone-qwen -f ollama/Modelfile</code> (from the repo).</li>
+        <li>Allow this website to call it: set the environment variable <code>OLLAMA_ORIGINS=${esc(location.origin)}</code>, then quit and reopen Ollama.</li>
+        <li>If your browser asks to let this site access devices on your local network, allow it.</li>
+      </ol>
+      Or switch the answer engine to Claude (cloud).</div>`;
+  $("meta").textContent = "";
 }
 
 $("f").addEventListener("submit", (e) => { e.preventDefault(); ask($("q").value); });

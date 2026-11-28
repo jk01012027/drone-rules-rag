@@ -10,7 +10,7 @@
 // and then VALIDATE the citations ourselves (does [n] exist? did it cite anything?).
 // That's "prompted citations" — cheaper and portable, but weaker: a model can cite the
 // wrong passage and we can only catch out-of-range numbers, not wrong-but-valid ones.
-import { SYSTEM_PROMPT, type RetrievedChunk } from "../supabase/functions/_shared/prompt.ts";
+import { buildChatMessages } from "../supabase/functions/_shared/prompt.ts";
 
 export interface OpenAICompatConfig {
   baseUrl: string;
@@ -30,21 +30,9 @@ export function configFromEnv(): OpenAICompatConfig {
   };
 }
 
-const CITATION_RULES = `
-
-Citation format (required):
-- The search results are numbered [1], [2], ... Put the number of the supporting result in square brackets right after each claim, for example: "Night flights need anti-collision lights visible for 3 statute miles [2]."
-- Only cite numbers that exist. Do not list sources at the end; the app does that.`;
-
-export function buildMessages(question: string, chunks: RetrievedChunk[]) {
-  const results = chunks
-    .map((c, i) => `[${i + 1}] ${c.ref} ${c.heading} (${c.authority === "guidance" ? "guidance, not binding" : `binding ${c.authority}`})\n${c.body}`)
-    .join("\n\n");
-  return [
-    { role: "system", content: SYSTEM_PROMPT + CITATION_RULES },
-    { role: "user", content: `Search results:\n\n${results}\n\nQuestion: ${question}` },
-  ];
-}
+// The prompt lives in supabase/functions/_shared/prompt.ts so the CLI, the Edge Function
+// and the browser's local mode all send byte-identical prompts.
+export const buildMessages = buildChatMessages;
 
 /** Streams the answer; calls onToken for each visible text delta. Returns the full text. */
 export async function generate(cfg: OpenAICompatConfig, messages: { role: string; content: string }[], onToken: (t: string) => void) {

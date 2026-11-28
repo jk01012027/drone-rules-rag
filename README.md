@@ -72,6 +72,8 @@ npm run ask:local -- "Can I fly at night?"
 | DeepSeek-V4-Pro on your own GPUs (vLLM/SGLang) | `http://<server>:8000/v1` | `deepseek-ai/DeepSeek-V4-Pro` | – |
 | DeepSeek-V4-Pro via OpenRouter | `https://openrouter.ai/api/v1` | `deepseek/deepseek-v4-pro` | your key |
 
+**On the website:** switch *Answer engine* to **Local model (this PC)**. Search still runs in Supabase (`generate: false` returns the sources plus the ready-made prompt), and your browser streams the answer from Ollama on `localhost`, so it costs $0. Ollama only accepts web pages it trusts, so allow the site once: set the user environment variable `OLLAMA_ORIGINS=https://jk01012027.github.io` (or your own Pages origin) and restart Ollama. Other websites still get `403`. Chrome may also ask whether the site can access devices on your local network; allow it.
+
 DeepSeek-V4-Pro has 1.6T parameters (an 865 GB download), so it needs a multi-GPU server and can't run on a desktop PC. An 8B model runs on an ordinary PC. If `ollama pull` fails behind a VPN in fake-IP mode, see the workaround in [ollama/Modelfile](ollama/Modelfile). Open models have no native citation feature, so this path asks for `[n]` citations in the prompt and then **validates** them (flagging invented numbers or uncited answers). That catches fewer errors than Claude's native citations.
 
 ## Deploying your own copy

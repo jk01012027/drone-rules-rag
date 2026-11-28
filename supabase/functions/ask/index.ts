@@ -1,6 +1,8 @@
-// Supabase Edge Function: POST /functions/v1/ask  { "question": "..." }
+// Supabase Edge Function: POST /functions/v1/ask  { "question": "...", "generate": true }
 // Streams Server-Sent Events back to the browser:
 //   event: sources   data: [{n, id, ref, heading, authority, url, kwRank, denseRank, score}]
+//   event: prompt    data: {"messages": [...]}   (only with "generate": false — the browser
+//                    then sends these OpenAI-format messages to a local model, e.g. Ollama)
 //   event: text      data: {"block": 0, "text": "..."}         (answer tokens)
 //   event: citation  data: {"block": 0, "citation": {...}}      (attached to a text block)
 //   event: done      data: {"latencyMs": ..., "usage": {...}}
@@ -13,7 +15,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import Anthropic from "npm:@anthropic-ai/sdk@1.14.0";
 import { expandQuery } from "../_shared/expand.ts";
-import { SYSTEM_PROMPT, buildUserContent, type RetrievedChunk } from "../_shared/prompt.ts";
+import { SYSTEM_PROMPT, buildChatMessages, buildUserContent, type RetrievedChunk } from "../_shared/prompt.ts";
 
 const MODEL = "claude-opus-5-5";
 const TOP_K = 8;
@@ -63,8 +65,11 @@ Deno.serve(async (req) => {
 
   const t0 = Date.now();
   let question = "";
+  let generate = true; // false = retrieval only; the client generates (local model)
   try {
-    question = String((await req.json()).question ?? "").trim();
+    const body = await req.json();
+    question = String(body.question ?? "").trim();
+    generate = body.generate !== false;
   } catch {
     /* fallthrough */
   }
@@ -112,7 +117,11 @@ Deno.serve(async (req) => {
         hits.map((h, i) => ({ n: i + 1, id: h.id, ref: h.ref, heading: h.heading, authority: h.authority, url: h.url, body: h.body, kwRank: h.kw_rank, denseRank: h.dense_rank, score: h.score })),
       );
       try {
-        if (!anthropic) {
+        if (!generate) {
+          // Client-side generation: hand over the exact prompt the CLI's --local mode uses.
+          status = "client_generation";
+          send("prompt", { messages: buildChatMessages(question, chunks) });
+        } else if (!anthropic) {
           status = "no_llm_key";
           send("text", { block: 0, text: "Retrieval-only mode: the server has no ANTHROPIC_API_KEY configured yet, so here are the most relevant passages without a generated answer. Expand the sources below." });
         } else {
@@ -146,12 +155,13 @@ Deno.serve(async (req) => {
         send("error", { message: err instanceof Anthropic.APIError ? `LLM error (${err.status})` : "unexpected error" });
       }
       const latencyMs = Date.now() - t0;
-      send("done", { latencyMs, usage, model: anthropic ? MODEL : null });
+      const usedModel = generate && anthropic ? MODEL : null;
+      send("done", { latencyMs, usage, model: usedModel });
       controller.close();
       // Observability: log after responding (doesn't add user-visible latency).
       await supabase.from("ask_log").insert({
         ip_hash: ipHash, question, retrieved: hits.map((h) => h.id), latency_ms: latencyMs,
-        model: anthropic ? MODEL : null, input_tokens: usage.input_tokens ?? null, output_tokens: usage.output_tokens ?? null, status,
+        model: usedModel, input_tokens: usage.input_tokens ?? null, output_tokens: usage.output_tokens ?? null, status,
       });
     },
   });

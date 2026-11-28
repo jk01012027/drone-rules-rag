@@ -1,0 +1,21 @@
+# Local model for the RAG demo:
+#   ollama pull qwen3:8b
+#   ollama create drone-qwen -f ollama/Modelfile
+#
+# Behind a VPN/proxy in "fake-IP" mode (Clash/mihomo TUN etc.), `ollama pull` fails with
+# "redirect target not allowed ... resolves to non-public 198.18.x.x". Workaround:
+# download the official GGUF with curl and point FROM at the file instead:
+#   curl -L -o Qwen3-8B-Q4_K_M.gguf https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf
+#   FROM C:/path/to/Qwen3-8B-Q4_K_M.gguf
+FROM qwen3:8b
+
+# Why a Modelfile? Ollama's default context window (4096 tokens) is smaller than our
+# prompt (system prompt + 8 passages ≈ 3-5k tokens). If the prompt overflows, Ollama
+# silently drops the BEGINNING, i.e. the instructions, and answers get ungrounded.
+# The OpenAI-compatible API can't set num_ctx per request, so we bake it in here.
+PARAMETER num_ctx 8192
+
+# Fairly low temperature: faithful extraction from the passages, not creativity.
+# (Qwen advises against fully greedy decoding: it can cause repetition.)
+PARAMETER temperature 0.3
+PARAMETER top_p 0.8

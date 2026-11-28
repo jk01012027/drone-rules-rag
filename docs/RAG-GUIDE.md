@@ -91,6 +91,21 @@ A "hit" means a correct *binding* passage (regulation or statute) was retrieved.
 | **Prompt caching** | Cache stable prefixes (system prompt, large shared docs) for about 90% cheaper input | Used in `contextualize.ts`; the per-query prompt is too short to cache |
 | **Refusal fallbacks** | Server-side fallback model if a safety classifier declines | ✅ `fallbacks: "default"` |
 
+**Native vs. prompted citations.** This repo has two generation paths over the *same* retrieval:
+
+| | Claude (`search_result` blocks) | Open model via OpenAI-compatible API (`--local`) |
+|---|---|---|
+| How citations work | API returns structured citations pointing at the exact passage and paragraph | Prompt asks for "[n]"; the app parses it afterwards |
+| What can go wrong | Very little: citations always point at real passages you sent | Invented numbers, missing citations, or a *valid* number on the wrong claim (undetectable without an extra check) |
+| Our defence | none needed | `validateCitations()` flags out-of-range numbers and uncited answers |
+| Cost / privacy | per-token API cost; data leaves your machine | $0 and fully offline with Ollama; quality and speed depend on model size and hardware |
+
+**Measured locally** (Qwen3-8B Q4_K_M via Ollama on an AMD RX 7600 8 GB, 100% GPU, thinking off): about 44 tokens/s, 2–3 s to first token with a 3k-token prompt, 6–8 s per full answer, $0. It answered the night-flight and Remote ID questions correctly and declined an out-of-scope question (Canadian rules) instead of inventing an answer. But it attached one claim ("avoid restricted airspace") to a passage about visual line of sight: a valid-but-wrong citation that `validateCitations()` cannot detect. That's exactly the gap native citations close.
+
+Turning thinking off matters on small hardware: with Qwen3's default thinking, a one-line answer produced 204 tokens (528 characters of hidden reasoning) instead of 12. For extraction-style RAG answers, reasoning rarely pays for its latency at this model size.
+
+Rule of thumb: for anything user-facing where trust matters, native citations (or a separate verification step: a second model checking each sentence against its cited passage) are worth paying for. For learning, prototyping and private data that must not leave the machine, a local model is fine. Keep the retrieval layer model-agnostic, as this repo does, so you can swap generators.
+
 ### 3.4 Architectures beyond the basic pipeline
 
 | Pattern | What | Use when | Avoid when |

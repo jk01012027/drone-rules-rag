@@ -13,7 +13,8 @@
     "ask": "node --env-file-if-exists=.env scripts/ask.ts",
     "upload": "node --env-file=.env scripts/upload.ts",
     "contextualize": "node --env-file-if-exists=.env scripts/contextualize.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ask:local": "node --env-file-if-exists=.env scripts/ask.ts --local"
   },
   "keywords": [],
   "author": "",

@@ -2,16 +2,21 @@
 //
 //   node --env-file=.env scripts/ask.ts "Can I fly at night?"
 //   node --env-file=.env scripts/ask.ts --retrieve-only "Can I fly at night?"
+//   node scripts/ask.ts --local "Can I fly at night?"      # free local model via Ollama
 //
 // Uses the same search config as production (src/search.ts DEFAULT_CONFIG) and the same
 // prompt (supabase/functions/_shared/prompt.ts). Generation needs ANTHROPIC_API_KEY
 // (or an `ant auth login` profile); without one it prints retrieval results only.
+// --local uses any OpenAI-compatible endpoint instead (default: Ollama on localhost,
+// model "drone-qwen"); see src/generate-openai.ts for DeepSeek / OpenRouter / vLLM.
 import Anthropic from "@anthropic-ai/sdk";
 import { SearchEngine, loadIndex, DEFAULT_CONFIG } from "../src/search.ts";
 import { SYSTEM_PROMPT, buildUserContent } from "../supabase/functions/_shared/prompt.ts";
+import { buildMessages, configFromEnv, generate, validateCitations } from "../src/generate-openai.ts";
 
 const args = process.argv.slice(2);
 const retrieveOnly = args.includes("--retrieve-only");
+const local = args.includes("--local");
 const question = args.filter((a) => !a.startsWith("--")).join(" ");
 if (!question) throw new Error('usage: node scripts/ask.ts "your question"');
 
@@ -24,6 +29,28 @@ hits.forEach((h, i) =>
 );
 if (retrieveOnly) process.exit(0);
 
+const chunks = hits.map((h) => ({ ...h.chunk, sourceTitle: h.chunk.sourceTitle }));
+
+if (local) {
+  // ---- open-model path: prompted citations, validated afterwards
+  const cfg = configFromEnv();
+  console.log(`\nAnswer (${cfg.model} @ ${cfg.baseUrl}):\n`);
+  const t0 = Date.now();
+  let first = 0;
+  const { text, usage } = await generate(cfg, buildMessages(question, chunks), (t) => {
+    first ||= Date.now();
+    process.stdout.write(t);
+  });
+  const v = validateCitations(text, chunks.length);
+  const list = v.cited.map((n) => `  [${n}] ${chunks[n - 1].ref} ${chunks[n - 1].heading}`).join("\n");
+  console.log(`\n\nSources cited:\n${list || "  (none)"}`);
+  if (v.invalid.length) console.log(`  ⚠ invented citation numbers: ${v.invalid.join(", ")}`);
+  if (v.uncited) console.log("  ⚠ no citations: fine if the model said it couldn't find the answer, otherwise treat the answer as ungrounded");
+  const secs = (Date.now() - t0) / 1000;
+  console.log(`\n(${usage.prompt_tokens ?? "?"} in / ${usage.completion_tokens ?? "?"} out tokens · first token ${((first - t0) / 1000).toFixed(1)} s · total ${secs.toFixed(1)} s · ${usage.completion_tokens ? (usage.completion_tokens / ((Date.now() - first) / 1000)).toFixed(1) : "?"} tok/s · cost $0)`);
+  process.exit(0);
+}
+
 let client: Anthropic;
 try {
   client = new Anthropic();
@@ -32,7 +59,6 @@ try {
   process.exit(0);
 }
 
-const chunks = hits.map((h) => ({ ...h.chunk, sourceTitle: h.chunk.sourceTitle }));
 const stream = client.beta.messages.stream({
   model: "claude-opus-5-5",
   max_tokens: 8000,
@@ -44,15 +70,17 @@ const stream = client.beta.messages.stream({
 });
 
 console.log("\nAnswer:\n");
-const cited: string[] = [];
+// Native citations point at a search result by index, so [n] matches the list above.
+const cited = new Set<number>();
 for await (const ev of stream) {
   if (ev.type === "content_block_delta" && ev.delta.type === "text_delta") process.stdout.write(ev.delta.text);
   if (ev.type === "content_block_delta" && ev.delta.type === "citations_delta" && ev.delta.citation.type === "search_result_location") {
-    const c = ev.delta.citation;
-    if (!cited.includes(c.title ?? c.source)) cited.push(c.title ?? c.source);
-    process.stdout.write(` [${cited.indexOf(c.title ?? c.source) + 1}]`);
+    const n = ev.delta.citation.search_result_index + 1;
+    cited.add(n);
+    process.stdout.write(` [${n}]`);
   }
 }
 const final = await stream.finalMessage();
-console.log(`\n\nSources:\n${cited.map((t, i) => `  [${i + 1}] ${t}`).join("\n")}`);
+const list = [...cited].sort((a, b) => a - b).map((n) => `  [${n}] ${chunks[n - 1].ref} ${chunks[n - 1].heading}`);
+console.log(`\n\nSources cited:\n${list.join("\n")}`);
 console.log(`\n(${final.usage.input_tokens} in / ${final.usage.output_tokens} out tokens, stop: ${final.stop_reason})`);

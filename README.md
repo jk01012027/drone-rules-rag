@@ -49,6 +49,31 @@ To generate answers locally, put `ANTHROPIC_API_KEY=...` in `.env` and run `npm 
 
 `data/index.json` is committed, so `npm run eval` and `npm run ask` work right after `npm install`.
 
+### Free local answers with an open model (Ollama)
+
+```powershell
+winget install Ollama.Ollama
+```
+```powershell
+ollama pull qwen3:8b
+```
+```powershell
+ollama create drone-qwen -f ollama/Modelfile
+```
+```powershell
+npm run ask:local -- "Can I fly at night?"
+```
+
+`--local` sends the same retrieved passages to any **OpenAI-compatible** endpoint ([src/generate-openai.ts](src/generate-openai.ts)). Point it elsewhere with `.env`:
+
+| Backend | `OPENAI_COMPAT_BASE_URL` | `OPENAI_COMPAT_MODEL` | `OPENAI_COMPAT_API_KEY` |
+|---|---|---|---|
+| Ollama (default, free, offline) | `http://localhost:11434/v1` | `drone-qwen` | – |
+| DeepSeek-V4-Pro on your own GPUs (vLLM/SGLang) | `http://<server>:8000/v1` | `deepseek-ai/DeepSeek-V4-Pro` | – |
+| DeepSeek-V4-Pro via OpenRouter | `https://openrouter.ai/api/v1` | `deepseek/deepseek-v4-pro` | your key |
+
+DeepSeek-V4-Pro has 1.6T parameters (an 865 GB download), so it needs a multi-GPU server and can't run on a desktop PC. An 8B model runs on an ordinary PC. If `ollama pull` fails behind a VPN in fake-IP mode, see the workaround in [ollama/Modelfile](ollama/Modelfile). Open models have no native citation feature, so this path asks for `[n]` citations in the prompt and then **validates** them (flagging invented numbers or uncited answers). That catches fewer errors than Claude's native citations.
+
 ## Deploying your own copy
 
 1. Create a Supabase project and run [supabase/migrations/001_init.sql](supabase/migrations/001_init.sql) (SQL editor or `supabase db push`).

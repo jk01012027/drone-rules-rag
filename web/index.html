@@ -318,6 +318,9 @@ function handleCloud(ev, d, t0, mode) {
 async function generateLocally(messages, t0) {
   const { url, model } = localCfg();
   segments = [{ text: "", cites: new Set() }];
+  // Start the clock before fetch: Ollama only sends response headers once the prompt
+  // is processed, so measuring after fetch() resolves would hide time-to-first-token.
+  const tGen = performance.now();
   let res;
   try {
     res = await fetch(`${url}/chat/completions`, {
@@ -333,7 +336,6 @@ async function generateLocally(messages, t0) {
   }
   if (!res.ok || !res.body) throw new Error(`Local model error: HTTP ${res.status} ${await res.text().catch(() => "")}`.trim());
 
-  const tGen = performance.now();
   let first = 0, usage = {}, inThink = false;
   await readSSE(res, (_ev, data) => {
     if (data === "[DONE]") return;

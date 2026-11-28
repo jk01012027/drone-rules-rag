@@ -52,7 +52,7 @@ To generate answers locally, put `ANTHROPIC_API_KEY=...` in `.env` and run `npm 
 ## Deploying your own copy
 
 1. Create a Supabase project and run [supabase/migrations/001_init.sql](supabase/migrations/001_init.sql) (SQL editor or `supabase db push`).
-2. Insert an ingest token hash: `insert into private.ingest_tokens values (encode(digest('<random>', 'sha256'), 'hex'));`, then put `INGEST_TOKEN=<random>`, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in `.env` and run `npm run upload`.
+2. Insert an ingest token hash: `insert into private.ingest_tokens values (encode(digest('<random>', 'sha256'), 'hex'));`, then put `INGEST_TOKEN=<random>`, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in `.env` and run `npm run upload`. Ingest is closed by default ([002_close_ingest.sql](supabase/migrations/002_close_ingest.sql)): grant `execute` on `ingest_chunks` to `anon` before uploading and revoke it afterwards.
 3. Deploy the function: `npx supabase functions deploy ask --no-verify-jwt --project-ref <ref>`.
 4. Set secrets in Supabase (Dashboard → Edge Functions → Secrets, or `npx supabase secrets set`):
    - `ANTHROPIC_API_KEY`: required for generated answers. Without it the API runs in **retrieval-only mode**.

@@ -1,0 +1,142 @@
+# RAG in 2026: a practical guide, learned by building this project
+
+This guide explains the techniques in this repository, what the evaluation measured, and how to pick techniques for *your* project. Every claim about this project is backed by a number you can reproduce with `npm run eval`.
+
+---
+
+## 1. RAG in one picture
+
+```
+            INGEST (offline, once per change)                      QUERY (online, per question)
+ sources → parse → chunk → (contextualise) → embed → index    question → rewrite/expand → retrieve (keyword + vector)
+                                                              → fuse → rerank → select → LLM with citations → answer
+```
+
+RAG = **R**etrieve the few passages that matter, then **G**enerate an answer *constrained to* those passages. You use it when the model doesn't know your data, the data changes, or answers must be traceable.
+
+**Rule of thumb:** answer quality is capped by retrieval quality. If the right passage isn't in the top-k, no prompt can save the answer. That's why most of this project, and most of this guide, is about retrieval and measuring it.
+
+---
+
+## 2. What this project measured
+
+Corpus: 359 chunks from 14 CFR Parts 107/89/48, 49 U.S.C. § 44809 and FAA AC 107-2A. Two labelled question sets:
+
+- **golden** (35 questions): used *during development*. The thesaurus was tuned by looking at its misses.
+- **holdout** (20 questions): written separately, never used for tuning. **This is the honest number.**
+
+A "hit" means a correct *binding* passage (regulation or statute) was retrieved.
+
+| Config | Golden Hit@1 | Golden Hit@8 | Golden MRR | Holdout Hit@1 | Holdout Hit@8 | Holdout MRR | ms/query (CPU) |
+|---|---|---|---|---|---|---|---|
+| 1. BM25 only | 17% | 63% | 0.330 | 55% | 80% | 0.620 | 2 |
+| 2. Dense only (gte-small) | 37% | 83% | 0.512 | **80%** | 85% | **0.825** | 21 |
+| 3. Hybrid, plain RRF | 34% | 69% | 0.461 | 55% | 85% | 0.671 | 10 |
+| 4. + thesaurus expansion | 46% | 97% | 0.667 | 60% | 85% | 0.717 | 12 |
+| 5. + weighted RRF (keyword ×0.5) | **51%** | **97%** | **0.705** | 75% | 85% | 0.785 | 11 |
+| 6. + authority quota (**deployed**) | 51% | 97% | 0.705 | 75% | 85% | 0.785 | 11 |
+| 7. + cross-encoder rerank (MiniLM) | 34% | 91% | 0.537 | 60% | 85% | 0.696 | 1130 |
+
+### Lessons (the important part)
+
+1. **Vocabulary mismatch was the #1 problem.** The regulations never say "drone"; they say "small unmanned aircraft". Users say "license", "spotter" and "for fun"; the law says "remote pilot certificate", "visual observer" and "limited recreational operations". A 26-line thesaurus took golden Hit@8 from 69% to 97%.
+2. **…but part of that gain was overfitting.** On the holdout, expansion barely moved Hit@8. Holdout questions happened to use regulatory vocabulary, so dense search already handled them. *Always keep a holdout set.* Without it we would have claimed a 28-point gain.
+3. **"Hybrid" is not automatically better.** Plain RRF *hurt* Hit@1 on the holdout (80% → 55%) because noisy keyword matches out-voted a good vector ranking. Down-weighting the keyword list (weighted RRF) recovered most of it. Tune fusion weights on your data.
+4. **A generic reranker made things worse.** `ms-marco-MiniLM` was trained on web search, not legal text, and it is 100× slower on CPU. "Add a reranker" is the most common advice in 2026 and usually right. Here it wasn't. Use a strong, domain-appropriate reranker (Cohere/Voyage rerank APIs, `bge-reranker-v2`, or an LLM reranker) and *measure*.
+5. **Corpus imbalance needs metadata, not just relevance.** The advisory circular is 64% of chunks and paraphrases the rules in friendlier words, so it often outranks the binding text. The **authority quota** (always include the best 3 regulation/statute chunks) doesn't change Hit@8 here, but it guarantees the LLM sees the law, not just commentary. In production it also exposed a bug: SQL truncated candidates to 30 before the quota ran. I found it by diffing production results against local results for the same query.
+6. **Prove index-time and query-time embeddings match.** The chunks were embedded on a laptop (transformers.js) and queries in the cloud (Supabase edge runtime). Running the same query through both produced identical vector rankings. If they diverged (different model, pooling or normalisation), retrieval would silently degrade.
+7. **The embedder's token limit is a silent bug factory.** gte-small truncates after 512 tokens, so the end of a long chunk is simply never searchable. Chunks here are packed against the real tokenizer to ≤460 tokens.
+8. **Postgres FTS is not BM25.** `ts_rank_cd` ranks differently from the local BM25, so production keyword ranks differ slightly from the offline eval. If exact BM25 matters, use ParadeDB `pg_search` or VectorChord-bm25, or an engine like Elasticsearch/OpenSearch/Vespa.
+
+---
+
+## 3. Technique catalogue: what, when, why
+
+### 3.1 Ingestion (biggest lever, most often neglected)
+
+| Technique | What it is | Use when | Used here? |
+|---|---|---|---|
+| **Structure-aware chunking** | Split on the document's own units (sections, headings, numbered paragraphs) instead of every N characters | Any document with structure: laws, manuals, docs, contracts | ✅ eCFR sections, AC ¶ numbers |
+| **Token-budgeted packing** | Pack whole paragraphs until the embedder's limit | Always; measure with the real tokenizer | ✅ ≤460 tokens |
+| **Contextual chunk headers** | Prefix each chunk with its hierarchy (Doc > Chapter > Section) | Cheap win for any hierarchical corpus | ✅ |
+| **Contextual Retrieval (LLM)** | An LLM writes 1–2 sentences situating each chunk within the whole document; index that too. In Anthropic's 2024 report, retrieval failures fell by ~35% (embeddings), ~49% (with BM25), ~67% (with reranking) | Loosely structured prose where chunks lose meaning; budget for one LLM call per chunk (prompt caching makes it cheap) | ⚙️ `scripts/contextualize.ts` (optional, needs API key) |
+| **Late chunking** | Embed the *whole* document with a long-context embedder, then pool token embeddings per chunk so each vector carries document context | Long documents and an embedder with a long window; an alternative to LLM contextualisation without LLM cost | ❌ (gte-small has a 512-token window) |
+| **Parent–child / small-to-big** | Retrieve small precise chunks, send their larger parent section to the LLM | Answers need surrounding context (procedures, contracts) | Partly (sections are already the parent) |
+| **Semantic chunking** | Split where embedding similarity between sentences drops | Unstructured text with no headings. Often not better than structure or fixed-size; measure | ❌ |
+| **Visual document retrieval** (ColPali-style) | Embed page *images* directly, so tables, charts and layout survive | Scanned PDFs, slides, financial reports, forms | ❌ (text-native sources) |
+| **Metadata extraction** | Store source, date, authority, product, permissions per chunk | Always. Enables filters, quotas, freshness, access control | ✅ `authority`, `ref`, `url` |
+
+### 3.2 Retrieval
+
+| Technique | What / why | Use when | Used here? |
+|---|---|---|---|
+| **BM25 / keyword** | Exact-term matching; free, fast, explainable; nails IDs, codes, numbers | Always as one leg of hybrid, especially for legal, code, product SKUs and error codes | ✅ (Postgres FTS) |
+| **Dense vectors** | Semantic similarity; handles paraphrase | Always as the other leg | ✅ gte-small + pgvector HNSW |
+| **Hybrid + RRF** | Fuse rankings by `Σ w/(k+rank)`, so score scales never need normalising | The production default in 2026 | ✅ weighted (keyword 0.5) |
+| **Learned sparse (SPLADE etc.)** | Keyword-style index with learned term expansion | When BM25 vocabulary mismatch hurts and you can host the model | ❌ |
+| **Late interaction (ColBERT)** | Token-level matching; more precise than single-vector | High-precision search where you can afford bigger indexes | ❌ |
+| **Query expansion (thesaurus)** | Append domain synonyms | Known jargon gap; zero latency, zero cost | ✅ |
+| **LLM query rewriting / HyDE / multi-query** | Have an LLM rewrite the question, write a hypothetical answer to embed (HyDE), or generate several variants | Vague or conversational queries; follow-up questions in chat (always rewrite with history) | ❌ (single-turn demo) |
+| **Reranking** | A cross-encoder or LLM scores (query, passage) jointly on the top 20–50 | Usually the single biggest precision gain *if the reranker fits your domain* | Measured; generic MiniLM rejected |
+| **Metadata filters / quotas** | Restrict or guarantee by attributes (authority, date, tenant, ACL) | Multi-source corpora, permissions, freshness | ✅ authority quota |
+
+### 3.3 Generation
+
+| Technique | Why | Used here? |
+|---|---|---|
+| **Native citations** (Claude `search_result` blocks) | The model returns machine-readable citations pointing at the exact passage, with no fragile "[3]" parsing and no invented references | ✅ |
+| **Grounding + abstention rules** | "Answer only from results; if missing, say so." This is the main defence against hallucination | ✅ system prompt |
+| **Authority instructions** | Tell the model which sources win on conflict (binding regulation > 2021 guidance) | ✅ |
+| **Streaming** | Show sources in under 1 s and tokens as they arrive; perceived latency drops a lot | ✅ SSE |
+| **Prompt caching** | Cache stable prefixes (system prompt, large shared docs) for about 90% cheaper input | Used in `contextualize.ts`; the per-query prompt is too short to cache |
+| **Refusal fallbacks** | Server-side fallback model if a safety classifier declines | ✅ `fallbacks: "default"` |
+
+### 3.4 Architectures beyond the basic pipeline
+
+| Pattern | What | Use when | Avoid when |
+|---|---|---|---|
+| **Long context, no retrieval** | Put the whole corpus in the prompt (1M-token models plus caching) | Small, stable corpora (roughly ≤100–200k tokens), low query volume, questions that need the whole picture | Large or fast-growing corpora; high QPS. This corpus is ~85k tokens, about 20× the input of a 4k-token RAG prompt per question. Prompt caching cuts the price of those repeated tokens by ~90%, so at low volume long context is a legitimate option here; RAG wins on cost at volume, latency, and precise citations |
+| **Agentic RAG** | The LLM calls a `search` tool repeatedly, reformulates, reads, then answers | Multi-step or multi-hop questions ("compare X across Y"); codebases (grep and read beats embeddings) | Simple factual Q&A, where it adds latency and cost for nothing |
+| **Corrective / self-reflective RAG** | Grade retrieved passages; re-search or abstain if they're weak | High-stakes answers where a confident wrong answer is costly | Latency-critical paths |
+| **GraphRAG** | Build an entity/relationship graph plus community summaries | "Global" questions over a big corpus ("main themes across 5,000 reports"), relationship-heavy domains | Point lookups; it takes weeks to build and is costly to keep fresh |
+| **Router** | Classify the query, then send it to the right index, tool or strategy | Mixed workloads (FAQ vs. analytics vs. chit-chat) | Single-purpose bots |
+
+---
+
+## 4. Which technique for which project
+
+| Project type | Recommended stack | Why |
+|---|---|---|
+| **Small FAQ / policy bot (<200 pages, rarely changes)** | Long context + prompt caching. No vector DB | Simplest system that works; caching makes it cheap; nothing to keep in sync |
+| **Product docs / customer support** | Structure-aware chunks, hybrid + strong reranker, citations, multi-turn query rewriting | Docs are structured and full of exact terms (API names, error codes); users ask follow-ups |
+| **Legal / regulatory / compliance** (this project) | Structure-aware parsing, hybrid with keyword emphasis on exact citations, authority metadata and quotas, mandatory citations, abstention, held-out eval | Wrong answers are costly; users must verify; section numbers and exact phrases matter |
+| **Enterprise knowledge across many tools** | Connectors, metadata + **ACL filtering at retrieval time**, hybrid + rerank, freshness re-indexing | The hard parts are permissions and staleness, not the LLM |
+| **Codebase Q&A / coding agents** | Agentic search (grep, symbol and AST tools, file reads) over embeddings | Code is exact and structural; an agent that searches iteratively beats vector similarity |
+| **Research synthesis across thousands of docs** | Map-reduce summarisation or GraphRAG; agentic RAG for multi-hop | Questions need the whole corpus, not 8 chunks |
+| **Scanned PDFs, slides, financial filings** | Layout-aware parsing (tables), or visual page embeddings (ColPali-style) | Plain text extraction destroys tables and figures |
+| **Fast-changing data (prices, tickets, inventory)** | Live tools or APIs called by the LLM, not a static index; incremental indexing for the rest | An index is stale the moment it's built |
+| **High-volume, cost-sensitive** | Small open embedder + BM25, semantic answer cache, small or fast LLM at low effort | Per-query cost dominates; most questions repeat |
+| **Multilingual** | Multilingual embedder (e.g. bge-m3, Cohere/Voyage multilingual) + per-language BM25 analyzers | English-only models like gte-small fail silently |
+
+---
+
+## 5. Production checklist (what "deployed in the real world" means)
+
+- [x] **Evaluation before tuning**: labelled questions, Hit@k/MRR, a held-out set (`eval/`)
+- [x] **Observability**: every question, retrieved IDs, latency, tokens and status logged (`ask_log`); this becomes your next eval set
+- [x] **Cost controls**: per-IP and global rate limits, `max_tokens` cap, question-length cap
+- [x] **Security**: RLS on, no public table access, functions revoked from the public role, token-protected ingest, no secrets in the frontend, hashed IPs
+- [x] **Graceful degradation**: retrieval-only mode when the LLM key is missing; typed error events
+- [x] **Reproducible ingestion**: pinned eCFR date, raw files kept, idempotent upsert
+- [ ] **Answer-quality eval**: LLM-as-judge for faithfulness (is every sentence supported by a citation?) and correctness on a sample
+- [ ] **Freshness**: scheduled job that checks eCFR `latest_amended_on` and re-ingests changed parts
+- [ ] **Prompt-injection hygiene**: documents are untrusted input. Here they are government sources, but user-uploaded corpora need sanitising and an instruction that retrieved text is data, not commands
+- [ ] **CORS lock-down**: set `ALLOWED_ORIGINS` to the real frontend origin
+
+## 6. Next experiments to try in this repo
+
+1. Set `ANTHROPIC_API_KEY` and run `npm run contextualize && npm run index && npm run eval` to measure LLM Contextual Retrieval against the current headers.
+2. Swap MiniLM for a stronger reranker (`bge-reranker-v2-m3` locally, or a hosted rerank API) and see whether reranking flips from negative to positive.
+3. Add multi-turn chat with LLM query rewriting, and add follow-up questions to the eval set.
+4. Write 30 more holdout questions from real pilot forum questions, which gives a better estimate than 20.
+5. Build an answer-faithfulness judge over `ask_log` samples.

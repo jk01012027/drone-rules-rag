@@ -1,0 +1,193 @@
+{
+  "at": "2026-11-28T11:23:19.960Z",
+  "results": {
+    "golden": {
+      "1 bm25": {
+        "hit1": 0.17142857142857143,
+        "hit3": 0.45714285714285713,
+        "hit8": 0.6285714285714286,
+        "mrr": 0.3295238095238095,
+        "ms": 2.1880485714285736,
+        "misses": [
+          "How high am I allowed to fly my drone under Part 107?  → got AC 107-2A ¶ A.4.8.2, AC 107-2A ¶ A.4.8.1, AC 107-2A ¶ A.4.8.2",
+          "Does my drone have to stay where I can see it with my own eyes?  → got 14 CFR § 48.20, AC 107-2A ¶ A.4.8.2, AC 107-2A ¶ 5.9",
+          "Can a friend act as a spotter so I can watch the video feed?  → got AC 107-2A ¶ 6.6, 14 CFR § 107.69, AC 107-2A ¶ 3.1",
+          "Can I pilot a drone while driving a car?  → got AC 107-2A ¶ 5.14.2, AC 107-2A ¶ 5.12.2, AC 107-2A ¶ 5.16",
+          "How long after drinking beer before I can fly?  → got AC 107-2A ¶ 8.10.4, AC 107-2A ¶ 8.3.6.6, AC 107-2A ¶ 8.3.6.7",
+          "My drone crashed and someone got hurt. Do I have to report it and how fast?  → got AC 107-2A ¶ 4.2.12, AC 107-2A ¶ 8.4, AC 107-2A ¶ B.4.2",
+          "What is the maximum ground speed for a small drone?  → got AC 107-2A ¶ 8.6.1, AC 107-2A ¶ 8.6.1, AC 107-2A ¶ 8.6.1",
+          "Which Part 107 rules can the FAA waive?  → got AC 107-2A ¶ 5.20.2, AC 107-2A ¶ 5.15, AC 107-2A ¶ 5.20.1",
+          "My older drone has no built-in Remote ID. What are my options?  → got AC 107-2A ¶ D.9.1.3, AC 107-2A ¶ 6.4.1, AC 107-2A ¶ D.9.1.3",
+          "Where do I have to put the registration number on my drone?  → got AC 107-2A ¶ 6.6, 14 CFR § 48.200, 14 CFR § 48.110",
+          "What do I need to check before every flight?  → got AC 107-2A ¶ 5.10.3, AC 107-2A ¶ 1.1.2, AC 107-2A ¶ 8.10.2",
+          "Do I need a Part 107 license to fly just for fun on weekends?  → got AC 107-2A ¶ 5.2, AC 107-2A ¶ D.9.1.3, AC 107-2A ¶ 8.3.6.7",
+          "Can I fly within a TFR around a stadium or wildfire?  → got AC 107-2A ¶ B.3.1, AC 107-2A ¶ 8.3.6.3, AC 107-2A ¶ 5.10.3"
+        ]
+      },
+      "2 dense": {
+        "hit1": 0.37142857142857144,
+        "hit3": 0.6285714285714286,
+        "hit8": 0.8285714285714286,
+        "mrr": 0.5121768707482993,
+        "ms": 21.20689714285715,
+        "misses": [
+          "How high am I allowed to fly my drone under Part 107?  → got AC 107-2A ¶ 5.15.1, 14 CFR § 107.47, AC 107-2A ¶ 5.12",
+          "Where do I have to put the registration number on my drone?  → got AC 107-2A ¶ 5.4, 14 CFR § 48.110, AC 107-2A ¶ 5.17",
+          "What do I need to check before every flight?  → got AC 107-2A ¶ 7.3.2, AC 107-2A ¶ 7.3.4, AC 107-2A ¶ A.4.8.2",
+          "Do I need a Part 107 license to fly just for fun on weekends?  → got AC 107-2A ¶ 8.3.7.4, AC 107-2A ¶ 6.8, AC 107-2A ¶ 6.3",
+          "What is the TRUST test for recreational flyers?  → got AC 107-2A ¶ 8.8, 14 CFR § 107.65, AC 107-2A ¶ 6.7.1",
+          "Does a police officer have the right to see my remote pilot certificate?  → got 14 CFR § 107.12, AC 107-2A ¶ 5.2.1, AC 107-2A ¶ 4.2.7"
+        ]
+      },
+      "3 hybrid (RRF)": {
+        "hit1": 0.34285714285714286,
+        "hit3": 0.5142857142857142,
+        "hit8": 0.6857142857142857,
+        "mrr": 0.4607482993197279,
+        "ms": 9.990371428571422,
+        "misses": [
+          "How high am I allowed to fly my drone under Part 107?  → got AC 107-2A ¶ 5.15.1, AC 107-2A ¶ 5.12, AC 107-2A ¶ 8.2",
+          "Can a friend act as a spotter so I can watch the video feed?  → got AC 107-2A ¶ 5.2.1, AC 107-2A ¶ 6.2, 14 CFR § 107.17",
+          "Can I pilot a drone while driving a car?  → got AC 107-2A ¶ 5.14.2, AC 107-2A ¶ 5.15.1, 14 CFR § 107.19",
+          "How long after drinking beer before I can fly?  → got AC 107-2A ¶ 8.10.4, 14 CFR § 107.29, AC 107-2A ¶ 8.3.6.7",
+          "What is the maximum ground speed for a small drone?  → got AC 107-2A ¶ 8.6.1, AC 107-2A ¶ 8.6.1, AC 107-2A ¶ 8.6.1",
+          "My older drone has no built-in Remote ID. What are my options?  → got AC 107-2A ¶ 5.17, AC 107-2A ¶ 6.4.1, AC 107-2A ¶ 7.3.4",
+          "Where do I have to put the registration number on my drone?  → got AC 107-2A ¶ 6.6, 14 CFR § 48.110, 14 CFR § 48.200",
+          "What do I need to check before every flight?  → got AC 107-2A ¶ 7.3.4, AC 107-2A ¶ 7.3.2, AC 107-2A ¶ 5.10.3",
+          "Do I need a Part 107 license to fly just for fun on weekends?  → got AC 107-2A ¶ 5.9.3, AC 107-2A ¶ 8.14, AC 107-2A ¶ 5.4.1",
+          "What is the TRUST test for recreational flyers?  → got 14 CFR § 107.71, AC 107-2A ¶ 6.7, AC 107-2A ¶ 6.7.1",
+          "Can I fly within a TFR around a stadium or wildfire?  → got AC 107-2A ¶ 5.10.3, AC 107-2A ¶ 8.3.6.3, AC 107-2A ¶ 8.3.6.6"
+        ]
+      },
+      "4 + expansion": {
+        "hit1": 0.45714285714285713,
+        "hit3": 0.8285714285714286,
+        "hit8": 0.9714285714285714,
+        "mrr": 0.6666666666666666,
+        "ms": 11.951274285714291,
+        "misses": [
+          "Do I need a Part 107 license to fly just for fun on weekends?  → got 14 CFR § 107.61, 14 CFR § 107.74, AC 107-2A ¶ 5.2.1"
+        ]
+      },
+      "5 + weighted RRF": {
+        "hit1": 0.5142857142857142,
+        "hit3": 0.8857142857142857,
+        "hit8": 0.9714285714285714,
+        "mrr": 0.7047619047619048,
+        "ms": 10.83521714285713,
+        "misses": [
+          "Do I need a Part 107 license to fly just for fun on weekends?  → got 14 CFR § 107.61, AC 107-2A ¶ 6.3, 14 CFR § 107.74"
+        ]
+      },
+      "6 + quota (deployed)": {
+        "hit1": 0.5142857142857142,
+        "hit3": 0.8857142857142857,
+        "hit8": 0.9714285714285714,
+        "mrr": 0.7047619047619048,
+        "ms": 10.927408571428545,
+        "misses": [
+          "Do I need a Part 107 license to fly just for fun on weekends?  → got 14 CFR § 107.61, AC 107-2A ¶ 6.3, 14 CFR § 107.74"
+        ]
+      },
+      "7 + rerank": {
+        "hit1": 0.34285714285714286,
+        "hit3": 0.6857142857142857,
+        "hit8": 0.9142857142857143,
+        "mrr": 0.5373809523809524,
+        "ms": 1134.3552742857144,
+        "misses": [
+          "Where do I have to put the registration number on my drone?  → got 14 CFR § 48.20, 14 CFR § 48.25, 14 CFR § 48.110",
+          "Do I need a Part 107 license to fly just for fun on weekends?  → got AC 107-2A ¶ 6.8.1, AC 107-2A ¶ 6.3, AC 107-2A ¶ 6.4.2",
+          "Can I fly within a TFR around a stadium or wildfire?  → got AC 107-2A ¶ 5.10.3, AC 107-2A ¶ B.3.1, AC 107-2A ¶ A.4.8.2"
+        ]
+      }
+    },
+    "holdout": {
+      "1 bm25": {
+        "hit1": 0.55,
+        "hit3": 0.7,
+        "hit8": 0.8,
+        "mrr": 0.6196428571428572,
+        "ms": 1.599985000000015,
+        "misses": [
+          "Is there a weight limit for aircraft flown under Part 107?  → got AC 107-2A ¶ 5.12, AC 107-2A ¶ 4.2.4, AC 107-2A ¶ 5.15.1",
+          "Is a medical certificate required to fly commercially?  → got AC 107-2A ¶ 5.6, AC 107-2A ¶ 6.3, AC 107-2A ¶ 5.20.2",
+          "Which aircraft must broadcast remote identification, and since when?  → got 14 CFR § 89.320, 14 CFR § 89.520, 14 CFR § 89.115",
+          "What are the requirements for category 3 operations over people?  → got AC 107-2A ¶ 8.3.7.4, AC 107-2A ¶ 8.4, AC 107-2A ¶ 8.12"
+        ]
+      },
+      "2 dense": {
+        "hit1": 0.8,
+        "hit3": 0.85,
+        "hit8": 0.85,
+        "mrr": 0.825,
+        "ms": 14.30547499999957,
+        "misses": [
+          "Is there a weight limit for aircraft flown under Part 107?  → got AC 107-2A ¶ 8.2, AC 107-2A ¶ 8.3.4, AC 107-2A ¶ 5.15.1",
+          "Is a medical certificate required to fly commercially?  → got 14 CFR § 107.61, 14 CFR § 107.12, 14 CFR § 107.63",
+          "Which aircraft must broadcast remote identification, and since when?  → got 14 CFR § 89.115, 14 CFR § 89.315, 14 CFR § 89.305"
+        ]
+      },
+      "3 hybrid (RRF)": {
+        "hit1": 0.55,
+        "hit3": 0.75,
+        "hit8": 0.85,
+        "mrr": 0.6708333333333334,
+        "ms": 11.83203499999945,
+        "misses": [
+          "Is there a weight limit for aircraft flown under Part 107?  → got AC 107-2A ¶ 5.15.1, AC 107-2A ¶ 8.2, AC 107-2A ¶ 8.3.4",
+          "Is a medical certificate required to fly commercially?  → got 14 CFR § 107.61, AC 107-2A ¶ 6.3, AC 107-2A ¶ 5.6",
+          "Which aircraft must broadcast remote identification, and since when?  → got 14 CFR § 89.115, 14 CFR § 89.320, 14 CFR § 89.520"
+        ]
+      },
+      "4 + expansion": {
+        "hit1": 0.6,
+        "hit3": 0.85,
+        "hit8": 0.85,
+        "mrr": 0.7166666666666666,
+        "ms": 12.506010000000606,
+        "misses": [
+          "Is there a weight limit for aircraft flown under Part 107?  → got AC 107-2A ¶ 5.15.1, AC 107-2A ¶ 8.2, AC 107-2A ¶ 8.3.4",
+          "Is a medical certificate required to fly commercially?  → got 14 CFR § 107.61, AC 107-2A ¶ 6.3, AC 107-2A ¶ 5.6",
+          "Which aircraft must broadcast remote identification, and since when?  → got 14 CFR § 89.320, 14 CFR § 89.520, 14 CFR § 89.315"
+        ]
+      },
+      "5 + weighted RRF": {
+        "hit1": 0.75,
+        "hit3": 0.8,
+        "hit8": 0.85,
+        "mrr": 0.7849999999999999,
+        "ms": 12.50340000000033,
+        "misses": [
+          "Is there a weight limit for aircraft flown under Part 107?  → got AC 107-2A ¶ 8.2, AC 107-2A ¶ 5.15.1, AC 107-2A ¶ 8.3.4",
+          "Is a medical certificate required to fly commercially?  → got 14 CFR § 107.61, AC 107-2A ¶ 6.3, AC 107-2A ¶ 5.6",
+          "Which aircraft must broadcast remote identification, and since when?  → got 14 CFR § 89.520, 14 CFR § 89.320, 14 CFR § 89.315"
+        ]
+      },
+      "6 + quota (deployed)": {
+        "hit1": 0.75,
+        "hit3": 0.8,
+        "hit8": 0.85,
+        "mrr": 0.7849999999999999,
+        "ms": 12.809505000000353,
+        "misses": [
+          "Is there a weight limit for aircraft flown under Part 107?  → got AC 107-2A ¶ 8.2, AC 107-2A ¶ 5.15.1, AC 107-2A ¶ 8.3.4",
+          "Is a medical certificate required to fly commercially?  → got 14 CFR § 107.61, AC 107-2A ¶ 6.3, AC 107-2A ¶ 5.6",
+          "Which aircraft must broadcast remote identification, and since when?  → got 14 CFR § 89.520, 14 CFR § 89.320, 14 CFR § 89.315"
+        ]
+      },
+      "7 + rerank": {
+        "hit1": 0.6,
+        "hit3": 0.75,
+        "hit8": 0.85,
+        "mrr": 0.6958333333333333,
+        "ms": 1131.9678149999995,
+        "misses": [
+          "Is there a weight limit for aircraft flown under Part 107?  → got AC 107-2A ¶ 8.2, AC 107-2A ¶ 8.3.4, AC 107-2A ¶ 5.15.1",
+          "Is a medical certificate required to fly commercially?  → got AC 107-2A ¶ 6.3, 14 CFR § 107.61, AC 107-2A ¶ 5.6",
+          "Which aircraft must broadcast remote identification, and since when?  → got 14 CFR § 89.320, 14 CFR § 89.520, 14 CFR § 89.315"
+        ]
+      }
+    }
+  }
+}

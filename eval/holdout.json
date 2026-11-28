@@ -1,0 +1,22 @@
+[
+  { "q": "Is there a weight limit for aircraft flown under Part 107?", "expect": ["14 CFR § 107.3", "14 CFR § 107.1"] },
+  { "q": "Can I film from a moving boat with my quadcopter?", "expect": ["14 CFR § 107.25"] },
+  { "q": "Is a medical certificate required to fly commercially?", "expect": ["14 CFR § 107.17"] },
+  { "q": "Do I need to tell air traffic control before flying in class G airspace near a small airfield?", "expect": ["14 CFR § 107.43", "14 CFR § 107.41"] },
+  { "q": "Which aircraft must broadcast remote identification, and since when?", "expect": ["14 CFR § 89.105", "14 CFR § 89.101"] },
+  { "q": "What does a declaration of compliance for flying over people involve?", "expect": ["14 CFR § 107.160"] },
+  { "q": "What's the fee to register a small unmanned aircraft?", "expect": ["14 CFR § 48.30"] },
+  { "q": "What is the penalty for cheating on the aeronautical knowledge test?", "expect": ["14 CFR § 107.69"] },
+  { "q": "What are the responsibilities of the remote pilot in command?", "expect": ["14 CFR § 107.19"] },
+  { "q": "Can I fly near a military base or other restricted area?", "expect": ["14 CFR § 107.45"] },
+  { "q": "Can my unmanned aircraft have a transponder installed?", "expect": ["14 CFR § 107.52"] },
+  { "q": "What records must a manufacturer keep for remote identification compliance?", "expect": ["14 CFR § 89.545", "14 CFR § 89.420"] },
+  { "q": "I passed the knowledge test in 2018. Am I allowed to operate at night now?", "expect": ["14 CFR § 107.29", "14 CFR § 107.65"] },
+  { "q": "What are the requirements for category 3 operations over people?", "expect": ["14 CFR § 107.125", "14 CFR § 107.130"] },
+  { "q": "Is a temporary certificate valid while I wait for my permanent one?", "expect": ["14 CFR § 107.64"] },
+  { "q": "How must a visual observer communicate with the remote pilot?", "expect": ["14 CFR § 107.33"] },
+  { "q": "Am I allowed to drop objects from my aircraft?", "expect": ["14 CFR § 107.23"] },
+  { "q": "How does a model aircraft club apply for a recognized identification area?", "expect": ["14 CFR § 89.210", "14 CFR § 89.205"] },
+  { "q": "Recreational flyers: what altitude limit applies in uncontrolled airspace?", "expect": ["49 U.S.C. § 44809"] },
+  { "q": "Can I surrender my remote pilot certificate voluntarily?", "expect": ["14 CFR § 107.79"] }
+]

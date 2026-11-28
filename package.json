@@ -1,0 +1,32 @@
+{
+  "name": "drone-rules-rag",
+  "version": "1.0.0",
+  "description": "",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch-sources.ts",
+    "index": "node scripts/build-index.ts",
+    "eval": "node eval/retrieval.ts",
+    "eval:fast": "node eval/retrieval.ts --fast",
+    "ask": "node --env-file-if-exists=.env scripts/ask.ts",
+    "upload": "node --env-file=.env scripts/upload.ts",
+    "contextualize": "node --env-file-if-exists=.env scripts/contextualize.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@huggingface/transformers": "^4.3.2",
+    "fast-xml-parser": "^5.12.1",
+    "unpdf": "^2.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

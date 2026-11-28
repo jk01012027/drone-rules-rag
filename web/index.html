@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Rules Assistant — cited answers from FAA regulations</title>
+<meta name="description" content="Ask questions about U.S. FAA small drone rules (Part 107, Remote ID, registration). Every answer cites the regulation it came from. A retrieval-augmented generation (RAG) demo.">
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --ink: #14171c; --muted: #5b6573; --line: #e3e6ea;
+    --accent: #1f5fd1; --accent-soft: #e8f0fd; --bind: #0f7a4a; --bind-soft: #e5f4ec; --guide: #8a5a00; --guide-soft: #fbf1dc;
+    --radius: 10px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1216; --panel: #171b21; --ink: #e8ebef; --muted: #9aa4b2; --line: #2a3038;
+      --accent: #7aa7ff; --accent-soft: #1b2a45; --bind: #5fd29a; --bind-soft: #12301f; --guide: #f0c060; --guide-soft: #33280f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  form { display: flex; gap: 8px; margin: 24px 0 10px; }
+  input[type=text] { flex: 1; padding: 12px 14px; font: inherit; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); }
+  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button { padding: 12px 18px; font: inherit; font-weight: 600; border: 0; border-radius: var(--radius); background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: progress; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+  .examples button { background: var(--panel); color: var(--ink); border: 1px solid var(--line); font-weight: 400; font-size: 14px; padding: 6px 10px; }
+  .examples button:hover { border-color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  #answer p { margin: 0 0 .7em; } #answer ul { margin: 0 0 .7em; padding-left: 1.3em; }
+  #answer:empty::before { content: "Ask a question to get a cited answer."; color: var(--muted); }
+  sup.cite a { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 6px; text-decoration: none; margin-left: 2px; }
+  .meta { font-size: 13px; color: var(--muted); margin-top: 8px; font-family: var(--mono); }
+  .src { border-top: 1px solid var(--line); padding: 10px 0; }
+  .src:first-of-type { border-top: 0; padding-top: 0; }
+  .src summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .src summary::-webkit-details-marker { display: none; }
+  .n { font-family: var(--mono); font-weight: 700; color: var(--accent); min-width: 26px; }
+  .ref { font-weight: 600; }
+  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; }
+  .badge.binding { color: var(--bind); background: var(--bind-soft); }
+  .badge.guidance { color: var(--guide); background: var(--guide-soft); }
+  .ranks { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: auto; }
+  .src .body { white-space: pre-wrap; font-size: 14px; color: var(--muted); margin: 8px 0 4px 36px; }
+  .src .body a { color: var(--accent); }
+  .src.cited .n::after { content: " ✓"; color: var(--bind); }
+  .src:target { background: var(--accent-soft); border-radius: 6px; }
+  .pipeline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+  .pipeline span { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+  .pipeline i { font-style: normal; opacity: .6; }
+  .error { color: #c62828; }
+  footer { font-size: 13px; color: var(--muted); margin-top: 28px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Drone Rules Assistant</h1>
+    <p>Ask about U.S. FAA small-drone rules. Answers are generated only from the regulations below, and every claim links to its source.</p>
+  </header>
+
+  <form id="f">
+    <input id="q" type="text" maxlength="500" autocomplete="off" placeholder="e.g. Can I fly over people at a wedding?" aria-label="Your question" required>
+    <button id="go" type="submit">Ask</button>
+  </form>
+  <div class="examples" id="examples"></div>
+
+  <section class="card">
+    <h2>Answer</h2>
+    <div id="answer" aria-live="polite"></div>
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <section class="card" id="sourcesCard" hidden>
+    <h2>Retrieved sources <span style="text-transform:none;letter-spacing:0">— what the model was allowed to read</span></h2>
+    <div id="sources"></div>
+  </section>
+
+  <section class="card">
+    <h2>How this works</h2>
+    <div class="pipeline">
+      <span>question</span><i>→</i><span>thesaurus expansion</span><i>→</i>
+      <span>keyword search (Postgres FTS)</span><i>+</i><span>vector search (gte-small, pgvector)</span><i>→</i>
+      <span>weighted rank fusion</span><i>→</i><span>≥3 binding rules guaranteed</span><i>→</i><span>Claude with native citations</span>
+    </div>
+    <p class="meta" style="font-family:inherit">Indexed: 14 CFR Parts 107, 89, 48 (eCFR), 49 U.S.C. § 44809, FAA AC 107-2A. “kw / vec” shows the rank each search method gave a passage.</p>
+  </section>
+
+  <footer>
+    General information, not legal advice. Always check <a href="https://www.faa.gov/uas" rel="noopener">faa.gov/uas</a> and current NOTAMs/TFRs before flying.
+    Source code &amp; learning guide: <a id="repo" href="#" rel="noopener">GitHub</a>.
+  </footer>
+</main>
+
+<script>
+// ---- configuration (public values only: the endpoint is rate-limited server-side)
+const API_URL = "https://huskvceitxdqwgcieyok.supabase.co/functions/v1/ask";
+document.getElementById("repo").href = "https://github.com/jk01012027/drone-rules-rag";
+
+const EXAMPLES = [
+  "Can I fly at night for a real estate shoot?",
+  "Do I need a license to fly just for fun?",
+  "My old drone has no Remote ID. What are my options?",
+  "How high can I fly near a tall building?",
+  "Can I fly over people at a wedding?",
+  "How often is recurrent training required?",
+];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+for (const ex of EXAMPLES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = ex;
+  b.onclick = () => { $("q").value = ex; ask(ex); };
+  $("examples").appendChild(b);
+}
+
+// The answer arrives as a sequence of text blocks; some carry citations.
+let segments = []; // [{ text, cites: Set<n> }]
+let sources = [];
+
+function renderAnswer() {
+  // Escape first, then apply a tiny safe markdown subset (bold, bullets, paragraphs).
+  let html = segments.map((s) => {
+    let t = esc(s.text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    const sups = [...s.cites].sort((a, b) => a - b).map((n) => `<sup class="cite"><a href="#src-${n}" title="${esc(sources[n - 1]?.ref ?? "")}">${n}</a></sup>`).join("");
+    return t + sups;
+  }).join("");
+  html = html.split(/\n{2,}/).map((para) => {
+    const lines = para.split("\n");
+    if (lines.every((l) => /^\s*[-*•]\s+/.test(l) || !l.trim())) {
+      return "<ul>" + lines.filter((l) => l.trim()).map((l) => `<li>${l.replace(/^\s*[-*•]\s+/, "")}</li>`).join("") + "</ul>";
+    }
+    return `<p>${lines.join("<br>")}</p>`;
+  }).join("");
+  $("answer").innerHTML = html;
+}
+
+function renderSources() {
+  $("sourcesCard").hidden = !sources.length;
+  $("sources").innerHTML = sources.map((s) => {
+    const binding = s.authority !== "guidance";
+    return `<details class="src" id="src-${s.n}">
+      <summary><span class="n">[${s.n}]</span><span class="ref">${esc(s.ref)}</span><span>${esc(s.heading)}</span>
+        <span class="badge ${binding ? "binding" : "guidance"}">${binding ? "binding " + esc(s.authority) : "guidance"}</span>
+        <span class="ranks" title="rank from keyword search / vector search">kw ${s.kwRank ?? "–"} · vec ${s.denseRank ?? "–"}</span></summary>
+      <div class="body">${esc(s.body)}\n\n<a href="${esc(s.url)}" target="_blank" rel="noopener">Open official source ↗</a></div>
+    </details>`;
+  }).join("");
+}
+
+async function ask(question) {
+  question = question.trim();
+  if (!question) return;
+  $("go").disabled = true;
+  segments = []; sources = [];
+  $("answer").innerHTML = ""; $("meta").textContent = "searching…"; renderSources();
+  const t0 = performance.now();
+  try {
+    const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
+    if (!res.ok || !res.body) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
+    // Parse Server-Sent Events from the streamed response body.
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += value;
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const raw = buf.slice(0, i); buf = buf.slice(i + 2);
+        const ev = raw.match(/^event: (.*)$/m)?.[1];
+        const data = JSON.parse(raw.match(/^data: (.*)$/m)?.[1] ?? "null");
+        handle(ev, data, t0);
+      }
+    }
+  } catch (e) {
+    $("answer").innerHTML = `<p class="error">${esc(e.message)}</p>`;
+    $("meta").textContent = "";
+  } finally {
+    $("go").disabled = false;
+  }
+}
+
+function handle(ev, d, t0) {
+  if (ev === "sources") {
+    sources = d; renderSources();
+    $("meta").textContent = `retrieved ${d.length} passages in ${Math.round(performance.now() - t0)} ms · generating…`;
+  } else if (ev === "text") {
+    segments[d.block] ??= { text: "", cites: new Set() };
+    segments[d.block].text += d.text; renderAnswer();
+  } else if (ev === "citation") {
+    segments[d.block] ??= { text: "", cites: new Set() };
+    const n = d.citation.search_result_index + 1;   // index into the sources we sent
+    segments[d.block].cites.add(n);
+    document.getElementById(`src-${n}`)?.classList.add("cited");
+    renderAnswer();
+  } else if (ev === "done") {
+    const u = d.usage || {};
+    $("meta").textContent = `${(d.latencyMs / 1000).toFixed(1)} s` + (d.model ? ` · ${d.model} · ${u.input_tokens ?? "?"} in / ${u.output_tokens ?? "?"} out tokens` : " · retrieval only");
+  } else if (ev === "error") {
+    $("answer").insertAdjacentHTML("beforeend", `<p class="error">${esc(d.message)}</p>`);
+  }
+}
+
+$("f").addEventListener("submit", (e) => { e.preventDefault(); ask($("q").value); });
+</script>
+</body>
+</html>

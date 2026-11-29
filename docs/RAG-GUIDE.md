@@ -350,6 +350,34 @@ What this round taught:
 
 Reproduce: `npm run doc2query` (writes `data/doc-questions.json`), then `npm run eval:llm`. Every LLM output is cached in `eval/cache/llm-retrieval.json`, so reruns are free and identical. `--test` adds the test set; it has now been used.
 
+### The second real set through the full answer eval
+
+The 30 questions of the second real set (21 answerable, 9 off-topic) then went through generation and the judge: baseline and v3, 2 runs each.
+
+| Right behavior | First real set (baseline / v3) | Second real set (baseline / v3) |
+|---|---|---|
+| Answerable | 47% / 47% | **86%** / 81% |
+| Off-topic | 6% / 6% | 22% / 22%* |
+
+| Faithful (answerable questions) | baseline | v3 |
+|---|---|---|
+| My own questions | 86% | 86% |
+| First real set | 66% | 65% |
+| Second real set | 69% | 73% |
+
+\*After correcting one grading error: the judge labelled a correct decline phrased "is not specified in the indexed rules" as an unsupported claim, in all 4 runs of that question. As graded, 11% / 11%.
+
+What it adds to the picture:
+- **When retrieval finds the rule, the answers behave well.** 86% is close to the 89% on my own questions. The two real sets differ because their retrieval differed (53% vs 90% Hit@8), not because generation got worse.
+- **Faithfulness is the real-world gap: about 70% vs 86%.** The worst answers come on questions the documents only partly answer, where the model fills the gap with confident claims of its own:
+  - Asked whether a Part 107 certificate can satisfy a Section 333 exemption, it said "permissible". The FAA says no.
+  - It applied small-drone registration rules (Part 48) to a drone over 55 lb.
+  - It described features of the test-center website that the passage never mentions.
+
+  "Right behavior" passes all three, because it only checks that a correct section was cited. **This is why an eval needs a faithfulness metric, not just "did it cite the right rule".**
+- **v3's scope check adds nothing on real questions, and cost one wrongful decline.** It called DroneZone, the FAA's own registration website, "a private company or association" and declined a real registration question in both runs. Across both real sets it caught 1 of 18 off-topic questions. They're FAA topics that simply aren't indexed, and "who sets the rules?" can't detect that by design. v3 only helps with clear-cut out-of-jurisdiction questions (other countries, state law), which real FAQ traffic rarely contains.
+- **Both remaining real-world failures are one question in disguise: is the answer actually in these passages?** Unsupported claims on partly covered questions, and answers to FAA topics that aren't indexed, would both be caught by a groundedness check. That's the evidence-backed next step. It replaces the imagined one (jurisdiction) that v3 was built for.
+
 ## 7. Next experiments to try in this repo
 
 1. Set `ANTHROPIC_API_KEY` and run `npm run contextualize && npm run index && npm run eval` to measure LLM Contextual Retrieval against the current headers.
@@ -358,7 +386,8 @@ Reproduce: `npm run doc2query` (writes `data/doc-questions.json`), then `npm run
 4. Write 30 more holdout questions from real pilot forum questions, which gives a better estimate than 20.
 5. ~~Build an answer-faithfulness judge~~ Done (§6). Next on that eval:
    - ~~v1, v2, v3 + 2nd reps, ship v3, fresh real-question set~~ Done. The fresh set showed retrieval misses on broad questions (Hit@8 53%).
-   - ~~Multi-query, HyDE, doc2query, validated on a second frozen fresh set~~ Done (§6): none beat the baseline reliably, so nothing shipped. **Next:** a third fresh set (or real questions from `ask_log` once the site has traffic) to test doc2query + HyDE, the best test-set result; a stronger embedding model for broad questions; a groundedness check replacing "who governs".
+   - ~~Multi-query, HyDE, doc2query, validated on a second frozen fresh set~~ Done (§6): none beat the baseline reliably, so nothing shipped.
+   - ~~Second real set through the answer eval~~ Done (§6): answerable 86%, faithfulness ~70% on real questions, v3 adds nothing there. **Next:** a groundedness check ("is the answer in these passages?") to replace "who governs"; a third fresh set (or real questions from `ask_log` once the site has traffic) to validate it and to test doc2query + HyDE; a judge rule for free-form decline phrasing ("not specified in the indexed rules").
    - ~~Judge fixes~~ Done (judge v2, v3 + loop guard).
    - **Calibrate the judge** by re-grading the baseline with Claude (`JUDGE_MODEL`, after adding an API key) and reporting agreement.
    - Run **2 reps** to measure run-to-run noise.

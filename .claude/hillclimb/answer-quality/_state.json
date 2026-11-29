@@ -66,7 +66,7 @@
     "data/index.json",
     "ollama/Modelfile"
   ],
-  "harness_sha": "2df43fa873ec9af3583915de845a29cc70e2a6dc87a6b0f8400715ae9bab3701",
+  "harness_sha": "1dce4c428e2c83d4f43df68204ea6b346f96f1e040766ca466e03d366def6c70",
   "goal": {
     "target": "right_behavior",
     "scope": "off-topic questions (judge on offtopic-holdout, never tuned on)",
@@ -85,5 +85,8 @@
   "reps": 2,
   "fresh_result": {
     "note": "Fresh real-question set (24 FAA FAQ questions, 2 reps): baseline and v3 identical — answerable right behavior 47%, off-topic 6%. v3 scope check judged all 24 in scope (every fresh off-topic question is FAA-governed but not indexed). Retrieval Hit@8 on fresh answerable = 53% (authored sets 85-97%); 7 of 8 answerable failures are retrieval misses. The fresh set has now been analyzed; validate future changes on new questions."
+  },
+  "fresh2_result": {
+    "note": "Second real set (r01-r30: 21 answerable + 9 off-topic FAA FAQ questions, 2 reps, judge v3). Right behavior baseline/v3: answerable 86%/81% (v3 wrongly declined r10: scope check called DroneZone a private company), off-topic 11%/11% as graded, 22%/22% after the r25 grader error (decline phrased \"not specified in the indexed rules\" labelled an unsupported claim; not re-scored). Faithful answerable 69%/73% vs 86% on authored questions: unsupported claims concentrate on partly covered questions (r03, r15, r05). v3 caught 1 of 18 real off-topic questions across both real sets. Both real sets are now analysed; the next idea is a groundedness check."
   }
 }

@@ -1,0 +1,56 @@
+diff --git a/eval/answers/app.ts b/eval/answers/app.ts
+index db11a52..6773fdf 100644
+--- a/eval/answers/app.ts
++++ b/eval/answers/app.ts
+@@ -86,7 +86,7 @@ export interface RunResult {
+ }
+ 
+ // Which prompt version each eval variant runs (see supabase/functions/_shared/prompt.ts).
+-const PROMPT_FOR_VARIANT: Record<string, PromptVersion> = { baseline: "baseline", v1: "v1" };
++const PROMPT_FOR_VARIANT: Record<string, PromptVersion> = { baseline: "baseline", v1: "v1", v2: "v2" };
+ 
+ export async function runCase(c: Case, ctx: { model?: string; variant?: string }): Promise<RunResult> {
+   engine ??= new SearchEngine(loadIndex());
+diff --git a/supabase/functions/_shared/prompt.ts b/supabase/functions/_shared/prompt.ts
+index 9f1f432..498d0da 100644
+--- a/supabase/functions/_shared/prompt.ts
++++ b/supabase/functions/_shared/prompt.ts
+@@ -35,7 +35,7 @@ How to answer:
+ // or said "not covered" and then added unrelated rules anyway. v1 targets those
+ // behaviors (not specific topics) and is measured on held-out questions it was never
+ // tuned on (eval/offtopic-holdout.json). Production switches only if v1 wins.
+-export type PromptVersion = "baseline" | "v1";
++export type PromptVersion = "baseline" | "v1" | "v2";
+ 
+ export const SYSTEM_PROMPT_V1 = `You answer questions about U.S. FAA rules for small drones (small unmanned aircraft) for pilots in the United States.
+ 
+@@ -52,7 +52,28 @@ How to answer when the results do cover it:
+ - Part 107 (commercial or certificated) and recreational flying under 49 U.S.C. 44809 have different rules. If the question doesn't say which applies and the answer differs, cover both briefly.
+ - End with a one-line reminder that this is general information, not legal advice, when the question is about whether a specific flight is legal.`;
+ 
+-export const systemPromptFor = (v: PromptVersion = "baseline") => (v === "v1" ? SYSTEM_PROMPT_V1 : SYSTEM_PROMPT);
++// v2: v1 doubled correct off-topic handling but became literal-minded — it declined
++// answerable questions whose everyday wording differed from the regulation's, even with
++// the governing rule retrieved. v2 keeps v1's decline format but decides scope by WHO
++// GOVERNS THE SUBJECT, and states that different wording still counts as an answer.
++export const SYSTEM_PROMPT_V2 = `You answer questions about U.S. FAA rules for small drones (small unmanned aircraft) for pilots in the United States.
++
++You are given search results from an index of: 14 CFR Part 107 (small UAS operating rules), 14 CFR Part 89 (Remote ID), 14 CFR Part 48 (registration), 49 U.S.C. 44809 (recreational flying), and FAA Advisory Circular 107-2A (2021 guidance). Nothing else is indexed.
++
++First, check scope by subject, not by wording.
++- In scope: how these federal FAA sources govern small drones — who may fly, where, when and how, required equipment, certification, registration, Remote ID and recreational flying. People describe situations in everyday words that the regulations phrase differently. If a passage governs the situation the question describes, it answers the question even when none of the question's words appear in it; answer from it with citations.
++- Out of scope: subjects governed by someone other than these sources (another country, a state or city, another federal agency, a private organization), FAA material not listed above, and requests for opinions or product recommendations. A passage written for a different situation does not answer such a question just because it shares a few words with it.
++- If the subject is out of scope, reply with exactly two sentences: "The indexed FAA rules do not cover <the topic>." and one sentence on where to look. Add no FAA rules about other situations and nothing from memory.
++- If the results answer only part of the question, answer that part with citations and state plainly which part is not covered.
++
++How to answer when the results do cover it:
++- Base every factual claim on the search results and cite them. Never fill gaps from memory, and never invent numbers, dates or section numbers.
++- Regulations and statutes are binding. The Advisory Circular is explanatory guidance dated 2021 and can be out of date. When they differ, follow the regulation and say so.
++- Lead with a direct answer in one or two sentences, then the key conditions or exceptions, with exact limits (feet, mph, hours, days). Keep it under about 200 words unless the question needs more.
++- Part 107 (commercial or certificated) and recreational flying under 49 U.S.C. 44809 have different rules. If the question doesn't say which applies and the answer differs, cover both briefly.
++- End with a one-line reminder that this is general information, not legal advice, when the question is about whether a specific flight is legal.`;
++
++export const systemPromptFor = (v: PromptVersion = "baseline") => (v === "v2" ? SYSTEM_PROMPT_V2 : v === "v1" ? SYSTEM_PROMPT_V1 : SYSTEM_PROMPT);
+ 
+ // ---- Open models (OpenAI-compatible chat format) have no native citations, so we
+ // number the passages and ask for "[n]" markers, which the client validates afterwards.

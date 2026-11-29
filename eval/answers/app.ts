@@ -86,7 +86,7 @@ export interface RunResult {
 }
 
 // Which prompt version each eval variant runs (see supabase/functions/_shared/prompt.ts).
-const PROMPT_FOR_VARIANT: Record<string, PromptVersion> = { baseline: "baseline", v1: "v1" };
+const PROMPT_FOR_VARIANT: Record<string, PromptVersion> = { baseline: "baseline", v1: "v1", v2: "v2" };
 
 export async function runCase(c: Case, ctx: { model?: string; variant?: string }): Promise<RunResult> {
   engine ??= new SearchEngine(loadIndex());

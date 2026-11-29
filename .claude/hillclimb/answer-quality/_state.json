@@ -64,7 +64,7 @@
     "data/index.json",
     "ollama/Modelfile"
   ],
-  "harness_sha": "aeaf595a6a33fb95398658777b5bf44e200ea39b37eb459ee8be067de6393681",
+  "harness_sha": "011892b8302e75597409e3f27ab5cce59103c871bda4c9cb1ce9fa7e893e62a7",
   "goal": {
     "target": "right_behavior",
     "scope": "off-topic questions (judge on offtopic-holdout, never tuned on)",
@@ -75,9 +75,9 @@
       "no false declines on answerable"
     ]
   },
-  "current_round": 1,
+  "current_round": 2,
   "best": {
     "round": 0,
-    "note": "v1 doubled held-out off-topic right behavior (40%->80%) but failed the guardrail: 4/55 answerable questions wrongly declined (was 0/55), answerable right behavior 89%->80%"
+    "note": "Neither v1 nor v2 passes the guardrails (answerable wrongly declined v1 4/55, v2 2/55; answerable right behavior v2 82% vs 89%). v1 vs v2 on held-out off-topic (80% vs 60%, n=10) is within noise. Next: a second rep of all three variants."
   }
 }

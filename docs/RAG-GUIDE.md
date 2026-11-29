@@ -206,6 +206,24 @@ Two more lessons from the round:
 - **Changing the judge's prompt moves unrelated scores.** Judge v2 targeted scope sentences, yet shifted faithfulness on 17 of 75 baseline answers by up to ±0.25 (the average didn't move). Never compare variants graded by different judge versions. [summarize.ts](../eval/answers/summarize.ts) now refuses to.
 - **Keep held-out answers unread** until a decision is made. The v1 analysis read only answerable and seen off-topic transcripts, so the held-out set is still valid for testing v2.
 
+### Round 2 (v2): scope by subject, and hitting the eval's resolution limit
+
+v2 kept v1's strict decline but judged scope by **who governs the subject**, with an explicit rule that a passage governing the situation answers the question even when the words differ ([v2/change.md](../.claude/hillclimb/answer-quality/v2/change.md)).
+
+| | baseline | v1 | v2 |
+|---|---|---|---|
+| Off-topic **held-out** right behavior | 40% | 80% | 60% |
+| Off-topic seen right behavior | 40% | 80% | 80% |
+| Answerable right behavior | **89%** | 80% | 82% |
+| Answerable wrongly declined | **0/55** | 4/55 | 2/55 |
+| Answerable faithfulness | 89% | 83% | 88% |
+
+v2 fixed 5 of v1's 6 lost answerable questions and restored faithfulness. Its 3 new misses weren't refusals: it cited the Advisory Circular instead of the binding rule, a choice that varies from run to run. **Neither version passes the guardrails, so production keeps the baseline.**
+
+The bigger lesson is about **resolution**. With 10 held-out off-topic questions and one run per question, v1's 8/10 vs v2's 6/10 is inside a ±30-point noise band. Part of the answerable drop comes from run-to-run variation in which source the model cites. The same question can flip between runs (g10 answered in the v2 canary but declined in the full v2 run). At this point another prompt tweak would be decided largely by chance. The right next move is more measurement, not more prompt editing: repeat each variant (reps) and add more held-out questions, then decide. This is why serious eval work budgets reps from the start.
+
+Also surfaced: off-topic case **o04 may be mislabelled**. The Advisory Circular's spectrum-authorization section (¶ B.6) discusses the FCC rules it asks about. Labels deserve the same scrutiny as models.
+
 Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model drone-qwen`, then `node eval/answers/summarize.ts`. Any change to the harness files needs `--approve-harness` from a human first.
 
 ## 7. Next experiments to try in this repo
@@ -215,7 +233,7 @@ Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model dron
 3. Add multi-turn chat with LLM query rewriting, and add follow-up questions to the eval set.
 4. Write 30 more holdout questions from real pilot forum questions, which gives a better estimate than 20.
 5. ~~Build an answer-faithfulness judge~~ Done (§6). Next on that eval:
-   - ~~v1: scope check~~ Done: off-topic 40% → 80%, but 4 wrongful declines (see Round 1). **v2:** keep v1's decline rule, but define scope by *who governs the subject* rather than by matching words, so everyday phrasing still counts.
+   - ~~v1, v2 scope prompts~~ Done (Rounds 1–2): neither passes the guardrails yet. **Next: 2nd rep of baseline, v1 and v2** to separate signal from noise, plus ~20 more held-out off-topic questions; resolve the o04 label.
    - ~~Judge fixes~~ Done (judge v2 + loop guard).
    - **Calibrate the judge** by re-grading the baseline with Claude (`JUDGE_MODEL`, after adding an API key) and reporting agreement.
    - Run **2 reps** to measure run-to-run noise.

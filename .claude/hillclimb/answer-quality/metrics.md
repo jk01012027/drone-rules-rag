@@ -8,12 +8,13 @@
 
 Judge: drone-qwen (Qwen3-8B) with thinking on, greedy decoding, version 2. Known limits: lenient on claims that hide a contradiction, and lenient when an off-topic answer cites an unrelated passage. Faithfulness is an optimistic estimate.
 
-## Per-variant comparison (paired, same questions, judge v2)
+## Per-variant comparison (paired, same questions, judge v2, 1 rep each)
 
-| set | metric | baseline | v1 | Δ (95% CI) |
-|---|---|---|---|---|
-| off-topic held-out (10) | right_behavior | 40% | 80% | +40 (−10…+80) |
-| off-topic seen (10) | right_behavior | 40% | 80% | +40 (+10…+70) |
-| answerable (55) | right_behavior | 89% | 80% | −9 (−18…0) |
-| answerable (55) | wrongly declined | 0/55 | 4/55 | — |
-| answerable (55) | faithful | 89% | 83% | −6 (−13…+1) |
+| set | metric | baseline | v1 | v2 | v2 Δ vs baseline (95% CI) |
+|---|---|---|---|---|---|
+| off-topic held-out (10) | right_behavior | 40% | 80% | 60% | +20 (−20…+60) |
+| off-topic seen (10) | right_behavior | 40% | 80% | 80% | +40 (+10…+70) |
+| answerable (55) | right_behavior | 89% | 80% | 82% | −7 (−15…−2) |
+| answerable (55) | wrongly declined | 0/55 | 4/55 | 2/55 | — |
+| answerable (55) | faithful | 89% | 83% | 88% | −1 (−6…+4) |
+| off-topic seen (10) | faithful | 68% | 90% | 99% | +31 (+9…+55) |

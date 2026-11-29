@@ -1,0 +1,5 @@
+{
+  "description": "Scope by governing subject, not wording; v1 decline format kept",
+  "target": "system_prompt",
+  "note": "Restored 5 of v1's 6 lost answerable cases and answerable faithfulness (88%); still 2 wrongful declines; 3 new answerable misses cite Advisory Circular instead of the labelled binding rule (possibly run-to-run noise, 1 rep)."
+}

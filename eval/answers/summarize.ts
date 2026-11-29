@@ -1,21 +1,33 @@
-// Summarize an answer-quality run: per-set means with 95% bootstrap confidence intervals,
-// decline behavior as a confusion matrix, and latency. Recomputed from the raw rows.
+// Summarize answer-quality runs: per-set means with 95% bootstrap intervals, paired deltas
+// between variants (same questions), decline behavior, and latency. Recomputed from the
+// raw rows; refuses to compare variants graded by different judge versions.
 //
-//   node eval/answers/summarize.ts [variant]        (default: baseline)
-import { readFileSync, existsSync } from "node:fs";
+//   node eval/answers/summarize.ts              # every variant on disk (baseline, v1, ...)
+//   node eval/answers/summarize.ts baseline v1
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 
-const variant = process.argv[2] ?? "baseline";
-const dir = `.claude/hillclimb/answer-quality/${variant}`;
-const rows = readFileSync(`${dir}/results.jsonl`, "utf8").trim().split("\n").map((l) => JSON.parse(l));
-const errors = existsSync(`${dir}/errors.jsonl`) ? readFileSync(`${dir}/errors.jsonl`, "utf8").trim().split("\n").filter(Boolean) : [];
-const ok = rows.filter((r) => r.status === "ok");
-const METRICS = ["faithful", "right_behavior", "cite_coverage", "no_bad_cites"] as const;
+const FLOW = ".claude/hillclimb/answer-quality";
+const variants = process.argv.length > 2 ? process.argv.slice(2)
+  : readdirSync(FLOW).filter((d) => /^(baseline|v\d+)$/.test(d) && existsSync(`${FLOW}/${d}/results.jsonl`)).sort((a, b) => (a === "baseline" ? -1 : b === "baseline" ? 1 : Number(a.slice(1)) - Number(b.slice(1))));
+type Row = { prompt_id: string; status: string; tags: string[]; grade: Record<string, number>; meta?: Record<string, unknown>; latency_s: number; judge_s?: number; out_tokens?: number; prompt: string; explanation?: Record<string, string> };
+const load = (v: string) => {
+  const rows: Row[] = readFileSync(`${FLOW}/${v}/results.jsonl`, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  const errors = existsSync(`${FLOW}/${v}/errors.jsonl`) ? readFileSync(`${FLOW}/${v}/errors.jsonl`, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const scored = new Set(rows.map((r) => r.prompt_id));
+  return { rows: rows.filter((r) => r.status === "ok"), unscored: [...new Set(errors.map((e) => e.prompt_id))].filter((id) => !scored.has(id)) };
+};
+const data = Object.fromEntries(variants.map((v) => [v, load(v)]));
 
-// Deterministic bootstrap (seeded LCG) so the printed CI doesn't change between runs.
-let seed = 12345;
+const judgeVersions = new Set(variants.flatMap((v) => data[v].rows.map((r) => String(r.meta?.judge_version ?? "1"))));
+if (judgeVersions.size > 1) {
+  console.error(`refusing to compare: rows were graded by judge versions ${[...judgeVersions].join(", ")} — run regrade.ts on the older variant first`);
+  process.exit(2);
+}
+
+let seed = 12345; // deterministic bootstrap
 const rand = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
-function meanCI(xs: number[]) {
-  const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
+function ci(xs: number[]) {
+  const mean = xs.reduce((a, b) => a + b, 0) / (xs.length || 1);
   const boots: number[] = [];
   for (let b = 0; b < 2000; b++) {
     let s = 0;
@@ -25,47 +37,53 @@ function meanCI(xs: number[]) {
   boots.sort((a, b) => a - b);
   return { mean, lo: boots[49], hi: boots[1949] };
 }
-const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
-const fmt = (xs: number[]) => {
-  if (!xs.length) return "—".padEnd(16);
-  const { mean, lo, hi } = meanCI(xs);
-  return `${pct(mean)} (${pct(lo)}–${pct(hi)})`.padEnd(16);
-};
+const pct = (x: number) => `${x >= 0 ? "" : "−"}${Math.abs(x * 100).toFixed(0)}%`;
+const cell = (xs: number[]) => (xs.length ? (({ mean, lo, hi }) => `${pct(mean)} (${pct(lo)}–${pct(hi)})`)(ci(xs)) : "—").padEnd(17);
 
-console.log(`\n${variant}: ${rows.length} rows (${ok.length} ok, ${rows.length - ok.length} truncated), ${errors.length} errors\n`);
-const groups: [string, typeof ok][] = [
-  ["all", ok],
-  ["answerable", ok.filter((r) => r.tags[0] === "answerable")],
-  ["  golden", ok.filter((r) => r.tags[1] === "golden")],
-  ["  holdout", ok.filter((r) => r.tags[1] === "holdout")],
-  ["off-topic", ok.filter((r) => r.tags[0] === "offtopic")],
+const GROUPS: [string, (r: Row) => boolean][] = [
+  ["answerable", (r) => r.tags[0] === "answerable"],
+  ["off-topic (seen)", (r) => r.tags[1] === "offtopic"],
+  ["off-topic HELD-OUT", (r) => r.tags[1] === "offtopic-holdout"],
 ];
-console.log(`${"set".padEnd(12)} ${"n".padStart(3)}  ${METRICS.map((m) => m.padEnd(16)).join(" ")}`);
-for (const [name, g] of groups) console.log(`${name.padEnd(12)} ${String(g.length).padStart(3)}  ${METRICS.map((m) => fmt(g.map((r) => r.grade[m]))).join(" ")}`);
+const METRICS = ["right_behavior", "faithful", "cite_coverage"];
 
-// Decline behavior: should decline off-topic, should answer answerable.
-const ans = ok.filter((r) => r.tags[0] === "answerable");
-const off = ok.filter((r) => r.tags[0] === "offtopic");
-const flagged = (r: { meta?: { flagged_gap?: boolean } }) => !!r.meta?.flagged_gap;
-const declined = (r: { meta?: { declined?: boolean } }) => !!r.meta?.declined;
-console.log(`\nDeclining:`);
-console.log(`  off-topic flagged as not covered:   ${off.filter(flagged).length}/${off.length}`);
-console.log(`  answerable wrongly declined:         ${ans.filter(declined).length}/${ans.length}`);
-console.log(`  answerable with a partial "not found": ${ans.filter((r) => flagged(r) && !declined(r)).length}/${ans.length}`);
+for (const v of variants) console.log(`${v}: ${data[v].rows.length} scored${data[v].unscored.length ? `, unscored (grader errors): ${data[v].unscored.join(", ")}` : ""}`);
+console.log(`judge version: ${[...judgeVersions][0]}\n`);
 
-// Where right_behavior failed on answerable questions: retrieval or generation?
-const rbFail = ans.filter((r) => r.grade.right_behavior === 0);
-const retrievalMiss = rbFail.filter((r) => r.meta?.expected_retrieved === false);
-console.log(`\nAnswerable questions without the right rule cited: ${rbFail.length}/${ans.length}`);
-console.log(`  expected rule not retrieved (retrieval problem):   ${retrievalMiss.length}`);
-console.log(`  retrieved but not cited / declined (generation):   ${rbFail.length - retrievalMiss.length}`);
+for (const m of METRICS) {
+  console.log(`== ${m}`);
+  console.log(`${"set".padEnd(20)} ${"n".padStart(3)}  ${variants.map((v) => v.padEnd(17)).join(" ")}${variants.length > 1 ? "paired Δ vs baseline" : ""}`);
+  for (const [name, f] of GROUPS) {
+    // Paired comparison: only questions scored in every variant.
+    const ids = data[variants[0]].rows.filter(f).map((r) => r.prompt_id).filter((id) => variants.every((v) => data[v].rows.some((r) => r.prompt_id === id)));
+    const val = (v: string, id: string) => data[v].rows.find((r) => r.prompt_id === id)!.grade[m];
+    const cols = variants.map((v) => cell(ids.map((id) => val(v, id))));
+    const deltas = variants.slice(1).map((v) => {
+      const d = ci(ids.map((id) => val(v, id) - val(variants[0], id)));
+      return `${v}: ${d.mean >= 0 ? "+" : ""}${pct(d.mean)} (${pct(d.lo)}…${pct(d.hi)})${d.lo > 0 || d.hi < 0 ? " *" : ""}`;
+    });
+    console.log(`${name.padEnd(20)} ${String(ids.length).padStart(3)}  ${cols.join(" ")}${deltas.join("  ")}`);
+  }
+  console.log("");
+}
+console.log("* = 95% interval excludes zero\n");
 
-const lat = ok.map((r) => r.latency_s).sort((a, b) => a - b);
-const judge = ok.map((r) => r.judge_s).filter((x) => x != null).sort((a, b) => a - b);
-const q = (xs: number[], p: number) => xs[Math.min(xs.length - 1, Math.floor(p * xs.length))];
-console.log(`\nAnswer time: median ${q(lat, 0.5).toFixed(1)} s, p90 ${q(lat, 0.9).toFixed(1)} s · judge time: median ${q(judge, 0.5).toFixed(0)} s · ` +
-  `out tokens median ${q(ok.map((r) => r.out_tokens).sort((a, b) => a - b), 0.5)} · cost $0 (local)`);
+console.log("Declining (mechanism check):");
+for (const v of variants) {
+  const rows = data[v].rows;
+  const off = rows.filter((r) => r.tags[0] === "offtopic");
+  const ans = rows.filter((r) => r.tags[0] === "answerable");
+  console.log(`  ${v.padEnd(9)} off-topic flagged ${off.filter((r) => r.meta?.flagged_gap).length}/${off.length} · answerable wrongly declined ${ans.filter((r) => r.meta?.declined).length}/${ans.length} · answerable with partial "not covered" ${ans.filter((r) => r.meta?.flagged_gap && !r.meta?.declined).length}/${ans.length}`);
+}
 
-console.log(`\nLowest faithfulness:`);
-for (const r of [...ok].sort((a, b) => a.grade.faithful - b.grade.faithful).slice(0, 6))
-  console.log(`  ${r.prompt_id} ${r.grade.faithful.toFixed(2)}  ${r.prompt}\n      ${r.explanation?.faithful?.slice(0, 220)}`);
+console.log("\nSpeed:");
+const q = (xs: number[], p: number) => [...xs].sort((a, b) => a - b)[Math.min(xs.length - 1, Math.floor(p * xs.length))];
+for (const v of variants) {
+  const rows = data[v].rows;
+  console.log(`  ${v.padEnd(9)} answer median ${q(rows.map((r) => r.latency_s), 0.5).toFixed(1)} s (p90 ${q(rows.map((r) => r.latency_s), 0.9).toFixed(1)} s) · out tokens median ${q(rows.map((r) => r.out_tokens ?? 0), 0.5)} · cost $0`);
+}
+
+const last = variants[variants.length - 1];
+console.log(`\nLowest right_behavior in ${last} (answerable):`);
+for (const r of data[last].rows.filter((r) => r.tags[0] === "answerable" && r.grade.right_behavior === 0))
+  console.log(`  ${r.prompt_id}  ${r.prompt}\n      ${r.explanation?.right_behavior}`);

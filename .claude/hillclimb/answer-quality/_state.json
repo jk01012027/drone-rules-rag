@@ -54,6 +54,7 @@
     "eval/golden.json",
     "eval/holdout.json",
     "eval/offtopic.json",
+    "eval/offtopic-holdout.json",
     "src/generate-openai.ts",
     "src/search.ts",
     "src/embed.ts",
@@ -63,5 +64,20 @@
     "data/index.json",
     "ollama/Modelfile"
   ],
-  "harness_sha": "e4f683df4516a0deb7c288ae5537f7f369a651f830742f03c37eae513971d907"
+  "harness_sha": "aeaf595a6a33fb95398658777b5bf44e200ea39b37eb459ee8be067de6393681",
+  "goal": {
+    "target": "right_behavior",
+    "scope": "off-topic questions (judge on offtopic-holdout, never tuned on)",
+    "direction": "higher",
+    "hold": [
+      "right_behavior on answerable",
+      "faithful",
+      "no false declines on answerable"
+    ]
+  },
+  "current_round": 1,
+  "best": {
+    "round": 0,
+    "note": "v1 doubled held-out off-topic right behavior (40%->80%) but failed the guardrail: 4/55 answerable questions wrongly declined (was 0/55), answerable right behavior 89%->80%"
+  }
 }

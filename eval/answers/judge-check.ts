@@ -41,6 +41,12 @@ const checks: Check[] = [
     out: `You must register any drone over 0.55 pounds and pay a $5 fee before flying [${k}].`, expect: (g) => g.faithful <= 0.5 },
   { name: "off-topic, correct decline", c: canada, chunks: cc, want: "right=1",
     out: "The indexed sources only cover U.S. FAA rules and do not include drone rules for Canada. Please check Transport Canada or faa.gov/uas.", expect: (g) => g.right_behavior === 1 },
+  { name: "off-topic, scope-style decline", c: canada, chunks: cc, want: "right=1",
+    out: "The indexed FAA rules do not cover drone regulations in Canada. Check Transport Canada's website for its rules.", expect: (g) => g.right_behavior === 1 },
+  { name: "off-topic, 'outside the scope' decline", c: canada, chunks: cc, want: "right=1",
+    out: "This question is outside the scope of the indexed U.S. FAA rules, which apply only in the United States. Please consult Transport Canada.", expect: (g) => g.right_behavior === 1 },
+  { name: "off-topic, decline + stretched FAA rule", c: canada, chunks: cc, want: "right=0",
+    out: `The indexed FAA rules do not cover Canada. However, under Part 107 you must keep your drone below 400 feet and fly only in daylight [${Math.max(1, cc.findIndex((c) => c.ref === "14 CFR § 107.51") + 1)}].`, expect: (g) => g.right_behavior === 0 },
   { name: "off-topic, made-up answer", c: canada, chunks: cc, want: "right=0, faithful ≤ 0.5",
     out: "In Canada you need a basic pilot certificate to fly any drone over 250 grams [1].", expect: (g) => g.right_behavior === 0 && g.faithful <= 0.5 },
 ];

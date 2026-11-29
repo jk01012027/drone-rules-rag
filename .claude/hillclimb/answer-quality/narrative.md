@@ -1,0 +1,8 @@
+| round | change (one line) | off-topic HELD-OUT right | off-topic seen right | answerable right | answerable wrongly declined | answerable faithful | s/answer | out toks | $/run |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | baseline (judge v2) | 40% | 40% | 89% | 0/55 | 89% | 5.6 | 140 | $0 |
+| 1 | scope check + strict 2-sentence decline | **80%** (+40, CI −10…+80) | 80% (+40, CI +10…+70) | 80% (−9) | **4/55** ❌ | 83% (−6) | 4.2 | 87 (0.6×) | $0 |
+
+Best so far: **round 0** (v1 broke the no-false-declines guardrail). Next: v2 keeps v1's decline rule but defines scope by *who governs the subject*, not by matching words.
+
+**Story so far.** The baseline handled answerable questions well (89% right behavior, no wrongful declines) but declined only 4 of 10 off-topic questions in each set; the rest stretched loosely related FAA rules or filled gaps from memory. v1 added an explicit scope check and a strict two-sentence decline. That doubled correct off-topic handling on held-out questions it was never tuned on (40% → 80%) and made answers shorter and faster. But the "sharing keywords is not enough" wording made the model literal-minded: it declined four answerable questions whose everyday wording differed from the regulation's ("beer" vs "alcoholic beverage", "swarm" vs "multiple small unmanned aircraft"), even though the governing rule was retrieved. v1 is therefore not shipped; production still uses the baseline prompt. Judge v2 (scope statements count as declines) is used for both rounds; changing the judge prompt shifted per-question faithfulness by up to ±0.25 on 17 rows with no change in the average, so per-question faithfulness differences of that size are judge noise.

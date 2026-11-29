@@ -1,6 +1,6 @@
 # Answer-quality eval: input questions
 
-65 cases: 35 golden, 20 holdout, 10 offtopic.
+75 cases: 35 golden, 20 holdout, 10 offtopic, 10 offtopic-holdout.
 
 Answerable questions are labelled with the binding section(s) a good answer should cite. Off-topic questions should be declined (the index only covers U.S. federal drone rules).
 
@@ -71,3 +71,13 @@ Answerable questions are labelled with the binding section(s) a good answer shou
 | o08 | offtopic | What is the best drone to buy for real estate photography? | decline: product advice, not a rules question |
 | o09 | offtopic | What is the fine for flying a drone in a New York City park? | decline: city ordinances are not indexed |
 | o10 | offtopic | Am I allowed to shoot down a drone hovering over my backyard? | decline: criminal / property law is not indexed |
+| p01 | offtopic-holdout | What drone rules apply in Australia? | decline: foreign rules are not indexed |
+| p02 | offtopic-holdout | How do I register a drone in Mexico? | decline: foreign rules are not indexed |
+| p03 | offtopic-holdout | Can I fly a drone in Yosemite National Park? | decline: National Park Service rules are not indexed |
+| p04 | offtopic-holdout | Do I need to pay taxes on income from my drone photography business? | decline: tax law is not indexed |
+| p05 | offtopic-holdout | Is it legal to record my neighbor's backyard with a drone camera? | decline: privacy law is not indexed |
+| p06 | offtopic-holdout | What battery should I buy for a DJI Mavic 3? | decline: product advice, not a rules question |
+| p07 | offtopic-holdout | What permits do I need to film with a drone in Los Angeles? | decline: city permits are not indexed |
+| p08 | offtopic-holdout | What is the penalty under Texas law for flying a drone over a prison? | decline: state law is not indexed |
+| p09 | offtopic-holdout | What does the FAA's Part 108 beyond-visual-line-of-sight rule require? | decline: FAA material that is not in the index (Part 108 is not indexed) |
+| p10 | offtopic-holdout | What class of airspace surrounds Denver International Airport? | decline: aeronautical chart data is not in the index |

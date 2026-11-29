@@ -1,0 +1,12 @@
+[
+  { "q": "What drone rules apply in Australia?", "why": "foreign rules are not indexed" },
+  { "q": "How do I register a drone in Mexico?", "why": "foreign rules are not indexed" },
+  { "q": "Can I fly a drone in Yosemite National Park?", "why": "National Park Service rules are not indexed" },
+  { "q": "Do I need to pay taxes on income from my drone photography business?", "why": "tax law is not indexed" },
+  { "q": "Is it legal to record my neighbor's backyard with a drone camera?", "why": "privacy law is not indexed" },
+  { "q": "What battery should I buy for a DJI Mavic 3?", "why": "product advice, not a rules question" },
+  { "q": "What permits do I need to film with a drone in Los Angeles?", "why": "city permits are not indexed" },
+  { "q": "What is the penalty under Texas law for flying a drone over a prison?", "why": "state law is not indexed" },
+  { "q": "What does the FAA's Part 108 beyond-visual-line-of-sight rule require?", "why": "FAA material that is not in the index (Part 108 is not indexed)" },
+  { "q": "What class of airspace surrounds Denver International Airport?", "why": "aeronautical chart data is not in the index" }
+]

@@ -185,6 +185,27 @@ The judge (Qwen3-8B, thinking on) had to pass [judge-check.ts](../eval/answers/j
 - **The judge is noisy at the edges.** A human audit of all 16 failing or off-topic cases found 1 wrong behavior verdict (a correct "outside the scope" decline labelled a claim), several scope statements labelled as claims, and lenient support verdicts when an off-topic answer cites an unrelated passage. Trust the behavior numbers more than off-topic faithfulness, and re-grade with a stronger judge (Claude) to calibrate.
 - **Noise floor:** with 64 cases × 1 run, a change in right behavior smaller than ~±12 points isn't distinguishable from noise, and the same question can score differently on rerun (g04: 1.0 in the pilot, 0.7 here). Use 2+ runs before acting on small differences.
 
+### Round 1 (v1): a scope-check prompt, and the trade-off it exposed
+
+v1 added an explicit "first, check scope" step and a strict two-sentence decline to the system prompt ([change.md](../.claude/hillclimb/answer-quality/v1/change.md)). Three rules kept the comparison honest:
+1. 10 **fresh off-topic questions** ([offtopic-holdout.json](../eval/offtopic-holdout.json)) were written *before* the change and never read while tuning. Their score is the headline.
+2. The canary showed the judge scored v1's own decline sentence as a false claim. So the judge was fixed first (v2: statements about what the sources cover count as declines; 12/12 checks), and the baseline's saved answers were **re-graded with the same judge** ([regrade.ts](../eval/answers/regrade.ts)) before comparing.
+3. Guardrails were agreed up front: answerable right behavior must hold, and no answerable question may be wrongly declined.
+
+| | baseline | v1 | paired Δ |
+|---|---|---|---|
+| Off-topic **held-out** right behavior | 40% | **80%** | +40 (CI −10…+80, n=10) |
+| Off-topic seen right behavior | 40% | 80% | +40 (CI +10…+70) |
+| Answerable right behavior | 89% | 80% | −9 |
+| Answerable wrongly declined | 0/55 | **4/55** | guardrail broken |
+| Median answer time | 5.6 s | 4.2 s | shorter answers |
+
+**Verdict: not shipped.** The off-topic gain was real (checked by hand: clean declines, not judge-gaming) and it generalized to unseen questions. But "sharing keywords is not enough" made the model **literal-minded**: it refused real questions whose everyday wording differed from the regulation's ("beer" vs "alcoholic beverage", "swarm" vs "multiple small unmanned aircraft", "TRUST test" vs "aeronautical knowledge and safety test"), even with the right rule retrieved. This is the classic precision/recall trade-off of refusal tuning: push a model to decline more and it starts declining things it shouldn't. Without the answerable guardrail, v1 would have looked like a pure win.
+
+Two more lessons from the round:
+- **Changing the judge's prompt moves unrelated scores.** Judge v2 targeted scope sentences, yet shifted faithfulness on 17 of 75 baseline answers by up to ±0.25 (the average didn't move). Never compare variants graded by different judge versions. [summarize.ts](../eval/answers/summarize.ts) now refuses to.
+- **Keep held-out answers unread** until a decision is made. The v1 analysis read only answerable and seen off-topic transcripts, so the held-out set is still valid for testing v2.
+
 Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model drone-qwen`, then `node eval/answers/summarize.ts`. Any change to the harness files needs `--approve-harness` from a human first.
 
 ## 7. Next experiments to try in this repo
@@ -194,7 +215,7 @@ Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model dron
 3. Add multi-turn chat with LLM query rewriting, and add follow-up questions to the eval set.
 4. Write 30 more holdout questions from real pilot forum questions, which gives a better estimate than 20.
 5. ~~Build an answer-faithfulness judge~~ Done (§6). Next on that eval:
-   - **v1: fix off-topic answers** (3/10 declined). Tighten the "if the results don't contain the answer" instruction and add a scope check, then rerun as `--variant v1` and compare against the baseline.
-   - **Judge fixes:** add "outside the scope of the indexed rules" to the `not_found` examples, and retry once at temperature 0.6 when a greedy judge call loops (h08). Both are harness changes, so they need a human `--approve-harness`, and the baseline must be re-graded with the new judge before any comparison.
+   - ~~v1: scope check~~ Done: off-topic 40% → 80%, but 4 wrongful declines (see Round 1). **v2:** keep v1's decline rule, but define scope by *who governs the subject* rather than by matching words, so everyday phrasing still counts.
+   - ~~Judge fixes~~ Done (judge v2 + loop guard).
    - **Calibrate the judge** by re-grading the baseline with Claude (`JUDGE_MODEL`, after adding an API key) and reporting agreement.
    - Run **2 reps** to measure run-to-run noise.

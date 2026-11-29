@@ -1,0 +1,5 @@
+{
+  "description": "Scope check + strict two-sentence decline in the system prompt",
+  "target": "system_prompt",
+  "note": "Off-topic gain verified by hand on the seen set (clean declines, not judge-gaming). Rejected: over-declines answerable questions phrased in everyday words."
+}

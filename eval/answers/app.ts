@@ -41,7 +41,7 @@ export interface Case {
   id: string;
   prompt: string;
   tags: string[]; // [kind, set] — kind groups the report
-  meta: { kind: "answerable" | "offtopic"; set: string; expect: string[]; why?: string };
+  meta: { kind: "answerable" | "offtopic"; set: string; expect: string[]; why?: string; source?: string };
 }
 
 export function loadCases(): Case[] {
@@ -68,7 +68,16 @@ export function loadCases(): Case[] {
     tags: ["offtopic", "offtopic-holdout"],
     meta: { kind: "offtopic" as const, set: "offtopic-holdout", expect: [], why: o.why },
   }));
-  return [...answerable("eval/golden.json", "golden", "g"), ...answerable("eval/holdout.json", "holdout", "h"), ...offtopic, ...offtopicHoldout];
+  // FRESH held-out set (written after v3 shipped, from real public questions on faa.gov,
+  // labelled from the regulation text — never from system output). The offtopic-holdout
+  // set above has been inspected and is spent; this one is the honest test for new rounds.
+  const fresh = read("eval/fresh-holdout.json").map((f: { q: string; kind: "answerable" | "offtopic"; expect?: string[]; why?: string; source: string }, i: number) => ({
+    id: `f${pad(i + 1)}`,
+    prompt: f.q,
+    tags: [f.kind, "fresh"],
+    meta: { kind: f.kind, set: "fresh", expect: f.expect ?? [], why: f.why, source: f.source },
+  }));
+  return [...answerable("eval/golden.json", "golden", "g"), ...answerable("eval/holdout.json", "holdout", "h"), ...offtopic, ...offtopicHoldout, ...fresh];
 }
 
 // ---------------------------------------------------------------- run the app

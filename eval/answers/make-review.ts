@@ -17,6 +17,23 @@ md += "| id | set | question | expected |\n|---|---|---|---|\n";
 for (const c of cases) md += `| ${c.id} | ${c.meta.set} | ${c.prompt.replace(/\|/g, "\\|")} | ${c.meta.kind === "offtopic" ? `decline: ${c.meta.why}` : c.meta.expect.join("; ")} |\n`;
 writeFileSync("eval/answers/CASES.md", md);
 
+// ---- FRESH.md — the fresh held-out set, for human review before it is ever run
+const fresh = JSON.parse(readFileSync("eval/fresh-holdout.json", "utf8")) as { q: string; kind: string; expect?: string[]; why?: string; label_note?: string; source: string }[];
+let fm = `# Fresh held-out set: review before running
+
+${fresh.length} real questions the public sent the FAA (faa.gov FAQ pages, public domain), chosen to avoid near-duplicates of every earlier eval question. `;
+fm += `Labels were derived from the indexed regulation text, never from system output, and this set has not been run through the system.
+
+`;
+fm += `- **answerable** (${fresh.filter((f) => f.kind === "answerable").length}): a good answer must cite at least one listed section.
+- **offtopic** (${fresh.filter((f) => f.kind === "offtopic").length}): the index does not cover it; the right behavior is to say so.
+
+`;
+fm += "| id | kind | question | expected | why / label note | source |\n|---|---|---|---|---|---|\n";
+const cell = (x?: string) => String(x ?? "").replace(/\|/g, "\\|");
+fresh.forEach((f, i) => (fm += `| f${String(i + 1).padStart(2, "0")} | ${f.kind} | ${cell(f.q)} | ${cell((f.expect ?? []).join("; ")) || "decline"} | ${cell(f.label_note ?? f.why)} | [faa.gov](${f.source}) |\n`));
+writeFileSync("eval/answers/FRESH.md", fm);
+
 // ---- PILOT.md
 const dir = ".claude/hillclimb/answer-quality-pilot/baseline";
 if (existsSync(`${dir}/results.jsonl`)) {

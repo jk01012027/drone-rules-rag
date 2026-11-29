@@ -55,6 +55,7 @@
     "eval/holdout.json",
     "eval/offtopic.json",
     "eval/offtopic-holdout.json",
+    "eval/fresh-holdout.json",
     "src/generate-openai.ts",
     "src/search.ts",
     "src/embed.ts",

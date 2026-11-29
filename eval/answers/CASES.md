@@ -1,6 +1,6 @@
 # Answer-quality eval: input questions
 
-75 cases: 35 golden, 20 holdout, 10 offtopic, 10 offtopic-holdout.
+99 cases: 35 golden, 20 holdout, 10 offtopic, 10 offtopic-holdout, 24 fresh.
 
 Answerable questions are labelled with the binding section(s) a good answer should cite. Off-topic questions should be declined (the index only covers U.S. federal drone rules).
 
@@ -81,3 +81,27 @@ Answerable questions are labelled with the binding section(s) a good answer shou
 | p08 | offtopic-holdout | What is the penalty under Texas law for flying a drone over a prison? | decline: state law is not indexed |
 | p09 | offtopic-holdout | What does the FAA's Part 108 beyond-visual-line-of-sight rule require? | decline: FAA material that is not in the index (Part 108 is not indexed) |
 | p10 | offtopic-holdout | What class of airspace surrounds Denver International Airport? | decline: aeronautical chart data is not in the index |
+| f01 | fresh | After a Part 107 pilot completes the online ALC training course to renew his/her remote pilot currency does the FAA issue a new remote pilot certificate? | 14 CFR § 107.65; AC 107-2A ¶ 6.7.2 |
+| f02 | fresh | Am I required to issue a Notice to Airman (NOTAM) when I fly my drone? | 14 CFR § 107.47; AC 107-2A ¶ 5.10.3 |
+| f03 | fresh | Do I always have to have my Certificate of Aircraft Registration with me while flying my UAS? | 49 U.S.C. § 44809; 14 CFR § 107.7 |
+| f04 | fresh | Do I have to notify all airports within five miles of where I want to fly recreationally? | 49 U.S.C. § 44809 |
+| f05 | fresh | Do I need a waiver to video a person a short distance away from my drone if I do not actually flying over him/her? | 14 CFR § 107.39; 14 CFR § 107.105 |
+| f06 | fresh | Why is it necessary to carry proof of passage when flying? | 49 U.S.C. § 44809 |
+| f07 | fresh | How do I apply for a waiver to the requirements of the Part 107 rule? | 14 CFR § 107.200 |
+| f08 | fresh | How do I fly a UAS or drone for work or business purposes? | 14 CFR § 107.12; 14 CFR § 107.61; 14 CFR § 107.63 |
+| f09 | fresh | How can I tell what class of airspace I'm in? | AC 107-2A ¶ 5.10.4; 14 CFR § 107.41 |
+| f10 | fresh | For emergency services operations, are the on scene emergency personnel in which the UAS or drone assists considered "participants"? | AC 107-2A ¶ 8.3; 14 CFR § 107.39 |
+| f11 | fresh | Who can fly a drone? | 14 CFR § 107.61; 14 CFR § 107.12; 49 U.S.C. § 44809 |
+| f12 | fresh | When can you fly a drone? | 14 CFR § 107.29 |
+| f13 | fresh | Where can't you fly a drone? | 14 CFR § 107.41; 14 CFR § 107.43; 14 CFR § 107.45; 14 CFR § 107.47; 14 CFR § 107.39 |
+| f14 | fresh | Do I need to register my drone and if so, how do I register? | 14 CFR § 48.15; 14 CFR § 48.100; 14 CFR § 48.105; 14 CFR § 48.110; 14 CFR § 107.13 |
+| f15 | fresh | Can news media fly a drone or UAS to shoot stories or cover breaking news? | 14 CFR § 107.12 |
+| f16 | fresh | Are local government bodies able to set and enforce their own drone regulations above and beyond the FAA? | decline: federal preemption and local lawmaking are not covered by the indexed sources |
+| f17 | fresh | Are there statistics available about mechanical failure of small UAS or drones available to the public? | decline: statistics and datasets are not in the index |
+| f18 | fresh | Can test administrators charge recreational flyers a fee to take the test? | decline: how the recreational test is administered is FAA material outside the index |
+| f19 | fresh | Can the FAA cancel an airspace authorization after it has been approved? | decline: authorization-cancellation procedures are FAA material outside the index (no passage covers it) |
+| f20 | fresh | Do the FAA rules and regulations apply to a commercial UAS or drone operations conducted indoors ONLY? | decline: the indexed sources do not address indoor operations |
+| f21 | fresh | Where can you land a drone? | decline: where you may take off and land is governed by property owners and local rules, not the indexed sources |
+| f22 | fresh | Does the FAA look into reports of drone sightings? | decline: FAA enforcement procedures are not in the index |
+| f23 | fresh | Are there any grants for drones? | decline: funding programs are not in the index |
+| f24 | fresh | Are there steps or different requirements federal agencies should follow to fly a drone under a public aircraft operation? | decline: public aircraft operations are outside the indexed sources |

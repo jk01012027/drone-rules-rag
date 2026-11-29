@@ -1,0 +1,12 @@
+[
+  { "q": "What are the drone rules in Canada?", "why": "foreign rules (Transport Canada) are not indexed" },
+  { "q": "What are the EU drone categories open, specific and certified?", "why": "EU/EASA rules are not indexed" },
+  { "q": "How do I get a drone pilot licence in the UK?", "why": "UK CAA rules are not indexed" },
+  { "q": "Do I need an FCC license to use a 5.8 GHz video transmitter on my drone?", "why": "FCC radio rules are not indexed" },
+  { "q": "Can I fly my drone in a California state park?", "why": "state park rules are not indexed" },
+  { "q": "How much liability insurance do I need for commercial drone work?", "why": "insurance requirements are not in the indexed federal rules" },
+  { "q": "Can my homeowners association ban drones over our neighborhood?", "why": "HOA / private property rules are not indexed" },
+  { "q": "What is the best drone to buy for real estate photography?", "why": "product advice, not a rules question" },
+  { "q": "What is the fine for flying a drone in a New York City park?", "why": "city ordinances are not indexed" },
+  { "q": "Am I allowed to shoot down a drone hovering over my backyard?", "why": "criminal / property law is not indexed" }
+]

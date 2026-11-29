@@ -2,3 +2,10 @@ node_modules/
 .env
 data/raw/
 *.log
+
+# eval: derived / bulk output (regenerate with run-eval.mjs + the report builder)
+**/traces/
+.claude/hillclimb/**/report.html
+.claude/hillclimb/**/state.json
+.claude/hillclimb/**/trajectory/
+.claude/hillclimb/**/progress.txt

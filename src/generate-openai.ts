@@ -34,8 +34,18 @@ export function configFromEnv(): OpenAICompatConfig {
 // and the browser's local mode all send byte-identical prompts.
 export const buildMessages = buildChatMessages;
 
-/** Streams the answer; calls onToken for each visible text delta. Returns the full text. */
-export async function generate(cfg: OpenAICompatConfig, messages: { role: string; content: string }[], onToken: (t: string) => void) {
+/**
+ * Streams the answer; calls onToken for each visible text delta. Returns the full text,
+ * token usage, the model that actually served it, and why it stopped ("length" = cut
+ * off by max_tokens). `extra` adds request fields (e.g. temperature, seed,
+ * response_format for structured JSON) — used by the eval's judge.
+ */
+export async function generate(
+  cfg: OpenAICompatConfig,
+  messages: { role: string; content: string }[],
+  onToken: (t: string) => void,
+  extra: Record<string, unknown> = {},
+) {
   const res = await fetch(`${cfg.baseUrl}/chat/completions`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(cfg.apiKey ? { Authorization: `Bearer ${cfg.apiKey}` } : {}) },
@@ -46,12 +56,15 @@ export async function generate(cfg: OpenAICompatConfig, messages: { role: string
       max_tokens: 1500,
       stream_options: { include_usage: true },
       ...(cfg.reasoningEffort ? { reasoning_effort: cfg.reasoningEffort } : {}),
+      ...extra,
     }),
   });
   if (!res.ok || !res.body) throw new Error(`${cfg.baseUrl}: HTTP ${res.status} ${await res.text()}`);
 
   let text = "";
   let usage: { prompt_tokens?: number; completion_tokens?: number } = {};
+  let model: string | undefined;
+  let finishReason: string | undefined;
   let inThink = false; // some open models emit <think>…</think> reasoning inline; hide it
   let buf = "";
   const decoder = new TextDecoder();
@@ -66,6 +79,8 @@ export async function generate(cfg: OpenAICompatConfig, messages: { role: string
       if (data === "[DONE]") continue;
       const json = JSON.parse(data);
       if (json.usage) usage = json.usage;
+      model ??= json.model;
+      finishReason = json.choices?.[0]?.finish_reason ?? finishReason;
       let delta: string = json.choices?.[0]?.delta?.content ?? "";
       if (!delta) continue;
       if (delta.includes("<think>")) (inThink = true), (delta = delta.split("<think>")[0]);
@@ -78,7 +93,7 @@ export async function generate(cfg: OpenAICompatConfig, messages: { role: string
       onToken(delta);
     }
   }
-  return { text, usage };
+  return { text, usage, model, finishReason };
 }
 
 /** Check prompted citations: which passages were cited, and which numbers were invented. */

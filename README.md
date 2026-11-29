@@ -76,6 +76,22 @@ npm run ask:local -- "Can I fly at night?"
 
 DeepSeek-V4-Pro has 1.6T parameters (an 865 GB download), so it needs a multi-GPU server and can't run on a desktop PC. An 8B model runs on an ordinary PC. If `ollama pull` fails behind a VPN in fake-IP mode, see the workaround in [ollama/Modelfile](ollama/Modelfile). Open models have no native citation feature, so this path asks for `[n]` citations in the prompt and then **validates** them (flagging invented numbers or uncited answers). That catches fewer errors than Claude's native citations.
 
+### Answer-quality eval
+
+Measures the generated answers, not just retrieval. It covers 65 questions, each answer sentence is checked against its cited passage by an LLM judge, and it costs $0 with the local model. See [docs/RAG-GUIDE.md §6](docs/RAG-GUIDE.md) for the design, the judge validation and the baseline results (answerable: 89% right behavior, 88% faithfulness; off-topic declined: only 3/10).
+
+```powershell
+node eval/answers/judge-check.ts
+```
+```powershell
+node eval/answers/run-eval.mjs --variant baseline --model drone-qwen
+```
+```powershell
+node eval/answers/summarize.ts
+```
+
+The runner refuses to start after any harness change until a human re-runs it with `--approve-harness`.
+
 ## Deploying your own copy
 
 1. Create a Supabase project and run [supabase/migrations/001_init.sql](supabase/migrations/001_init.sql) (SQL editor or `supabase db push`).

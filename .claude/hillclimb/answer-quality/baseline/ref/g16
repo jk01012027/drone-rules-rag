@@ -1,0 +1,10 @@
+If your older drone has no built-in Remote ID, you have two primary options to comply with FAA remote identification requirements:  
+
+1. Equip the drone with a remote identification broadcast module that meets the minimum performance requirements in § 89.320 [4], and ensure it is listed on an FAA-accepted declaration of compliance [3]. The module must broadcast the required message elements in § 89.315 [5], and it must be operational from takeoff to shutdown [3].  
+2. Operate the drone within a FAA-recognized identification area (FRIA), which allows for remote identification compliance without the need for a broadcast module [1].  
+
+To use a remote identification broadcast module, you must ensure it is produced in compliance with § 89.520 [2], and you must submit a declaration of compliance to the FAA [7]. Additionally, the module's serial number must be listed on the Certificate of Aircraft Registration [6].  
+
+If you choose to operate within a FRIA, you must remain within visual line of sight (VLOS) at all times [1].  
+
+This is general information and not legal advice. For specific guidance, consult the FAA or a qualified aviation attorney.

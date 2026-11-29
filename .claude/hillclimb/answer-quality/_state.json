@@ -1,0 +1,67 @@
+{
+  "metrics": [
+    {
+      "id": "faithful",
+      "label": "Faithfulness",
+      "kind": "judge",
+      "scale": 1
+    },
+    {
+      "id": "right_behavior",
+      "label": "Right behavior",
+      "kind": "float",
+      "scale": 1
+    },
+    {
+      "id": "cite_coverage",
+      "label": "Cite coverage",
+      "kind": "float",
+      "scale": 1
+    },
+    {
+      "id": "no_bad_cites",
+      "label": "No bad cites",
+      "kind": "float",
+      "scale": 1
+    }
+  ],
+  "perf_fields": [
+    {
+      "id": "latency_s",
+      "label": "Answer time",
+      "unit": "s"
+    },
+    {
+      "id": "in_tokens",
+      "label": "In tokens"
+    },
+    {
+      "id": "out_tokens",
+      "label": "Out tokens"
+    },
+    {
+      "id": "tok_per_s",
+      "label": "Tok/s"
+    },
+    {
+      "id": "judge_s",
+      "label": "Judge time",
+      "unit": "s"
+    }
+  ],
+  "harness_paths": [
+    "eval/answers/app.ts",
+    "eval/golden.json",
+    "eval/holdout.json",
+    "eval/offtopic.json",
+    "src/generate-openai.ts",
+    "src/search.ts",
+    "src/embed.ts",
+    "src/chunk.ts",
+    "supabase/functions/_shared/prompt.ts",
+    "supabase/functions/_shared/expand.ts",
+    "data/index.json",
+    "ollama/Modelfile"
+  ],
+  "harness_sha": "e4f683df4516a0deb7c288ae5537f7f369a651f830742f03c37eae513971d907"
+}

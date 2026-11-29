@@ -150,10 +150,51 @@ Rule of thumb: for anything user-facing where trust matters, native citations (o
 - [ ] **Prompt-injection hygiene**: documents are untrusted input. Here they are government sources, but user-uploaded corpora need sanitising and an instruction that retrieved text is data, not commands
 - [ ] **CORS lock-down**: set `ALLOWED_ORIGINS` to the real frontend origin
 
-## 6. Next experiments to try in this repo
+## 6. Answer-quality eval (measuring the generated answers, not just retrieval)
+
+Section 2 measured whether the right passage was *retrieved*. This eval measures whether the *answer* is right: [eval/answers/](../eval/answers/). Each of 65 questions (35 golden + 20 holdout answerable, plus 10 off-topic questions the bot should decline) runs through the real local pipeline. Retrieval uses the deployed config, the prompt is the shared one, and generation is Qwen3-8B via Ollama. An LLM judge then labels every answer sentence `claim` / `not_found` / `other` and checks each claim against the passage it cites.
+
+| Metric | What it means | How it's graded |
+|---|---|---|
+| **Faithfulness** (headline) | Share of claims supported by their cited passage (full = 1, partial = 0.5, none = 0) | Judge, per sentence |
+| **Right behavior** | Answerable: answered and cited a labelled binding section. Off-topic: said "not in my sources" and invented nothing | Computed from judge labels + labels in the question files |
+| **Cite coverage** | Share of claims that carry a citation | Deterministic |
+| **No bad cites** | Never cites a passage number that doesn't exist | Deterministic |
+
+### Building a judge you can trust (what went wrong first)
+The judge (Qwen3-8B, thinking on) had to pass [judge-check.ts](../eval/answers/judge-check.ts) before grading anything. That's 9 answers with known verdicts: a correct answer, a changed number, a wrong passage cited, empty, "I don't know", an answer to the wrong question, a correct and an invented off-topic answer, plus the same answer graded twice.
+1. Version 1 asked "did the answer decline?" as one holistic question, and the 8B judge got it wrong. Asking per-sentence labels and *computing* "declined" fixed it.
+2. Vague label definitions made it call "In Canada you need a certificate" `not_found`. Concrete examples in the definitions fixed it.
+3. Temperature 0.6 + fixed seed was **not** repeatable on the GPU (0.75 one run, 1.0 the next). Greedy decoding fixed it. Side effect: one judge call later got stuck in a reasoning loop (h08, hit 8,000 tokens). The harness correctly logged it as a grader error, not a zero.
+4. The pilot audit found it passes ~2 in 25 claims that hide a contradiction ("night starts at sunset"). A "quote the evidence first" variant didn't fix that and was 35% slower, so it was reverted. **A small judge sets a ceiling on how precise your eval can be.**
+
+### Baseline results (Qwen3-8B local, 1 run, 64 of 65 scored)
+
+| Set | n | Faithfulness | Right behavior | Cite coverage | No bad cites |
+|---|---|---|---|---|---|
+| Answerable | 54 | 88% (83–93) | **89%** (81–96) | 75% (67–82) | 100% |
+| — golden | 35 | 89% | 91% | 77% | 100% |
+| — holdout | 19 | 88% | 84% | 72% | 100% |
+| Off-topic | 10 | 60%* | **20%** (judge) / 30% (human audit) | 51% | 100% |
+
+95% bootstrap intervals in brackets. Median answer time 5.7 s (p90 7.4 s), $0. *Overstated; see the audit below.
+
+**What it says:**
+- **Answerable questions are in good shape.** No answerable question was wrongly declined, and no invented citation numbers appeared. Of the 6 misses, **4 are retrieval misses**: the binding rule never reached the model. The worst consequence: without § 89.105 it gave the wrong Remote ID compliance date. Retrieval improvements are the next lever for this half.
+- **Off-topic handling is the biggest weakness.** Only 3 of 10 off-topic questions were declined. The rest stretched FAA rules to fit ("shooting down a drone violates § 107.23") or invented facts ("Part 107 requires $500,000 liability insurance"). This is a prompt/generation problem. The fix gets measured as `v1` on this same eval.
+- **The judge is noisy at the edges.** A human audit of all 16 failing or off-topic cases found 1 wrong behavior verdict (a correct "outside the scope" decline labelled a claim), several scope statements labelled as claims, and lenient support verdicts when an off-topic answer cites an unrelated passage. Trust the behavior numbers more than off-topic faithfulness, and re-grade with a stronger judge (Claude) to calibrate.
+- **Noise floor:** with 64 cases × 1 run, a change in right behavior smaller than ~±12 points isn't distinguishable from noise, and the same question can score differently on rerun (g04: 1.0 in the pilot, 0.7 here). Use 2+ runs before acting on small differences.
+
+Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model drone-qwen`, then `node eval/answers/summarize.ts`. Any change to the harness files needs `--approve-harness` from a human first.
+
+## 7. Next experiments to try in this repo
 
 1. Set `ANTHROPIC_API_KEY` and run `npm run contextualize && npm run index && npm run eval` to measure LLM Contextual Retrieval against the current headers.
 2. Swap MiniLM for a stronger reranker (`bge-reranker-v2-m3` locally, or a hosted rerank API) and see whether reranking flips from negative to positive.
 3. Add multi-turn chat with LLM query rewriting, and add follow-up questions to the eval set.
 4. Write 30 more holdout questions from real pilot forum questions, which gives a better estimate than 20.
-5. Build an answer-faithfulness judge over `ask_log` samples.
+5. ~~Build an answer-faithfulness judge~~ Done (§6). Next on that eval:
+   - **v1: fix off-topic answers** (3/10 declined). Tighten the "if the results don't contain the answer" instruction and add a scope check, then rerun as `--variant v1` and compare against the baseline.
+   - **Judge fixes:** add "outside the scope of the indexed rules" to the `not_found` examples, and retry once at temperature 0.6 when a greedy judge call loops (h08). Both are harness changes, so they need a human `--approve-harness`, and the baseline must be re-graded with the new judge before any comparison.
+   - **Calibrate the judge** by re-grading the baseline with Claude (`JUDGE_MODEL`, after adding an API key) and reporting agreement.
+   - Run **2 reps** to measure run-to-run noise.

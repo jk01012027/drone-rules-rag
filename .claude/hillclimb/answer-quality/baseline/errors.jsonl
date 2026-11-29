@@ -1,0 +1,1 @@
+{"prompt_id":"h08","rep":0,"failure_class":"grader_error","error":"judge hit max_tokens","retries":0,"judge_retries":0,"model":"drone-qwen","usage":{"input_tokens":2235,"output_tokens":88},"judge_model":"drone-qwen","judge_usage":{"input_tokens":2398,"output_tokens":8000},"latency_s":198.895}

@@ -1,0 +1,5 @@
+{
+  "description": "Separate scope-check step (governed_by -> in_scope, decided in code) + baseline prompt or template decline",
+  "target": "code",
+  "note": "Holds answerable quality (89%, = baseline) and improves held-out off-topic +20 (sig). Scope check generalized to clear-cut cases but missed held-out activities co-governed by another body (NPS, city permits, privacy) and FAA material outside the index; seen 90% vs held-out 60% shows some fit to the seen set."
+}

@@ -75,6 +75,61 @@ How to answer when the results do cover it:
 
 export const systemPromptFor = (v: PromptVersion = "baseline") => (v === "v2" ? SYSTEM_PROMPT_V2 : v === "v1" ? SYSTEM_PROMPT_V1 : SYSTEM_PROMPT);
 
+// ---- v3: a separate SCOPE CHECK before answering (architecture change, not wording).
+// v1/v2 showed that asking one prompt to both judge scope and answer trades in-scope
+// quality for off-topic quality. v3 splits the jobs: a short classifier call decides
+// only "can the indexed sources answer this?" (biased to yes, since wrongly refusing a
+// real question costs more), then in-scope questions get the UNCHANGED baseline prompt
+// and out-of-scope ones get a fixed template decline the model can't pad.
+export const SCOPE_SYSTEM = `You decide whether a question can be answered from an index of U.S. federal FAA rules for small drones: 14 CFR Part 107 (operating rules), 14 CFR Part 89 (Remote ID), 14 CFR Part 48 (registration), 49 U.S.C. 44809 (recreational flying) and FAA Advisory Circular 107-2A (guidance). You only classify; you never answer the question.`;
+
+export function buildScopeMessages(question: string, chunks: RetrievedChunk[]) {
+  const titles = chunks.map((c, i) => `[${i + 1}] ${c.ref} ${c.heading}`).join("\n");
+  return [
+    { role: "system", content: SCOPE_SYSTEM },
+    {
+      role: "user",
+      content: `Question: ${question}
+
+Titles of the passages the search returned (they show what the index contains; they may be only loosely related):
+${titles}
+
+First, in "governed_by", name who sets the rules for exactly what the question asks about — the specific activity or decision in the question, not drones in general. Typical answers: "the FAA", "a foreign aviation authority", "a state or local government", "another federal agency", "a private company or association", "the courts / general law", or "nobody: a personal or product choice". Drones being involved does not make the FAA the rule-maker for everything around them.
+
+Then decide "in_scope":
+- true if "governed_by" is the FAA and the question is about how the listed sources govern small drones: who may fly, where, when and how, equipment, certification, registration, Remote ID or recreational flying. Count it as true even when the question uses everyday words instead of regulatory terms, and even when the passages above don't fully answer it.
+- false if the rule-maker is anyone else, if it concerns FAA material outside the listed sources, or if it asks for an opinion or product recommendation.
+- If you are genuinely unsure after naming the rule-maker, choose true.
+
+Return JSON: "governed_by" (string), "in_scope" (boolean), "topic" (a short noun phrase naming what the question asks about, e.g. "drone rules in Spain"), and "where_to_look" (one complete sentence starting with "Check" or "Contact", e.g. "Check the website of Spain's aviation safety agency, AESA."; empty if in scope).`,
+    },
+  ];
+}
+
+/**
+ * Final scope decision, computed in code from the model's own reasoning field: in scope
+ * only if the model said so AND named the FAA as the rule-maker. (Seen-set test: the
+ * model sometimes wrote "governed by a state or local government" and still answered
+ * in_scope=true — trust the explicit reasoning, not the final yes/no.)
+ */
+export const isInScope = (v: { governed_by: string; in_scope: boolean }) => v.in_scope && /\bFAA\b|Federal Aviation/i.test(v.governed_by);
+
+// Field order matters: "governed_by" is generated BEFORE "in_scope", so the model commits to
+// who makes the rule before deciding — a cheap chain of thought without thinking mode.
+export const SCOPE_SCHEMA = {
+  type: "object",
+  properties: { governed_by: { type: "string" }, in_scope: { type: "boolean" }, topic: { type: "string" }, where_to_look: { type: "string" } },
+  required: ["governed_by", "in_scope", "topic", "where_to_look"],
+};
+
+/** Deterministic decline for out-of-scope questions: nothing for the model to pad or stretch. */
+export function scopeDecline(topic: string, whereToLook: string) {
+  const t = topic.trim().replace(/[.\s]+$/, "") || "this topic";
+  let w = whereToLook.trim() || "Check with the authority that governs this topic, or faa.gov/uas.";
+  w = w[0].toUpperCase() + w.slice(1);
+  return `The indexed FAA rules do not cover ${t}. ${/[.!?]$/.test(w) ? w : `${w}.`}`;
+}
+
 // ---- Open models (OpenAI-compatible chat format) have no native citations, so we
 // number the passages and ask for "[n]" markers, which the client validates afterwards.
 const CITATION_RULES = `

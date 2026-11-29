@@ -64,7 +64,7 @@
     "data/index.json",
     "ollama/Modelfile"
   ],
-  "harness_sha": "011892b8302e75597409e3f27ab5cce59103c871bda4c9cb1ce9fa7e893e62a7",
+  "harness_sha": "bee476d603d3ec8f88fccb630f2b9ccd6c45ce8ca329f71e233672b3b2f8d2f2",
   "goal": {
     "target": "right_behavior",
     "scope": "off-topic questions (judge on offtopic-holdout, never tuned on)",
@@ -75,10 +75,10 @@
       "no false declines on answerable"
     ]
   },
-  "current_round": 2,
+  "current_round": 3,
   "best": {
-    "round": 0,
-    "note": "With 2 reps: v2 is the best candidate (held-out off-topic +25, answerable -6, 2/110 wrongful declines; v1: +35, -11, 9/110), but neither passes the agreed guardrails (no wrongful declines, answerable right behavior held). Production keeps the baseline."
+    "round": 3,
+    "note": "v3 (separate scope check) is the only variant that holds answerable right behavior (89% = baseline) while improving held-out off-topic (+20, significant) with 0% run-to-run flips. It breaks the strict zero-wrongful-declines guardrail on one question (g10, both reps). Shipping is the user's decision; production still uses the baseline."
   },
   "reps": 2
 }

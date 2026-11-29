@@ -49,13 +49,15 @@ for (const row of todo) {
   const c = cases.get(row.prompt_id);
   if (!c) throw new Error(`unknown case ${row.prompt_id}`);
   const tracePath = join(vdir, "traces", `${row.prompt_id}_rep${row.rep}.json`);
-  const app = JSON.parse(readFileSync(tracePath, "utf8")).filter((t: { role: string }) => !t.role.startsWith("tool_"));
+  const full = JSON.parse(readFileSync(tracePath, "utf8")) as { role: string; name?: string; content: string }[];
+  const j = full.findIndex((t) => t.role === "tool_call" && t.name?.startsWith("judge"));
+  const app = j >= 0 ? full.slice(0, j) : full; // keep app steps (incl. v3's scope check), drop the old judge exchange
   // Retrieval is deterministic, so these are the same passages the answer was written from.
   const chunks = (await engine.search(c.prompt, DEFAULT_CONFIG)).map((x) => ({ ...x.chunk, sourceTitle: x.chunk.sourceTitle }));
-  const numbered = app.find((t: { role: string }) => t.role === "user")?.content ?? "";
-  if (!chunks.every((ch, i) => numbered.includes(`[${i + 1}] ${ch.ref}`))) throw new Error(`${row.prompt_id}: retrieval differs from the saved prompt — cannot regrade safely`);
+  const numbered = app.find((t) => t.role === "user")?.content ?? "";
+  if (numbered && !chunks.every((ch, i) => numbered.includes(`[${i + 1}] ${ch.ref}`))) throw new Error(`${row.prompt_id}: retrieval differs from the saved prompt — cannot regrade safely`);
   const run: RunResult = {
-    output: app.find((t: { role: string }) => t.role === "assistant")?.content ?? "",
+    output: app.find((t) => t.role === "assistant")?.content ?? "",
     transcript: app, model: row.model, usage: row.usage, stop_reason: row.stop_reason, chunks, tok_per_s: row.tok_per_s,
   };
   const g = await gradeCase(c, run);

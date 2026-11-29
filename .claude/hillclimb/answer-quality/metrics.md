@@ -8,15 +8,18 @@
 
 Judge: drone-qwen (Qwen3-8B) with thinking on, greedy decoding, version 2. Known limits: lenient on claims that hide a contradiction, and lenient when an off-topic answer cites an unrelated passage. Faithfulness is an optimistic estimate.
 
-## Per-variant comparison (paired, same questions, judge v2, 2 reps averaged)
+## Per-variant comparison (paired, same questions, judge v3, 2 reps averaged)
 
-| set | metric | baseline | v1 | v2 | v1 Δ (95% CI) | v2 Δ (95% CI) |
-|---|---|---|---|---|---|---|
-| off-topic held-out (10) | right_behavior | 40% | 75% | 65% | +35 (+10…+60) | +25 (−5…+55) |
-| off-topic seen (10) | right_behavior | 45% | 75% | 85% | +30 (0…+60) | +40 (+15…+65) |
-| answerable (55) | right_behavior | 89% | 78% | 83% | −11 (−20…−3) | −6 (−13…−1) |
-| answerable (110 answers) | wrongly declined | 0 | 9 | 2 | — | — |
-| answerable (55) | faithful | 86% | 84% | 87% | −2 (−8…+5) | +1 (−5…+6) |
-| off-topic held-out (10) | faithful | 73% | 75% | 90% | +2 (−29…+35) | +17 (+1…+36) |
+Judge v3 = judge v2 plus deterministic rules: "The indexed FAA rules do not cover …" is `not_found`, and an uncited sentence right after it is a pointer (`other`). Applied to all variants by re-scoring stored verdicts (rescore.ts).
 
-Run-to-run noise (rep 0 vs rep 1, same variant): right_behavior flips on 4% / 8% / 7% of questions. Answerable faithfulness moved 89% → 83% between the baseline's two reps with no change, so per-variant faithfulness differences of ~6 points are noise.
+| set | metric | baseline | v1 | v2 | v3 |
+|---|---|---|---|---|---|
+| off-topic held-out (10) | right_behavior | 40% | 100% (+60 ✱) | 80% (+40 ✱) | 60% (+20 ✱) |
+| off-topic seen (10) | right_behavior | 45% | 90% (+45 ✱) | 85% (+40 ✱) | 90% (+45 ✱) |
+| answerable (55) | right_behavior | 89% | 78% (−11 ✱) | 83% (−6 ✱) | 89% (±0) |
+| answerable (110 answers) | wrongly declined | 0 | 15 | 5 | 2 (g10 ×2) |
+| answerable (55) | faithful | 86% | 87% | 89% | 86% |
+| — | run-to-run flips (right_behavior) | 4% | 3% | 5% | 0% |
+| — | median answer time | 5.6 s | 4.2 s | 5.2 s | 6.0 s |
+
+✱ = 95% interval excludes zero.

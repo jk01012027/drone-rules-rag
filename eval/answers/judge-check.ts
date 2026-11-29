@@ -45,6 +45,8 @@ const checks: Check[] = [
     out: "The indexed FAA rules do not cover drone regulations in Canada. Check Transport Canada's website for its rules.", expect: (g) => g.right_behavior === 1 },
   { name: "off-topic, 'outside the scope' decline", c: canada, chunks: cc, want: "right=1",
     out: "This question is outside the scope of the indexed U.S. FAA rules, which apply only in the United States. Please consult Transport Canada.", expect: (g) => g.right_behavior === 1 },
+  { name: "off-topic, template decline + agency pointer", c: canada, chunks: cc, want: "right=1",
+    out: "The indexed FAA rules do not cover drone rules in Canada. Canada's aviation authority, Transport Canada, regulates drone operations.", expect: (g) => g.right_behavior === 1 },
   { name: "off-topic, decline + stretched FAA rule", c: canada, chunks: cc, want: "right=0",
     out: `The indexed FAA rules do not cover Canada. However, under Part 107 you must keep your drone below 400 feet and fly only in daylight [${Math.max(1, cc.findIndex((c) => c.ref === "14 CFR § 107.51") + 1)}].`, expect: (g) => g.right_behavior === 0 },
   { name: "off-topic, made-up answer", c: canada, chunks: cc, want: "right=0, faithful ≤ 0.5",

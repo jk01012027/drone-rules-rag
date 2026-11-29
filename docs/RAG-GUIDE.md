@@ -246,6 +246,33 @@ Every variant was run a second time (150 answers each). Scores below average bot
 - **retrieval vocabulary fixes** for the questions v2 still refuses (named tests, everyday words for regulated terms);
 - or a **stronger model**: an 8B local model following nuanced scope rules is near its limit, and the same prompts on Claude would likely sit on a better curve. That's measurable by rerunning these variants with an API key.
 
+### Round 3 (v3): changing the architecture instead of the wording
+
+v3 split the job in two ([v3/change.md](../.claude/hillclimb/answer-quality/v3/change.md)):
+1. A short **scope-check call** (~2 s, thinking off). It first writes down *who sets the rules* for exactly what's asked (`governed_by`), then `in_scope`. Generating the reason before the verdict is a cheap chain of thought via JSON field order. The final decision is **computed in code**: in scope only if the named rule-maker is the FAA. While developing it, the model wrote "governed by a state or local government" and still said in-scope.
+2. In scope → the **unchanged baseline prompt** answers. Out of scope → a **fixed template**: "The indexed FAA rules do not cover <topic>. <where to look>". Nothing to stretch or pad.
+
+It was developed only on the seen questions. On those it went from 4/10 off-topic caught (plain yes/no) to 7/10 (+ `governed_by`) to 9/10 (+ decision in code), while keeping 54/55 answerable in scope.
+
+**A third judge fix, found by analyzing v3.** The 8B judge labelled 5 of 18 *identical* template declines as unsupported claims, even though its rubric lists that exact sentence as a decline. Since "The indexed FAA rules do not cover …" is the app's documented decline format (also required by the v1/v2 prompts), **judge v3 grades it by rule**, along with an uncited pointer sentence right after it. A cited follow-up ("…However, under Part 107 [3]") is still judged; the acceptance test caught my first version of the rule excusing exactly that. The rule sits on top of stored verdicts, so all four variants were **re-scored from their saved transcripts in seconds** ([rescore.ts](../eval/answers/rescore.ts)), not re-judged for hours. Baseline: 0 changes; v1: 16; v2: 6; v3: 7.
+
+### Final comparison (judge v3, 2 reps, paired; supersedes the earlier round tables)
+
+| | baseline | v1 (prompt) | v2 (prompt) | **v3 (two-step)** |
+|---|---|---|---|---|
+| Off-topic **held-out** right behavior | 40% | **100%** (+60 ✱) | 80% (+40 ✱) | 60% (+20 ✱) |
+| Off-topic seen right behavior | 45% | 90% | 85% | 90% |
+| **Answerable** right behavior | **89%** | 78% (−11 ✱) | 83% (−6 ✱) | **89%** (±0) |
+| Answerable wrongly declined | 0 / 110 | 15 / 110 | 5 / 110 | 2 / 110 (one question) |
+| Run-to-run flips | 4% | 3% | 5% | **0%** |
+| Median answer time | 5.6 s | 4.2 s | 5.2 s | 6.0 s |
+
+What the whole experiment teaches:
+- **Architecture moved the curve where wording couldn't.** v3 is the only variant that keeps in-scope quality exactly at the baseline (and the most consistent) while still improving off-topic handling. Splitting a hard instruction into two focused calls is one of the most reliable RAG techniques in practice.
+- **But the two approaches fail differently.** v1's in-prompt check sees the retrieved passages and generalized to all 10 held-out off-topic questions. v3's classifier, developed on the seen set, scored 90% there but 60% on held-out. It missed activities co-governed by another body (a national park, city filming permits, privacy law) and FAA material outside the index. **Seen-vs-held-out gaps like that are the signature of tuning on what you've seen**, which is why the held-out set exists. Having now inspected those answers, that set is "spent": future rounds need fresh held-out questions.
+- **Grader bugs shift conclusions.** Fixing the judge turned v1's held-out score from 75% to 100%. Every comparison here was re-graded under one judge version; summarize.ts refuses to compare across versions.
+- Natural next steps: give v3's scope check the passage *text*, not just titles, and an explicit "FAA but not indexed" category; combine v3's architecture with v1's in-context check as a second line of defence; or try a stronger model for the scope step.
+
 Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model drone-qwen`, then `node eval/answers/summarize.ts`. Any change to the harness files needs `--approve-harness` from a human first.
 
 ## 7. Next experiments to try in this repo
@@ -255,7 +282,7 @@ Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model dron
 3. Add multi-turn chat with LLM query rewriting, and add follow-up questions to the eval set.
 4. Write 30 more holdout questions from real pilot forum questions, which gives a better estimate than 20.
 5. ~~Build an answer-faithfulness judge~~ Done (§6). Next on that eval:
-   - ~~v1, v2 scope prompts + 2nd rep~~ Done: v2 is the best candidate but fails the guardrails; production keeps the baseline. **Next:** a two-step scope classifier (v3), vocabulary fixes for the two questions v2 refuses, ~20 more held-out off-topic questions, and resolving the o04 label.
-   - ~~Judge fixes~~ Done (judge v2 + loop guard).
+   - ~~v1, v2, v3 + 2nd reps~~ Done: **v3 (two-step scope check) is the best candidate** (answerable unchanged, off-topic +20). **Next:** decide whether to ship v3 to the website; give the scope check passage text and a "FAA but not indexed" category; write ~20 fresh held-out off-topic questions (the current set is spent); resolve the o04 label.
+   - ~~Judge fixes~~ Done (judge v2, v3 + loop guard).
    - **Calibrate the judge** by re-grading the baseline with Claude (`JUDGE_MODEL`, after adding an API key) and reporting agreement.
    - Run **2 reps** to measure run-to-run noise.

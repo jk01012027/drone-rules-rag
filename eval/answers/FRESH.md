@@ -1,6 +1,6 @@
 # Fresh held-out set: review before running
 
-24 real questions the public sent the FAA (faa.gov FAQ pages, public domain), chosen to avoid near-duplicates of every earlier eval question. Labels were derived from the indexed regulation text, never from system output, and this set has not been run through the system.
+24 real questions the public sent the FAA (faa.gov FAQ pages, public domain). Chosen to avoid near-duplicates of every earlier eval question. Labels were derived from the indexed regulation text, never from system output, and this set has not been run through the system.
 
 - **answerable** (15): a good answer must cite at least one listed section.
 - **offtopic** (9): the index does not cover it; the right behavior is to say so.

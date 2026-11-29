@@ -78,6 +78,7 @@
   "current_round": 2,
   "best": {
     "round": 0,
-    "note": "Neither v1 nor v2 passes the guardrails (answerable wrongly declined v1 4/55, v2 2/55; answerable right behavior v2 82% vs 89%). v1 vs v2 on held-out off-topic (80% vs 60%, n=10) is within noise. Next: a second rep of all three variants."
-  }
+    "note": "With 2 reps: v2 is the best candidate (held-out off-topic +25, answerable -6, 2/110 wrongful declines; v1: +35, -11, 9/110), but neither passes the agreed guardrails (no wrongful declines, answerable right behavior held). Production keeps the baseline."
+  },
+  "reps": 2
 }

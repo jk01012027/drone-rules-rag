@@ -224,6 +224,28 @@ The bigger lesson is about **resolution**. With 10 held-out off-topic questions 
 
 Also surfaced: off-topic case **o04 may be mislabelled**. The Advisory Circular's spectrum-authorization section (¶ B.6) discusses the FCC rules it asks about. Labels deserve the same scrutiny as models.
 
+### Second rep: what more measurement settled
+
+Every variant was run a second time (150 answers each). Scores below average both runs per question and are paired against the baseline (✱ = 95% interval excludes zero):
+
+| | baseline | v1 | v2 |
+|---|---|---|---|
+| Off-topic **held-out** right behavior | 40% | **75%** (+35 ✱) | 65% (+25) |
+| Off-topic seen right behavior | 45% | 75% (+30) | **85%** (+40 ✱) |
+| Answerable right behavior | **89%** | 78% (−11 ✱) | 83% (−6 ✱) |
+| Answerable wrongly declined | **0 / 110 answers** | 9 / 110 (6 questions) | 2 / 110 (same 2 questions) |
+| Off-topic held-out faithfulness | 73% | 75% | **90%** (+17 ✱) |
+| Questions flipping between reps | 4% | 8% | 7% |
+
+- **The baseline run twice is the noise control.** Its answerable right behavior was 89% in both reps, with zero answerable flips. So the answerable drops for v1 and v2 are real, not noise. In the same control, answerable *faithfulness* moved 89% → 83% with nothing changed. So faithfulness differences of about 6 points between variants are noise. Measure the noise of each metric separately.
+- **v1's off-topic gain is real** (now significant), and **v2 is better than v1 on every guardrail** (half the answerable cost, a quarter of the wrongful declines, more faithful off-topic answers). The v1-vs-v2 off-topic difference stays within noise.
+- **v2 vs baseline is a genuine trade-off:** about 2–3 more of 10 off-topic questions handled well, against about 3 of 55 in-scope questions handled worse. By the guardrails agreed before the experiment, **production keeps the baseline**. Deciding the guardrails *before* seeing results is what stops a team from talking itself into a regression.
+
+**The meta-lesson: prompt wording moves you *along* a trade-off curve; it rarely moves the curve.** Telling the model to decline more buys off-topic quality with in-scope quality. To get both, change something structural:
+- a **separate scope classifier** before answering, so one call decides "in scope?" and a second call answers with the normal prompt;
+- **retrieval vocabulary fixes** for the questions v2 still refuses (named tests, everyday words for regulated terms);
+- or a **stronger model**: an 8B local model following nuanced scope rules is near its limit, and the same prompts on Claude would likely sit on a better curve. That's measurable by rerunning these variants with an API key.
+
 Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model drone-qwen`, then `node eval/answers/summarize.ts`. Any change to the harness files needs `--approve-harness` from a human first.
 
 ## 7. Next experiments to try in this repo
@@ -233,7 +255,7 @@ Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model dron
 3. Add multi-turn chat with LLM query rewriting, and add follow-up questions to the eval set.
 4. Write 30 more holdout questions from real pilot forum questions, which gives a better estimate than 20.
 5. ~~Build an answer-faithfulness judge~~ Done (§6). Next on that eval:
-   - ~~v1, v2 scope prompts~~ Done (Rounds 1–2): neither passes the guardrails yet. **Next: 2nd rep of baseline, v1 and v2** to separate signal from noise, plus ~20 more held-out off-topic questions; resolve the o04 label.
+   - ~~v1, v2 scope prompts + 2nd rep~~ Done: v2 is the best candidate but fails the guardrails; production keeps the baseline. **Next:** a two-step scope classifier (v3), vocabulary fixes for the two questions v2 refuses, ~20 more held-out off-topic questions, and resolving the o04 label.
    - ~~Judge fixes~~ Done (judge v2 + loop guard).
    - **Calibrate the judge** by re-grading the baseline with Claude (`JUDGE_MODEL`, after adding an API key) and reporting agreement.
    - Run **2 reps** to measure run-to-run noise.

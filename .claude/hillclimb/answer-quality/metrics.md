@@ -8,13 +8,15 @@
 
 Judge: drone-qwen (Qwen3-8B) with thinking on, greedy decoding, version 2. Known limits: lenient on claims that hide a contradiction, and lenient when an off-topic answer cites an unrelated passage. Faithfulness is an optimistic estimate.
 
-## Per-variant comparison (paired, same questions, judge v2, 1 rep each)
+## Per-variant comparison (paired, same questions, judge v2, 2 reps averaged)
 
-| set | metric | baseline | v1 | v2 | v2 Δ vs baseline (95% CI) |
-|---|---|---|---|---|---|
-| off-topic held-out (10) | right_behavior | 40% | 80% | 60% | +20 (−20…+60) |
-| off-topic seen (10) | right_behavior | 40% | 80% | 80% | +40 (+10…+70) |
-| answerable (55) | right_behavior | 89% | 80% | 82% | −7 (−15…−2) |
-| answerable (55) | wrongly declined | 0/55 | 4/55 | 2/55 | — |
-| answerable (55) | faithful | 89% | 83% | 88% | −1 (−6…+4) |
-| off-topic seen (10) | faithful | 68% | 90% | 99% | +31 (+9…+55) |
+| set | metric | baseline | v1 | v2 | v1 Δ (95% CI) | v2 Δ (95% CI) |
+|---|---|---|---|---|---|---|
+| off-topic held-out (10) | right_behavior | 40% | 75% | 65% | +35 (+10…+60) | +25 (−5…+55) |
+| off-topic seen (10) | right_behavior | 45% | 75% | 85% | +30 (0…+60) | +40 (+15…+65) |
+| answerable (55) | right_behavior | 89% | 78% | 83% | −11 (−20…−3) | −6 (−13…−1) |
+| answerable (110 answers) | wrongly declined | 0 | 9 | 2 | — | — |
+| answerable (55) | faithful | 86% | 84% | 87% | −2 (−8…+5) | +1 (−5…+6) |
+| off-topic held-out (10) | faithful | 73% | 75% | 90% | +2 (−29…+35) | +17 (+1…+36) |
+
+Run-to-run noise (rep 0 vs rep 1, same variant): right_behavior flips on 4% / 8% / 7% of questions. Answerable faithfulness moved 89% → 83% between the baseline's two reps with no change, so per-variant faithfulness differences of ~6 points are noise.

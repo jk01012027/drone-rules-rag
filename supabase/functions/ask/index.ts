@@ -1,6 +1,7 @@
 // Supabase Edge Function: POST /functions/v1/ask  { "question": "...", "generate": true }
 // Streams Server-Sent Events back to the browser:
 //   event: sources   data: [{n, id, ref, heading, authority, url, kwRank, denseRank, score}]
+//   event: scope     data: {"messages","schema"} (generate:false) or {"in_scope","governed_by","topic"} (Claude path)
 //   event: prompt    data: {"messages": [...]}   (only with "generate": false — the browser
 //                    then sends these OpenAI-format messages to a local model, e.g. Ollama)
 //   event: text      data: {"block": 0, "text": "..."}         (answer tokens)
@@ -10,12 +11,13 @@
 //
 // Pipeline per request:  rate-limit → expand query → embed (gte-small, in-process)
 //   → hybrid_search (Postgres: FTS + pgvector + weighted RRF) → authority quota
-//   → Claude with search_result blocks (native citations), streamed → log.
+//   → v3 scope check (out of scope → template decline) → Claude with search_result blocks
+//   (native citations), streamed → log.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import Anthropic from "npm:@anthropic-ai/sdk@1.14.0";
 import { expandQuery } from "../_shared/expand.ts";
-import { SYSTEM_PROMPT, buildChatMessages, buildUserContent, type RetrievedChunk } from "../_shared/prompt.ts";
+import { SCOPE_SCHEMA, SYSTEM_PROMPT, buildChatMessages, buildScopeMessages, buildUserContent, claudeScopeCheck, scopeDecline, type RetrievedChunk } from "../_shared/prompt.ts";
 
 const MODEL = "claude-opus-5-5";
 const TOP_K = 8;
@@ -118,12 +120,25 @@ Deno.serve(async (req) => {
       );
       try {
         if (!generate) {
-          // Client-side generation: hand over the exact prompt the CLI's --local mode uses.
+          // Client-side generation (v3 pipeline): hand over the scope-check prompt and the
+          // answer prompt; the browser runs the scope check on its local model first.
           status = "client_generation";
+          send("scope", { messages: buildScopeMessages(question, chunks), schema: SCOPE_SCHEMA });
           send("prompt", { messages: buildChatMessages(question, chunks) });
         } else if (!anthropic) {
           status = "no_llm_key";
           send("text", { block: 0, text: "Retrieval-only mode: the server has no ANTHROPIC_API_KEY configured yet, so here are the most relevant passages without a generated answer. Expand the sources below." });
+        } else if (await (async () => {
+          // v3 step 1: separate scope check. Out of scope → fixed template decline, no answer call.
+          const sc = await claudeScopeCheck(anthropic, MODEL, question, chunks);
+          send("scope", { in_scope: sc.in_scope, governed_by: sc.governed_by, topic: sc.topic, scope_s: sc.scope_s });
+          if (sc.in_scope) return false;
+          status = "declined_out_of_scope";
+          usage = sc.usage ?? {};
+          send("text", { block: 0, text: scopeDecline(sc.topic, sc.where_to_look) });
+          return true;
+        })()) {
+          // declined above
         } else {
           // Beta endpoint only for server-side refusal fallbacks: if a safety classifier
           // declines, the API transparently retries on a fallback model in the same call.

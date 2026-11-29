@@ -122,6 +122,38 @@ export const SCOPE_SCHEMA = {
   required: ["governed_by", "in_scope", "topic", "where_to_look"],
 };
 
+/**
+ * Scope check on the Claude path (cloud function / CLI). Takes the SDK client as a
+ * parameter so this module stays free of runtime-specific imports (Node vs Deno).
+ * NOTE: the eval validated the scope check with the local Qwen3-8B model, not Claude.
+ * On a refusal or unparseable output it fails OPEN (treats the question as in scope),
+ * because wrongly refusing a real question is the costlier mistake.
+ */
+// deno-lint-ignore no-explicit-any
+export async function claudeScopeCheck(client: { messages: { create: (args: any) => Promise<any> } }, model: string, question: string, chunks: RetrievedChunk[]) {
+  const [sys, user] = buildScopeMessages(question, chunks);
+  const t0 = Date.now();
+  const res = await client.messages.create({
+    model,
+    max_tokens: 2000,
+    system: sys.content,
+    messages: [{ role: "user", content: user.content }],
+    // Claude's structured outputs need additionalProperties: false; the evaluated
+    // SCOPE_SCHEMA object itself is left byte-identical.
+    output_config: { effort: "low", format: { type: "json_schema", schema: { ...SCOPE_SCHEMA, additionalProperties: false } } },
+  });
+  const text = res.content?.find((b: { type: string }) => b.type === "text")?.text;
+  let v = { governed_by: "the FAA", in_scope: true, topic: "", where_to_look: "" };
+  if (res.stop_reason !== "refusal" && text) {
+    try {
+      v = JSON.parse(text);
+    } catch {
+      /* fail open */
+    }
+  }
+  return { ...v, in_scope: isInScope(v), usage: res.usage, scope_s: (Date.now() - t0) / 1000 };
+}
+
 /** Deterministic decline for out-of-scope questions: nothing for the model to pad or stretch. */
 export function scopeDecline(topic: string, whereToLook: string) {
   const t = topic.trim().replace(/[.\s]+$/, "") || "this topic";

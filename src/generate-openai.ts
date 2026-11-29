@@ -10,7 +10,7 @@
 // and then VALIDATE the citations ourselves (does [n] exist? did it cite anything?).
 // That's "prompted citations" — cheaper and portable, but weaker: a model can cite the
 // wrong passage and we can only catch out-of-range numbers, not wrong-but-valid ones.
-import { buildChatMessages } from "../supabase/functions/_shared/prompt.ts";
+import { buildChatMessages, buildScopeMessages, isInScope, SCOPE_SCHEMA, type RetrievedChunk } from "../supabase/functions/_shared/prompt.ts";
 
 export interface OpenAICompatConfig {
   baseUrl: string;
@@ -102,4 +102,23 @@ export function validateCitations(text: string, nSources: number) {
   const cited = [...new Set(nums.filter((n) => n >= 1 && n <= nSources))].sort((a, b) => a - b);
   const invalid = [...new Set(nums.filter((n) => n < 1 || n > nSources))];
   return { cited, invalid, uncited: nums.length === 0 };
+}
+
+/**
+ * v3 step 1 (shipped): classify scope with one short structured call — thinking off,
+ * greedy, max 300 tokens. The final decision is computed in code (isInScope): in scope
+ * only if the model said so AND named the FAA as the rule-maker. Used by the eval
+ * (eval/answers/app.ts), the CLI (--local) and mirrored by the website's local mode.
+ */
+export async function scopeCheckOpenAI(cfg: OpenAICompatConfig, question: string, chunks: RetrievedChunk[]) {
+  const messages = buildScopeMessages(question, chunks);
+  const t0 = Date.now();
+  const r = await generate({ ...cfg, reasoningEffort: "none" }, messages, () => {}, {
+    temperature: 0,
+    seed: 7,
+    max_tokens: 300,
+    response_format: { type: "json_schema", json_schema: { name: "scope", schema: SCOPE_SCHEMA, strict: true } },
+  });
+  const v = JSON.parse(r.text) as { governed_by: string; in_scope: boolean; topic: string; where_to_look: string };
+  return { ...v, model_in_scope: v.in_scope, in_scope: isInScope(v), messages, raw: r.text, usage: r.usage, model: r.model, scope_s: (Date.now() - t0) / 1000 };
 }

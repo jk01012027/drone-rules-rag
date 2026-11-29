@@ -271,9 +271,9 @@ async function ask(question) {
   segments = []; sources = []; inlineCites = mode === "local";
   $("answer").innerHTML = ""; $("warnings").innerHTML = ""; $("meta").textContent = "searching…"; renderSources();
   const t0 = performance.now();
-  let localPrompt = null;
+  let localPrompt = null, localScope = null;
   try {
-    // 1) Retrieval always runs in the cloud. In local mode we ask for the prompt
+    // 1) Retrieval always runs in the cloud. In local mode we ask for the prompts
     //    instead of a generated answer (generate: false).
     const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, generate: mode !== "local" }) });
     if (!res.ok || !res.body) {
@@ -283,10 +283,16 @@ async function ask(question) {
     await readSSE(res, (ev, data) => {
       const d = JSON.parse(data);
       if (ev === "prompt") localPrompt = d.messages;
+      else if (ev === "scope" && d.messages) localScope = d;
       else handleCloud(ev, d, t0, mode);
     });
-    // 2) Local mode: the browser streams the answer from the model on this computer.
-    if (mode === "local" && localPrompt) await generateLocally(localPrompt, t0);
+    // 2) Local mode (v3 pipeline): scope check on this PC first; out of scope → template
+    //    decline, otherwise the browser streams the answer from the local model.
+    if (mode === "local" && localPrompt) {
+      const sc = localScope ? await scopeCheckLocally(localScope) : null;
+      if (sc && !sc.inScope) showDecline(sc, t0);
+      else await generateLocally(localPrompt, t0, sc);
+    }
   } catch (e) {
     $("answer").innerHTML = `<p class="error">${esc(e.message)}</p>`;
     $("meta").textContent = "";
@@ -307,15 +313,57 @@ function handleCloud(ev, d, t0, mode) {
     const n = d.citation.search_result_index + 1;   // index into the sources we sent
     segments[d.block].cites.add(n); markCited(n);
     renderAnswer();
+  } else if (ev === "scope") {
+    cloudScope = d; // Claude path: { in_scope, governed_by, topic }
   } else if (ev === "done" && mode !== "local") {
     const u = d.usage || {};
-    $("meta").textContent = `${(d.latencyMs / 1000).toFixed(1)} s` + (d.model ? ` · ${d.model} · ${u.input_tokens ?? "?"} in / ${u.output_tokens ?? "?"} out tokens` : " · retrieval only");
+    const scopeNote = cloudScope && !cloudScope.in_scope ? ` · out of scope (rules set by ${cloudScope.governed_by})` : "";
+    $("meta").textContent = `${(d.latencyMs / 1000).toFixed(1)} s` + (d.model ? ` · ${d.model} · ${u.input_tokens ?? "?"} in / ${u.output_tokens ?? "?"} out tokens` : " · retrieval only") + scopeNote;
+    cloudScope = null;
   } else if (ev === "error") {
     $("answer").insertAdjacentHTML("beforeend", `<p class="error">${esc(d.message)}</p>`);
   }
 }
 
-async function generateLocally(messages, t0) {
+// ---------------------------------------------------------------- v3 scope check
+// Mirrors supabase/functions/_shared/prompt.ts (isInScope, scopeDecline) and the eval's
+// settings (src/generate-openai.ts scopeCheckOpenAI): thinking off, greedy, 300 tokens.
+// Keep these in sync — they are what the answer-quality eval measured.
+let cloudScope = null;
+const isInScope = (v) => !!v.in_scope && /\bFAA\b|Federal Aviation/i.test(v.governed_by || "");
+function scopeDecline(topic, whereToLook) {
+  const t = (topic || "").trim().replace(/[.\s]+$/, "") || "this topic";
+  let w = (whereToLook || "").trim() || "Check with the authority that governs this topic, or faa.gov/uas.";
+  w = w[0].toUpperCase() + w.slice(1);
+  return `The indexed FAA rules do not cover ${t}. ${/[.!?]$/.test(w) ? w : `${w}.`}`;
+}
+async function scopeCheckLocally({ messages, schema }) {
+  const { url, model } = localCfg();
+  const t = performance.now();
+  try {
+    const res = await fetch(`${url}/chat/completions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model, messages, stream: false, temperature: 0, seed: 7, max_tokens: 300, reasoning_effort: "none",
+        response_format: { type: "json_schema", json_schema: { name: "scope", schema, strict: true } } }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const v = JSON.parse((await res.json()).choices[0].message.content);
+    return { ...v, inScope: isInScope(v), ms: performance.now() - t };
+  } catch (e) {
+    // Fail open: a broken scope check must never block real questions.
+    console.warn("scope check failed, answering normally:", e);
+    return null;
+  }
+}
+function showDecline(sc, t0) {
+  segments = [{ text: scopeDecline(sc.topic, sc.where_to_look), cites: new Set() }];
+  renderAnswer();
+  const { model } = localCfg();
+  $("meta").textContent = `${((performance.now() - t0) / 1000).toFixed(1)} s · out of scope (rules set by ${sc.governed_by}) · scope check ${(sc.ms / 1000).toFixed(1)} s · ${model} on this PC · $0`;
+}
+
+async function generateLocally(messages, t0, scope = null) {
   const { url, model } = localCfg();
   segments = [{ text: "", cites: new Set() }];
   // Start the clock before fetch: Ollama only sends response headers once the prompt
@@ -365,7 +413,7 @@ async function generateLocally(messages, t0) {
   const out = usage.completion_tokens;
   const tps = out && first ? (out / ((performance.now() - first) / 1000)).toFixed(0) : "?";
   $("meta").textContent = `${total.toFixed(1)} s · ${model} on this PC · ${usage.prompt_tokens ?? "?"} in / ${out ?? "?"} out tokens · ${tps} tok/s · $0` +
-    ` · first token ${((first - tGen) / 1000).toFixed(1)} s`;
+    ` · first token ${((first - tGen) / 1000).toFixed(1)} s` + (scope ? ` · scope check ${(scope.ms / 1000).toFixed(1)} s (in scope)` : "");
 }
 
 function showLocalHelp(url) {

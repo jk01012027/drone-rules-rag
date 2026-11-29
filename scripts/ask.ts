@@ -9,14 +9,26 @@
 // (or an `ant auth login` profile); without one it prints retrieval results only.
 // --local uses any OpenAI-compatible endpoint instead (default: Ollama on localhost,
 // model "drone-qwen"); see src/generate-openai.ts for DeepSeek / OpenRouter / vLLM.
+// Both paths run the shipped v3 pipeline: a separate scope check first; out-of-scope
+// questions get a fixed template decline instead of an answer (--no-scope-check skips it).
 import Anthropic from "@anthropic-ai/sdk";
 import { SearchEngine, loadIndex, DEFAULT_CONFIG } from "../src/search.ts";
-import { SYSTEM_PROMPT, buildUserContent } from "../supabase/functions/_shared/prompt.ts";
-import { buildMessages, configFromEnv, generate, validateCitations } from "../src/generate-openai.ts";
+import { SYSTEM_PROMPT, buildUserContent, claudeScopeCheck, scopeDecline } from "../supabase/functions/_shared/prompt.ts";
+import { buildMessages, configFromEnv, generate, scopeCheckOpenAI, validateCitations } from "../src/generate-openai.ts";
 
 const args = process.argv.slice(2);
 const retrieveOnly = args.includes("--retrieve-only");
 const local = args.includes("--local");
+const skipScope = args.includes("--no-scope-check");
+
+/** Print the scope verdict; exits with the template decline when out of scope. */
+function handleScope(sc: { in_scope: boolean; governed_by: string; topic: string; where_to_look: string; scope_s: number }) {
+  console.log(`\nScope check (${sc.scope_s.toFixed(1)} s): rules set by ${sc.governed_by} → ${sc.in_scope ? "in scope" : "OUT of scope"}`);
+  if (!sc.in_scope) {
+    console.log(`\nAnswer:\n\n${scopeDecline(sc.topic, sc.where_to_look)}\n`);
+    process.exit(0);
+  }
+}
 const question = args.filter((a) => !a.startsWith("--")).join(" ");
 if (!question) throw new Error('usage: node scripts/ask.ts "your question"');
 
@@ -34,6 +46,7 @@ const chunks = hits.map((h) => ({ ...h.chunk, sourceTitle: h.chunk.sourceTitle }
 if (local) {
   // ---- open-model path: prompted citations, validated afterwards
   const cfg = configFromEnv();
+  if (!skipScope) handleScope(await scopeCheckOpenAI(cfg, question, chunks));
   console.log(`\nAnswer (${cfg.model} @ ${cfg.baseUrl}):\n`);
   const t0 = Date.now();
   let first = 0;
@@ -58,6 +71,9 @@ try {
   console.log("\n(no Anthropic credentials found — set ANTHROPIC_API_KEY in .env to generate answers)");
   process.exit(0);
 }
+
+// Note: the eval validated the scope check on the local model, not on Claude.
+if (!skipScope) handleScope(await claudeScopeCheck(client, "claude-opus-5-5", question, chunks));
 
 const stream = client.beta.messages.stream({
   model: "claude-opus-5-5",

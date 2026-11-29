@@ -30,8 +30,8 @@
 // uses Postgres full-text ranking, so a few retrieved passages can differ.
 import { readFileSync } from "node:fs";
 import { SearchEngine, loadIndex, DEFAULT_CONFIG } from "../../src/search.ts";
-import { buildChatMessages, buildScopeMessages, isInScope, scopeDecline, SCOPE_SCHEMA, type PromptVersion, type RetrievedChunk } from "../../supabase/functions/_shared/prompt.ts";
-import { generate, type OpenAICompatConfig } from "../../src/generate-openai.ts";
+import { buildChatMessages, scopeDecline, type PromptVersion, type RetrievedChunk } from "../../supabase/functions/_shared/prompt.ts";
+import { generate, scopeCheckOpenAI, type OpenAICompatConfig } from "../../src/generate-openai.ts";
 
 const BASE_URL = (process.env.OPENAI_COMPAT_BASE_URL ?? "http://localhost:11434/v1").replace(/\/$/, "");
 const JUDGE_MODEL = process.env.JUDGE_MODEL ?? "drone-qwen";
@@ -92,19 +92,9 @@ export interface RunResult {
 const PROMPT_FOR_VARIANT: Record<string, PromptVersion> = { baseline: "baseline", v1: "v1", v2: "v2", v3: "baseline" };
 const USES_SCOPE_CHECK = new Set(["v3"]);
 
-/** v3 step 1: classify scope with a short structured call (thinking off, greedy). */
-export async function scopeCheck(question: string, chunks: RetrievedChunk[], model = "drone-qwen") {
-  const messages = buildScopeMessages(question, chunks);
-  const t0 = Date.now();
-  const r = await generate({ baseUrl: BASE_URL, model, reasoningEffort: "none" }, messages, () => {}, {
-    temperature: 0,
-    seed: 7,
-    max_tokens: 300,
-    response_format: { type: "json_schema", json_schema: { name: "scope", schema: SCOPE_SCHEMA, strict: true } },
-  });
-  const v = JSON.parse(r.text) as { governed_by: string; in_scope: boolean; topic: string; where_to_look: string };
-  return { ...v, model_in_scope: v.in_scope, in_scope: isInScope(v), messages, raw: r.text, usage: r.usage, model: r.model, scope_s: (Date.now() - t0) / 1000 };
-}
+/** v3 step 1: the shipped scope check (src/generate-openai.ts), run against the local model. */
+export const scopeCheck = (question: string, chunks: RetrievedChunk[], model = "drone-qwen") =>
+  scopeCheckOpenAI({ baseUrl: BASE_URL, model }, question, chunks);
 
 export async function runCase(c: Case, ctx: { model?: string; variant?: string }): Promise<RunResult> {
   engine ??= new SearchEngine(loadIndex());

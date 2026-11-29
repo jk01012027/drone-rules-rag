@@ -65,7 +65,7 @@
     "data/index.json",
     "ollama/Modelfile"
   ],
-  "harness_sha": "bee476d603d3ec8f88fccb630f2b9ccd6c45ce8ca329f71e233672b3b2f8d2f2",
+  "harness_sha": "2df43fa873ec9af3583915de845a29cc70e2a6dc87a6b0f8400715ae9bab3701",
   "goal": {
     "target": "right_behavior",
     "scope": "off-topic questions (judge on offtopic-holdout, never tuned on)",
@@ -81,5 +81,8 @@
     "round": 3,
     "note": "v3 (separate scope check) is the only variant that holds answerable right behavior (89% = baseline) while improving held-out off-topic (+20, significant) with 0% run-to-run flips. It breaks the strict zero-wrongful-declines guardrail on one question (g10, both reps). Shipping is the user's decision; production still uses the baseline."
   },
-  "reps": 2
+  "reps": 2,
+  "fresh_result": {
+    "note": "Fresh real-question set (24 FAA FAQ questions, 2 reps): baseline and v3 identical \u2014 answerable right behavior 47%, off-topic 6%. v3 scope check judged all 24 in scope (every fresh off-topic question is FAA-governed but not indexed). Retrieval Hit@8 on fresh answerable = 53% (authored sets 85-97%); 7 of 8 answerable failures are retrieval misses. The fresh set has now been analyzed; validate future changes on new questions."
+  }
 }

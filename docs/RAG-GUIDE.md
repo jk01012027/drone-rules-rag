@@ -281,6 +281,27 @@ v3 now runs on the live site and in the CLI. There's one shared implementation o
 - **A caution from the live test:** "Can I fly at Disneyland?" passed the scope check. That's arguably right, since the FAA restricts the airspace over Disney parks. But the answer was weak, because that standing restriction isn't in the index. A scope check only decides *whether* to answer; it can't fill gaps in what you indexed. Adding NOTAM/TFR data would be the real fix.
 - The harness files changed while shipping (the scope check moved into a shared module), so the next eval run needs a fresh `--approve-harness`.
 
+### Reality check: a fresh set of *real* questions
+
+The held-out set was spent, so a new one was built differently: **24 questions the public actually sent the FAA** (faa.gov FAQ pages), excluding near-duplicates of anything tested before, labelled from the regulation text, reviewed and approved before running ([FRESH.md](../eval/answers/FRESH.md), committed unseen as `091b6b7`). Baseline and v3, 2 reps each:
+
+| Fresh real questions | baseline | v3 |
+|---|---|---|
+| Answerable right behavior (15) | **47%** | 47% |
+| Off-topic right behavior (9) | **6%** | 6% |
+
+| Retrieval (deployed config) | Hit@1 | Hit@8 | MRR |
+|---|---|---|---|
+| Golden: written by the author | 51% | 97% | 0.70 |
+| Holdout: written by the author | 75% | 85% | 0.78 |
+| **Fresh: real users** | **13%** | **53%** | **0.27** |
+
+This is the most important result in the project:
+- **The author-written evals overestimated quality by a lot.** In-scope right behavior was 89% on my questions and 47% on real ones. 7 of 8 real-question failures are **retrieval misses**. Real people ask broad questions ("Who can fly a drone?", "Where can't you fly?", "How do I fly for work?"), while I had written specific ones in the regulations' own vocabulary, which is exactly what keyword and vector search like best. Hit@8 drops from 85–97% to 53%.
+- **v3's scope check generalized to none of the real off-topic questions.** It said "governed by the FAA" for all 9, and it was right: they're FAA topics (authorization procedures, test administration, indoor flight, sighting reports, grants, public aircraft) that simply aren't in the index. That's the category v3 was already known to miss, and it's **what real off-topic traffic is made of**. My earlier off-topic sets (foreign countries, state law, products) reflected what I *imagined* users would ask.
+- **The lesson every RAG team relearns:** build your eval from real user questions (logs, support tickets, public FAQs) as early as possible. A beautifully engineered eval on author-written questions can steer you very precisely in the wrong direction. Here, three rounds of prompt and architecture work optimized behaviors that real questions barely exercise, while the real bottleneck (retrieval on broad questions) went unmeasured.
+- **What to work on next, in order:** (1) retrieval for broad questions: LLM query rewriting or multi-query with the local model, HyDE, a stronger embedding model or reranker; (2) an "is the answer actually in these passages?" check (groundedness) instead of "who governs this?"; (3) a second fresh set from the unused FAA FAQ questions to validate those changes, because this set has now been analyzed.
+
 Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model drone-qwen`, then `node eval/answers/summarize.ts`. Any change to the harness files needs `--approve-harness` from a human first.
 
 ## 7. Next experiments to try in this repo
@@ -290,7 +311,7 @@ Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model dron
 3. Add multi-turn chat with LLM query rewriting, and add follow-up questions to the eval set.
 4. Write 30 more holdout questions from real pilot forum questions, which gives a better estimate than 20.
 5. ~~Build an answer-faithfulness judge~~ Done (§6). Next on that eval:
-   - ~~v1, v2, v3 + 2nd reps~~ Done: **v3 (two-step scope check) is the best candidate** (answerable unchanged, off-topic +20). **Next:** decide whether to ship v3 to the website; give the scope check passage text and a "FAA but not indexed" category; write ~20 fresh held-out off-topic questions (the current set is spent); resolve the o04 label.
+   - ~~v1, v2, v3 + 2nd reps, ship v3, fresh real-question set~~ Done. The fresh set showed **retrieval on real questions is the bottleneck** (Hit@8 53%). **Next:** query rewriting / multi-query for broad questions, a groundedness check replacing "who governs", and a second fresh set to validate.
    - ~~Judge fixes~~ Done (judge v2, v3 + loop guard).
    - **Calibrate the judge** by re-grading the baseline with Claude (`JUDGE_MODEL`, after adding an API key) and reporting agreement.
    - Run **2 reps** to measure run-to-run noise.

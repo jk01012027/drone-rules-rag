@@ -10,3 +10,22 @@ All numbers: 2 reps per question, **judge v3** (canonical decline sentence grade
 Best candidate: **round 3 (v3)**, the only variant that keeps in-scope quality at the baseline while improving off-topic handling. It breaks the strict zero-wrongful-declines guardrail on one question (g10, an alcohol rule asked about "beer"), so shipping is the user's call. Production still uses the baseline.
 
 **Story so far.** The baseline answered in-scope questions well but handled only ~40% of off-topic questions correctly. Two prompt-only rounds showed a trade-off curve. v1's scope check plus strict decline handled every held-out off-topic question once graded correctly, but refused many real questions (answerable 78%). v2's subject-based scope rule halved that damage (83%) and lost some off-topic gains. v3 changed the architecture: a short separate scope check (who sets the rules → decided in code), then the unchanged baseline prompt or a fixed template decline. That kept in-scope quality exactly at the baseline (89%, no flips at all between reps) and improved off-topic handling significantly, though less on held-out (60%) than on the seen set it was developed on (90%). The held-out misses were activities co-governed by another body (a national park, city filming permits, privacy) and FAA material outside the index; v1's in-prompt check, which sees the passages, got those right. Along the way the judge was fixed twice (v2: scope statements are declines; v3: the app's exact decline sentence is graded by rule after the 8B judge mislabelled 5 of 18 identical template sentences), and every variant was re-scored under the same final rules. The held-out off-topic set has now been inspected and should be replaced with fresh questions before any further tuning round.
+
+---
+
+## Reality check: the fresh real-question set (after shipping v3)
+
+24 real questions the public sent the FAA (faa.gov FAQ, labels from the regulation text), run on baseline and v3 with 2 reps each:
+
+| fresh set | baseline | v3 |
+|---|---|---|
+| answerable right behavior (15) | 47% | 47% |
+| off-topic right behavior (9) | 6% | 6% |
+
+| retrieval, deployed config | Hit@1 | Hit@8 | MRR |
+|---|---|---|---|
+| golden (authored) | 51% | 97% | 0.70 |
+| holdout (authored) | 75% | 85% | 0.78 |
+| **fresh (real questions)** | **13%** | **53%** | **0.27** |
+
+**What it means.** v3's scope check called all 24 fresh questions in scope. Every fresh off-topic question is FAA-governed but outside the index (authorization procedures, test administration, indoor flight, sighting reports, grants, public aircraft operations), the category v3 was known to miss, and the one real traffic is made of. The earlier off-topic sets (foreign countries, state law, products) reflected the author's imagination, not users. On answerable questions, 7 of 8 failures are retrieval misses: real people ask broad questions ("Who can fly a drone?", "Where can't you fly?"), and retrieval tuned on author-written, regulation-flavoured questions finds the right rule only half the time. **The binding constraint is retrieval on real questions, then an "is it actually in my documents?" check, not answer wording.** The fresh set has now been analyzed, so future changes need new questions to validate on (the FAA FAQ has unused drone questions for a second fresh set).

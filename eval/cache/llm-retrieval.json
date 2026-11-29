@@ -350,6 +350,111 @@
    "14 CFR Part 107 operations over people and night operations for news media",
    "14 CFR Part 107 remote pilot certification for commercial operations",
    "49 U.S.C. 44809 limited recreational operations applicability to news media"
+  ],
+  "Can an airport operator object to model aircraft flights near an airport?": [
+   "14 CFR Part 107 requirements for operations near airports",
+   "14 CFR Part 107 procedures for airport operator notification",
+   "14 CFR Part 107 exceptions for airport proximity operations"
+  ],
+  "Can I transfer my model registration to non-model registration?": [
+   "49 U.S.C. 44809 registration and marking requirements for recreational small unmanned aircraft",
+   "14 CFR Part 48 registration transfer procedures for small unmanned aircraft",
+   "FAA Advisory Circular 107-2A registration and marking guidance for small unmanned aircraft"
+  ],
+  "Can I use the airmen certification to fulfill the pilot-in-command requirement of my Section 333 exemption or an exemption under the Special Authority for Certain Unmanned Systems (U.S.C. 44807)?": [
+   "14 CFR Part 107 requirements for pilot-in-command certification under Section 333 exemption",
+   "14 CFR Part 107 pilot-in-command certification for operations under Special Authority U.S.C. 44807",
+   "FAA Advisory Circular 107-2A guidance on pilot certification for exemption operations"
+  ],
+  "For beyond visual line of sight (BVLOS) operations, are anti-collision lights required?": [
+   "14 CFR Part 107 requirements for beyond visual line of sight operations",
+   "14 CFR Part 107 anti-collision lighting requirements for BVLOS operations",
+   "FAA Advisory Circular 107-2A anti-collision lights for beyond visual line of sight operations"
+  ],
+  "How can I find the closest FAA-approved Knowledge Testing Center to me?": [
+   "FAA approved Knowledge Testing Center locations",
+   "FAA remote pilot certificate testing center locations",
+   "FAA Part 107 knowledge test center locations"
+  ],
+  "How does Beyond Visual Line of Sight (BVLOS) currently apply to public safety in terms of waivers and restrictions?": [
+   "14 CFR Part 107 waivers for Beyond Visual Line of Sight operations",
+   "14 CFR Part 107 restrictions on Beyond Visual Line of Sight operations for public safety",
+   "FAA Advisory Circular 107-2A guidance on Beyond Visual Line of Sight operations for public safety"
+  ],
+  "How is recreational flying defined?": [
+   "49 U.S.C. 44809 definition of recreational flying",
+   "Part 107 definition of recreational operation",
+   "FAA Advisory Circular 107-2A definition of recreational use"
+  ],
+  "I already have a pilot certificate issued under Part 61. Do I need to obtain a remote pilot certificate to fly a UAS or drone under the Small UAS Rule (Part 107)?": [
+   "14 CFR Part 107 requirements for remote pilot certification",
+   "Part 107 eligibility for pilots with existing Part 61 certificates",
+   "Remote pilot certificate necessity for small unmanned aircraft operations under Part 107"
+  ],
+  "I don't have access to a computer to register. Is there a form?": [
+   "49 U.S.C. 44809 recreational unmanned aircraft operator registration process",
+   "14 CFR Part 48 registration of small unmanned aircraft systems",
+   "FAA Advisory Circular 107-2A registration procedures for small unmanned aircraft"
+  ],
+  "I had warranty work done on my drone and the company sent me a replacement drone with a different serial number, how do I get this updated in DroneZone?": [
+   "14 CFR Part 48 registration and marking requirements for updating serial number after replacement",
+   "FAA Advisory Circular 107-2A guidance on serial number reporting for registered unmanned aircraft systems",
+   "49 U.S.C. 44809 procedures for updating registration information for recreational unmanned aircraft systems"
+  ],
+  "If a map includes the area where I want to operate a UAS, does that mean I can fly without authorization?": [
+   "14 CFR Part 107 requirements for operating a small unmanned aircraft in areas with existing map data",
+   "14 CFR Part 107 authorization requirements for operations in areas covered by aeronautical charts",
+   "14 CFR Part 107 exceptions for operating without authorization in mapped areas"
+  ],
+  "If I operate my drone within 400 Ft. radius or 400 Ft. above a structure, do I still need authorization?": [
+   "14 CFR Part 107 § 337(a)(2) operations within 400 feet of a structure",
+   "14 CFR Part 107 § 337(a)(3) operations within 400 feet radius",
+   "14 CFR Part 107 § 337(a)(4) authorization requirements for operations within 400 feet"
+  ],
+  "If I'm flying my UAS or drone in my own yard, do I have to register it?": [
+   "49 U.S.C. 44809 limited recreational operations",
+   "14 CFR Part 48 registration and marking",
+   "FAA Advisory Circular 107-2A guidance on Part 107"
+  ],
+  "If my registered UAS or drone is destroyed or is sold, lost, or transferred, what do I need to do?": [
+   "14 CFR Part 48 registration and marking requirements for lost or transferred small unmanned aircraft",
+   "14 CFR Part 48 registration cancellation procedures for destroyed or sold small unmanned aircraft",
+   "49 U.S.C. 44809 recreational drone registration transfer and loss provisions"
+  ],
+  "If my UAS or drone weighs more than 55 lbs., what are the registration requirements?": [
+   "49 U.S.C. 44809 limited recreational operations",
+   "14 CFR Part 48 registration and marking",
+   "FAA Advisory Circular 107-2A guidance on Part 107"
+  ],
+  "Is package delivery allowed under the Small UAS Rule (Part 107)?": [
+   "14 CFR Part 107 § 107.31: Operations for commercial small unmanned aircraft systems",
+   "14 CFR Part 107 § 107.41: Limitations on operations for small unmanned aircraft systems",
+   "14 CFR Part 107 § 107.51: Waivers for small unmanned aircraft system operations"
+  ],
+  "Once I complete the aeronautical knowledge test what is the process for obtaining my pilot certificate from the FAA?": [
+   "FAA process to obtain remote pilot certificate after passing aeronautical knowledge test",
+   "FAA remote pilot certificate application process after passing test",
+   "FAA steps to receive pilot certificate following completion of aeronautical knowledge test"
+  ],
+  "What do I need to bring with me to take the aeronautical knowledge test?": [
+   "14 CFR Part 107 requirements for aeronautical knowledge test",
+   "FAA Advisory Circular 107-2A requirements for aeronautical knowledge test",
+   "49 U.S.C. 44809 requirements for aeronautical knowledge test"
+  ],
+  "What is an unmanned aircraft system (UAS)?": [
+   "definition of unmanned aircraft system 14 CFR Part 107",
+   "unmanned aircraft system definition 49 U.S.C. 44809",
+   "unmanned aircraft system terminology FAA Advisory Circular 107-2A"
+  ],
+  "What type of licensing is needed to operate a UAS at community events?": [
+   "14 CFR Part 107 remote pilot certification community events",
+   "14 CFR Part 107 operations over people community events",
+   "FAA Advisory Circular 107-2A community events operations"
+  ],
+  "Where can I find study materials for the Part 107 aeronautical knowledge test?": [
+   "Study materials for Part 107 aeronautical knowledge test",
+   "FAA approved study materials for Part 107 test",
+   "Resources for preparing Part 107 remote pilot exam"
   ]
  },
  "hyde": {
@@ -422,7 +527,28 @@
   "When can you fly a drone?": "A drone may be flown in accordance with 14 CFR Part 107, provided the remote pilot holds a valid remote pilot certificate, the drone is registered and marked as required by 14 CFR Part 48, and the operation complies with all applicable operational limitations, including those related to airspace, altitude, and proximity to people. Operations over people require a waiver or compliance with specific exceptions, and night operations require a waiver or authorization. Remote ID requirements under 14 CFR Part 89 apply to all drones operated in the NAS. Recreational operations are limited to those specified in 49 U.S.C. 44809.",
   "Where can't you fly a drone?": "Under 14 CFR Part 107, a small unmanned aircraft may not be operated within the lateral boundaries of the airport traffic pattern or within 5 miles of an airport unless the operator has obtained prior authorization from the FAA. Operations are prohibited over people, except for those directly beneath the aircraft, and within 400 feet of any person, vehicle, or structure. Drones may not be flown at night unless the operator has obtained a waiver or authorization. Additionally, operations must comply with 49 U.S.C. 44809 and Part 89 regarding Remote ID and registration requirements.",
   "Do I need to register my drone and if so, how do I register?": "Under 14 CFR Part 48, all small unmanned aircraft systems (sUAS) must be registered with the FAA. Registration is required for all operators, regardless of purpose, and is completed through the FAA's UAS Registration website. Operators must provide accurate information, including the model and serial number of the aircraft, and pay the applicable registration fee. Once registered, the sUAS must display a unique identification number on the aircraft, as specified in Part 48. Registration is mandatory before operating a sUAS under Part 107 or for recreational use under 49 U.S.C. 44809.",
-  "Can news media fly a drone or UAS to shoot stories or cover breaking news?": "Under 14 CFR Part 107, operators of small unmanned aircraft systems (UAS) used for news gathering must comply with all applicable operating rules, including remote pilot certification, airspace authorization, and operational limitations. Operations over people and at night require a waiver or compliance with specific exceptions. Remote ID and registration under Part 89 and 48 are mandatory. News media may operate under Part 107 for commercial purposes, including news coverage, provided they obtain the necessary authorizations and adhere to FAA guidance in Advisory Circular 107-2A."
+  "Can news media fly a drone or UAS to shoot stories or cover breaking news?": "Under 14 CFR Part 107, operators of small unmanned aircraft systems (UAS) used for news gathering must comply with all applicable operating rules, including remote pilot certification, airspace authorization, and operational limitations. Operations over people and at night require a waiver or compliance with specific exceptions. Remote ID and registration under Part 89 and 48 are mandatory. News media may operate under Part 107 for commercial purposes, including news coverage, provided they obtain the necessary authorizations and adhere to FAA guidance in Advisory Circular 107-2A.",
+  "Can an airport operator object to model aircraft flights near an airport?": "Airport operators may object to model aircraft flights near an airport if such operations pose a safety risk or interfere with airport operations. Under 14 CFR Part 107, operators must comply with all applicable rules, including maintaining a safe distance from airports. If an operation is conducted within 5 miles of an airport, the operator must notify the airport authority and obtain their written consent. Additionally, operations over people or at night require additional approvals. Airport operators have the authority to request modifications or cessation of operations to ensure safety and compliance with FAA regulations.",
+  "Can I transfer my model registration to non-model registration?": "Under 14 CFR Part 48, a model aircraft registration is specific to the aircraft and cannot be transferred to non-model registration. Registration under 49 U.S.C. 44809 is required for all small unmanned aircraft systems (sUAS) operated under Part 107, and each sUAS must be registered with the FAA. Model aircraft registered under 49 U.S.C. 44809 are exempt from certain registration requirements but must still comply with Part 107 and other applicable rules. Transfer of registration between model and non-model categories is not permitted.",
+  "Can I use the airmen certification to fulfill the pilot-in-command requirement of my Section 333 exemption or an exemption under the Special Authority for Certain Unmanned Systems (U.S.C. 44807)?": "No. The airmen certification under Part 61 or Part 63 does not fulfill the pilot-in-command requirement for operations under a Section 333 exemption or an exemption under the Special Authority for Certain Unmanned Systems (U.S.C. 44807). The pilot-in-command must be a person who holds a remote pilot certificate with a small unmanned aircraft operator rating, as required by 14 CFR Part 107, unless a waiver is granted under 14 CFR Part 107.",
+  "For beyond visual line of sight (BVLOS) operations, are anti-collision lights required?": "No anti-collision lights are required for beyond visual line of sight (BVLOS) operations under 14 CFR Part 107, provided the operator obtains the necessary waivers or authorizations from the FAA. However, operators must ensure the unmanned aircraft system (UAS) is equipped with appropriate identification lighting as specified in 14 CFR Part 48 and 49 U.S.C. 44809, and complies with Remote ID requirements under 14 CFR Part 89. Anti-collision lighting may be required under other applicable regulations or operational circumstances.",
+  "How can I find the closest FAA-approved Knowledge Testing Center to me?": "To locate the nearest FAA-approved Knowledge Testing Center, refer to the FAA's official website at faa.gov, where a searchable database of testing centers is available. Alternatively, contact the FAA's Office of Education at 1-866-727-6247 for assistance. Testing centers are authorized under 14 CFR Part 107 and must comply with FAA Advisory Circular 107-2A. Ensure the center is listed as FAA-approved for the specific certification you seek.",
+  "How does Beyond Visual Line of Sight (BVLOS) currently apply to public safety in terms of waivers and restrictions?": "Beyond Visual Line of Sight (BVLOS) operations for public safety are subject to the FAA's waiver process under 14 CFR Part 107. Operators must submit a waiver request demonstrating that the operation can be conducted safely, considering factors such as airspace integration, risk mitigation, and communication reliability. Public safety operations may be eligible for expedited review if they meet specific criteria, including the use of certified remote pilots, appropriate airspace coordination, and compliance with 14 CFR Part 107 operational limitations. Waivers are not automatically granted and require FAA approval.",
+  "How is recreational flying defined?": "Recreational flying is defined as the operation of a small unmanned aircraft system for hobby or recreational purposes, not for compensation or hire, and not as part of a business activity. Under 49 U.S.C. 44809, such operations are limited to those conducted in a manner that does not interfere with the rights of others and that complies with the operational requirements of 14 CFR Part 107, including adherence to airspace classifications, altitude restrictions, and visual line-of-sight requirements.",
+  "I already have a pilot certificate issued under Part 61. Do I need to obtain a remote pilot certificate to fly a UAS or drone under the Small UAS Rule (Part 107)?": "Under 14 CFR Part 107, a person who holds a pilot certificate issued under Part 61 is not automatically eligible to operate a small unmanned aircraft system (sUAS) under Part 107. To operate a sUAS under Part 107, the operator must obtain a remote pilot certificate with a small UAS rating from the Federal Aviation Administration (FAA). This requirement applies regardless of prior pilot experience under Part 61.",
+  "I don't have access to a computer to register. Is there a form?": "Under 14 CFR Part 48, all small unmanned aircraft systems (sUAS) must be registered with the FAA. Registration is required for all operators, regardless of intended use. To register, visit the FAA's UAS Registration website at [https://www.faa.gov/uas/registration/](https://www.faa.gov/uas/registration/). There is no separate paper form; online registration is the only method available. Operators must provide their name, address, and email to complete the process. Failure to register is a violation of 49 U.S.C. 44809.",
+  "I had warranty work done on my drone and the company sent me a replacement drone with a different serial number, how do I get this updated in DroneZone?": "To update your drone's serial number in DroneZone following warranty replacement, you must register the new drone with the FAA using your existing FAA registration number. Submit the new serial number through the FAA's UAS Registration System, then log into DroneZone and update your account with the new serial number. Ensure the new drone is properly registered and marked as required by 14 CFR Part 48 and 49 U.S.C. 44809.",
+  "If a map includes the area where I want to operate a UAS, does that mean I can fly without authorization?": "No, the inclusion of an area on a map does not automatically authorize operation of a small unmanned aircraft system (sUAS) under 14 CFR Part 107. Operators must comply with all applicable rules, including obtaining necessary authorizations, waivers, and ensuring compliance with Part 89 Remote ID, Part 48 registration, and 49 U.S.C. 44809. Operations over people, at night, or in restricted airspace require specific authorization. FAA Advisory Circular 107-2A provides guidance on determining operational compliance.",
+  "If I operate my drone within 400 Ft. radius or 400 Ft. above a structure, do I still need authorization?": "Under 14 CFR Part 107, operations within 400 feet of a structure or within a 400-foot radius require compliance with applicable rules. If the operation occurs within 400 feet of a structure, the remote pilot must obtain authorization from the FAA's Low Altitude Authorization and Notification Capability (LAANC) system, unless a waiver is granted. Additionally, the operation must comply with Part 89 Remote ID requirements, Part 48 registration, and 49 U.S.C. 44809 for recreational use. Authorization is required unless the operation is conducted under a waiver or under the limited recreational exemption.",
+  "If I'm flying my UAS or drone in my own yard, do I have to register it?": "Under 14 CFR Part 48, all small unmanned aircraft systems (sUAS) operated by individuals must be registered with the FAA. Registration is required regardless of the location of operation, including within the operator's own property. The registration process involves providing identifying information and paying a fee, after which the FAA issues a unique identification number. This number must be marked on the drone's identification number plate as specified in Part 48. Failure to register may result in enforcement actions under 49 U.S.C. 44809.",
+  "If my registered UAS or drone is destroyed or is sold, lost, or transferred, what do I need to do?": "If a registered small unmanned aircraft system (sUAS) is destroyed, sold, lost, or transferred, the operator must promptly notify the FAA's Aircraft Registration Branch. The operator must surrender the aircraft identification number (AIN) and provide proof of the event. If the sUAS is sold or transferred, the new operator must register the aircraft in their name. The original operator must ensure the sUAS is no longer operated and that all associated registration information is updated with the FAA.",
+  "If my UAS or drone weighs more than 55 lbs., what are the registration requirements?": "Under 14 CFR Part 48, all small unmanned aircraft systems (sUAS) must be registered with the FAA before operation. Registration is required regardless of weight, including sUAS weighing more than 55 pounds. Operators must provide accurate information, including the aircraft's serial number and a valid mailing address. The FAA issues a registration number, which must be marked on the aircraft in a manner visible upon visual inspection. Failure to register may result in civil penalties and operational restrictions.",
+  "Is package delivery allowed under the Small UAS Rule (Part 107)?": "Under 14 CFR Part 107, the operation of a small unmanned aircraft system (sUAS) for the purpose of delivering packages is not explicitly authorized. Part 107 primarily governs the operation of sUAS for commercial purposes, including aerial photography, inspections, and other designated activities. Package delivery is considered a commercial operation and is subject to the requirements of Part 107, including the need for a remote pilot certificate, adherence to operational limitations, and compliance with airspace and safety regulations. Operators seeking to deliver packages must obtain the necessary waivers or exemptions from the FAA and ensure compliance with all applicable rules.",
+  "Once I complete the aeronautical knowledge test what is the process for obtaining my pilot certificate from the FAA?": "Upon successfully completing the aeronautical knowledge test, the applicant must submit an application for a Remote Pilot Certificate under 14 CFR Part 107, along with proof of passing the test and payment of the applicable fee. The FAA will review the application and, if all requirements are met, issue the certificate. The applicant must also complete a background check and demonstrate proficiency in the required knowledge areas. Once the certificate is issued, the pilot is authorized to operate small unmanned aircraft systems in accordance with Part 107.",
+  "What do I need to bring with me to take the aeronautical knowledge test?": "To take the aeronautical knowledge test for a remote pilot certificate under 14 CFR Part 107, you must bring a government-issued photo ID, such as a driver's license or passport, and a completed and signed FAA Form 8750-1, Application for a Remote Pilot Certificate. You must also bring a valid credit card for payment of the testing fee. Additionally, you must bring any required documentation from your flight training, including logbook entries and training records, if applicable.",
+  "What is an unmanned aircraft system (UAS)?": "An unmanned aircraft system (UAS) consists of the aircraft itself, along with any associated control station, communication links, and control data links. The UAS operates without a human pilot on board, and may include a remote pilot in command and visual observer. Under 14 CFR Part 107, a UAS is defined as a small unmanned aircraft used for commercial operations, while 49 U.S.C. 44809 defines recreational UAS operations. Registration and marking requirements are specified in 14 CFR Part 48.",
+  "What type of licensing is needed to operate a UAS at community events?": "To operate a small unmanned aircraft system (UAS) at community events, the operator must hold a valid remote pilot certificate with a suitable rating, as required by 14 CFR § 107.33. Additionally, the operator must comply with all applicable provisions of 14 CFR Part 107, including obtaining any necessary waivers for operations over people or at night. Remote ID requirements under 14 CFR Part 89 must also be satisfied, and the UAS must be registered and marked in accordance with 14 CFR Part 48. Recreational operations are limited to those specified in 49 U.S.C. § 44809.",
+  "Where can I find study materials for the Part 107 aeronautical knowledge test?": "The FAA provides study materials for the Part 107 aeronautical knowledge test through the FAA's official website, [faa.gov](https://www.faa.gov), under the \"Pilot and Airman Resources\" section. Additionally, FAA Advisory Circular 107-2A contains guidance on the knowledge areas covered in the test, including airspace classification, weather, and aircraft performance. Candidates may also use approved training courses and study guides published by FAA-authorized testing centers. The test questions are based on the knowledge areas outlined in 14 CFR Part 107 and the FAA's Remote Pilot Certificate Handbook."
  },
  "ms": {
   "rewrite": [
@@ -495,7 +621,28 @@
    3450,
    4307,
    3126,
-   4003
+   4003,
+   1916,
+   1902,
+   1782,
+   1514,
+   886,
+   1543,
+   1160,
+   1285,
+   1783,
+   2048,
+   1979,
+   2028,
+   1247,
+   1930,
+   1240,
+   2331,
+   1178,
+   1792,
+   1556,
+   1186,
+   1109
   ],
   "hyde": [
    4618,
@@ -567,7 +714,28 @@
    5080,
    4807,
    5124,
-   4861
+   4861,
+   2568,
+   2765,
+   2493,
+   2609,
+   2277,
+   2516,
+   2290,
+   2150,
+   2765,
+   2071,
+   2552,
+   2996,
+   2467,
+   2149,
+   2195,
+   2822,
+   2335,
+   2273,
+   2476,
+   3076,
+   2788
   ]
  }
 }

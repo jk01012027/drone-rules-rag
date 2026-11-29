@@ -14,7 +14,9 @@
     "upload": "node --env-file=.env scripts/upload.ts",
     "contextualize": "node --env-file-if-exists=.env scripts/contextualize.ts",
     "typecheck": "tsc --noEmit",
-    "ask:local": "node --env-file-if-exists=.env scripts/ask.ts --local"
+    "ask:local": "node --env-file-if-exists=.env scripts/ask.ts --local",
+    "doc2query": "node --env-file-if-exists=.env scripts/doc2query.ts",
+    "eval:llm": "node --env-file-if-exists=.env eval/retrieval-llm.ts"
   },
   "keywords": [],
   "author": "",

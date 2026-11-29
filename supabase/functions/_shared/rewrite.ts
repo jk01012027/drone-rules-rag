@@ -13,6 +13,10 @@
 //                would answer the question; it is searched alongside the question
 //   doc2query    (index time) an LLM writes the everyday questions each passage answers;
 //                they are indexed with the passage, so no LLM is needed at query time
+//
+// Outcome: doc2query won on the dev sets but not on the frozen second fresh set (Hit@8
+// 90% → 81%), so production still runs the plain hybrid search. These stay here as a
+// measured, documented experiment (docs/RAG-GUIDE.md §6).
 
 const CORPUS = `U.S. federal drone rules: 14 CFR Part 107 (small unmanned aircraft operating rules, remote pilot certification, waivers, operations over people and at night), Part 89 (Remote ID), Part 48 (registration and marking), 49 U.S.C. 44809 (limited recreational operations) and FAA Advisory Circular 107-2A (guidance on Part 107)`;
 

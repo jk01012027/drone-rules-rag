@@ -304,6 +304,52 @@ This is the most important result in the project:
 
 Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model drone-qwen`, then `node eval/answers/summarize.ts`. Any change to the harness files needs `--approve-harness` from a human first.
 
+### Fixing retrieval for broad questions: three techniques, and a test set that said no
+
+**Setup, done in this order on purpose:**
+1. A **second fresh set** was frozen in git before any tuning (`e33c179`, [FRESH2.md](../eval/answers/FRESH2.md)). It holds 30 more real FAA FAQ questions (21 answerable, 9 off-topic), drawn from the FAQ's drone topic after removing questions already used, near-duplicates and questions that only make sense in context. Off-topic questions were a seeded random sample. This is the **test set**.
+2. Tuning used **dev sets** only: golden, holdout and the first fresh set (it had been analysed, so it's dev now). That's 70 answerable questions.
+3. The method to ship was **chosen and committed before the test set was run** (`f21c571`).
+
+**The three techniques** ([supabase/functions/_shared/rewrite.ts](../supabase/functions/_shared/rewrite.ts), [eval/retrieval-llm.ts](../eval/retrieval-llm.ts)) all run on the free local model:
+
+| Technique | When the LLM runs | Idea |
+|---|---|---|
+| Multi-query | every question (~2 s) | split the question into 3 specific searches in the rules' vocabulary, search each, fuse with RRF |
+| HyDE | every question (~2 s) | write a fake regulation-style passage that would answer it, and search with that too |
+| doc2query | once, at index time (12 min for 359 passages) | write 4 everyday questions each passage answers ("Do I need a pilot certificate to fly a drone?" for § 107.12) and match user questions against them |
+
+**Dev results** (70 questions pooled; Hit@8 = the right rule reaches the model):
+
+| Method | Hit@8 | Hit@3 | MRR |
+|---|---|---|---|
+| Deployed baseline | 84% | 74% | 0.635 |
+| Multi-query | 80% | 71% | 0.604 |
+| HyDE | 89% | 77% | 0.671 |
+| **doc2query, vector matching** (chosen) | **89%** | **80%** | **0.686** |
+| doc2query + HyDE | 89% | 81% | 0.717 |
+
+The rule for choosing was "best pooled result with no losses, and prefer no query-time LLM unless something is clearly better". doc2query gained 3 questions and lost none. Adding HyDE gained 4 and lost 1, which isn't clearly better and costs ~2 s per question. So doc2query was committed as the pick.
+
+**Test results** (21 real questions, run once):
+
+| Method | Hit@8 | Hit@3 | MRR |
+|---|---|---|---|
+| **Deployed baseline** | **90%** | 57% | 0.559 |
+| doc2query (the pre-registered pick) | 81% | 67% | 0.587 |
+| HyDE | 95% | 62% | 0.575 |
+| doc2query + HyDE | 95% | 71% | 0.612 |
+
+**The pick failed, so nothing shipped.** doc2query ranked the right rule higher more often (top 3: 57% → 67%), but it pushed two registration questions out of the top 8. Both sat at the cutoff: rank 7 for the baseline, 9–14 for doc2query. That's a reshuffle, not a disaster, but it isn't the clear win the dev sets suggested. doc2query + HyDE did best on the test set. Choosing it *now* would mean picking the winner on the test set, which is exactly what a test set must not be used for. It's the candidate for the next round, and that round needs a third fresh set.
+
+What this round taught:
+- **Question mix beats method.** The same baseline found the right rule for **53%** of the first real set and **90%** of the second. The first set included three deliberately broad beginner questions from faa.gov/dronefaq ("Who can fly a drone?", "When can you fly?", "Where can't you fly?"). The second is mostly FAQ detail questions (registration, the knowledge test, airspace). So "retrieval is the bottleneck" was true *for broad beginner questions*, not for real questions in general. Pooled over both real sets, the baseline finds the rule for 27 of 36 (75%).
+- **Small sets mislead.** With 15–21 questions, one question moves a score by 5–7 points. A 3-question dev gain is not a finding until a fresh set agrees.
+- **Never search with an LLM's guessed citations.** 173 of 210 rewritten queries and 64 of 70 HyDE passages named sections or documents, often wrongly. "Can I drop objects?" became searches for "107.33, 107.31, 107.53"; the rule is § 107.23. Keyword search matches such tokens exactly, and that's why multi-query *hurt* (holdout Hit@8 85% → 70%). Stripping citations in code (`stripCitations`) fixed most of the rewrite damage. It *hurt* HyDE, though, whose guessed document names ("49 U.S.C. 44809") often pointed at the right source. LLM text in a search pipeline needs the same scepticism as user input.
+- **The real wall is recall with a small embedding model.** For "Who can fly a drone?" the right rules (§§ 107.12, 107.61) aren't even in the top 40. gte-small matches "drone" more than meaning, so it ranks "What is considered a small drone?" above "Do I need a pilot certificate to fly a drone?". No reranker can fix a passage that was never retrieved. The fixes that could are a stronger embedding model, which means embedding outside the Supabase runtime, or HyDE only for broad questions. Both need a fresh set to validate.
+
+Reproduce: `npm run doc2query` (writes `data/doc-questions.json`), then `npm run eval:llm`. Every LLM output is cached in `eval/cache/llm-retrieval.json`, so reruns are free and identical. `--test` adds the test set; it has now been used.
+
 ## 7. Next experiments to try in this repo
 
 1. Set `ANTHROPIC_API_KEY` and run `npm run contextualize && npm run index && npm run eval` to measure LLM Contextual Retrieval against the current headers.
@@ -311,7 +357,8 @@ Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model dron
 3. Add multi-turn chat with LLM query rewriting, and add follow-up questions to the eval set.
 4. Write 30 more holdout questions from real pilot forum questions, which gives a better estimate than 20.
 5. ~~Build an answer-faithfulness judge~~ Done (§6). Next on that eval:
-   - ~~v1, v2, v3 + 2nd reps, ship v3, fresh real-question set~~ Done. The fresh set showed **retrieval on real questions is the bottleneck** (Hit@8 53%). **Next:** query rewriting / multi-query for broad questions, a groundedness check replacing "who governs", and a second fresh set to validate.
+   - ~~v1, v2, v3 + 2nd reps, ship v3, fresh real-question set~~ Done. The fresh set showed retrieval misses on broad questions (Hit@8 53%).
+   - ~~Multi-query, HyDE, doc2query, validated on a second frozen fresh set~~ Done (§6): none beat the baseline reliably, so nothing shipped. **Next:** a third fresh set (or real questions from `ask_log` once the site has traffic) to test doc2query + HyDE, the best test-set result; a stronger embedding model for broad questions; a groundedness check replacing "who governs".
    - ~~Judge fixes~~ Done (judge v2, v3 + loop guard).
    - **Calibrate the judge** by re-grading the baseline with Claude (`JUDGE_MODEL`, after adding an API key) and reporting agreement.
    - Run **2 reps** to measure run-to-run noise.

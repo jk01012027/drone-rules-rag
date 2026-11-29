@@ -273,6 +273,14 @@ What the whole experiment teaches:
 - **Grader bugs shift conclusions.** Fixing the judge turned v1's held-out score from 75% to 100%. Every comparison here was re-graded under one judge version; summarize.ts refuses to compare across versions.
 - Natural next steps: give v3's scope check the passage *text*, not just titles, and an explicit "FAA but not indexed" category; combine v3's architecture with v1's in-context check as a second line of defence; or try a stronger model for the scope step.
 
+### Shipped: v3 in production
+
+v3 now runs on the live site and in the CLI. There's one shared implementation of the scope check (`scopeCheckOpenAI` in [src/generate-openai.ts](../src/generate-openai.ts)), used by the eval, the CLI and mirrored in the browser, so **what was evaluated is what runs**:
+- **Website, local mode:** the cloud function returns the sources, the scope-check prompt and the answer prompt. The browser runs the scope check on Ollama with the evaluated settings, then shows either the template decline or the streamed answer. Live check: "drone laws in Japan?" was declined in 3.3 s with a pointer to Japan's transport ministry; "lights at dusk?" passed the scope check in 2.6 s and was answered with § 107.29 cited.
+- **Claude path (cloud function and CLI):** the same check runs with Claude before answering. It **fails open** on a refusal or unparseable output, because wrongly refusing a real question is the costlier mistake. *This path is not validated by the eval* (which used Qwen3-8B) and stays dormant until an API key is set; rerun the eval with Claude before trusting it.
+- **A caution from the live test:** "Can I fly at Disneyland?" passed the scope check. That's arguably right, since the FAA restricts the airspace over Disney parks. But the answer was weak, because that standing restriction isn't in the index. A scope check only decides *whether* to answer; it can't fill gaps in what you indexed. Adding NOTAM/TFR data would be the real fix.
+- The harness files changed while shipping (the scope check moved into a shared module), so the next eval run needs a fresh `--approve-harness`.
+
 Run it yourself: `node eval/answers/run-eval.mjs --variant baseline --model drone-qwen`, then `node eval/answers/summarize.ts`. Any change to the harness files needs `--approve-harness` from a human first.
 
 ## 7. Next experiments to try in this repo

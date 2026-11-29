@@ -32,7 +32,10 @@ Several hundred thousand certificated U.S. remote pilots fly under FAA Part 107,
         │      SSE: sources, text,       │ thesaurus expansion     └───────────────────────────────────┘
         └──── citations, done ───────────│ gte-small (in-runtime)
                                          │ authority quota (≥3 binding rules)
-                                         └─► Claude (claude-opus-5-5) with search_result blocks → native citations
+                                         │ scope check ("who sets the rules?", decided in code)
+                                         │   out of scope → fixed template decline
+                                         └─► in scope → Claude (claude-opus-5-5) with search_result blocks → native citations
+                                             (local mode: the browser runs the scope check + answer on Ollama)
 ```
 
 ## Quickstart (local, no cloud needed)
@@ -78,7 +81,7 @@ DeepSeek-V4-Pro has 1.6T parameters (an 865 GB download), so it needs a multi-GP
 
 ### Answer-quality eval
 
-Measures the generated answers, not just retrieval. It covers 65 questions, each answer sentence is checked against its cited passage by an LLM judge, and it costs $0 with the local model. See [docs/RAG-GUIDE.md §6](docs/RAG-GUIDE.md) for the design, the judge validation and the baseline results (answerable: 89% right behavior, 88% faithfulness; off-topic declined: only 3/10).
+Measures the generated answers, not just retrieval. It covers 75 questions (55 answerable, 20 off-topic, half of them held out); each answer sentence is checked against its cited passage by an LLM judge, and it costs $0 with the local model. Four pipeline versions were compared with 2 runs each. The shipped **v3** adds a separate scope check before answering: in-scope quality stays at the baseline (89%) while off-topic handling improves (held-out 40% → 60%, seen 45% → 90%). See [docs/RAG-GUIDE.md §6](docs/RAG-GUIDE.md) for the design, the judge validation and every round.
 
 ```powershell
 node eval/answers/judge-check.ts

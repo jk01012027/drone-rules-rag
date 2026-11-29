@@ -128,7 +128,7 @@
     <div class="pipeline">
       <span>question</span><i>→</i><span>thesaurus expansion</span><i>→</i>
       <span>keyword search (Postgres FTS)</span><i>+</i><span>vector search (gte-small, pgvector)</span><i>→</i>
-      <span>weighted rank fusion</span><i>→</i><span>≥3 binding rules guaranteed</span><i>→</i><span>Claude with native citations <b>or</b> a local model with checked [n] citations</span>
+      <span>weighted rank fusion</span><i>→</i><span>≥3 binding rules guaranteed</span><i>→</i><span>scope check: "who sets the rules?"</span><i>→</i><span>out of scope: fixed decline · in scope: Claude with native citations <b>or</b> a local model with checked [n] citations</span>
     </div>
     <p class="meta" style="font-family:inherit">Indexed: 14 CFR Parts 107, 89, 48 (eCFR), 49 U.S.C. § 44809, FAA AC 107-2A. “kw / vec” shows the rank each search method gave a passage. Local-model citations are written by the model and checked for invalid numbers, but a valid number on the wrong claim can't be detected automatically, so open the source to verify.</p>
   </section>

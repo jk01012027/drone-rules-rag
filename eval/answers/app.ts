@@ -1,6 +1,6 @@
 // Answer-quality eval: what the runner (run-eval.mjs) calls for each case.
 //
-//   loadCases()  — 35 golden + 20 holdout (answerable) + 10 off-topic questions
+//   loadCases()  — 35 golden + 20 holdout (answerable), 20 off-topic, and two sets of real FAA FAQ questions (fresh f01–f24, fresh2 r01–r30)
 //   runCase()    — the real local pipeline: retrieval with the deployed config,
 //                  the shared open-model prompt, generation via Ollama
 //   gradeCase()  — split the answer into sentences, then an LLM judge labels each one
@@ -77,7 +77,16 @@ export function loadCases(): Case[] {
     tags: [f.kind, "fresh"],
     meta: { kind: f.kind, set: "fresh", expect: f.expect ?? [], why: f.why, source: f.source },
   }));
-  return [...answerable("eval/golden.json", "golden", "g"), ...answerable("eval/holdout.json", "holdout", "h"), ...offtopic, ...offtopicHoldout, ...fresh];
+  // SECOND fresh set (frozen before the retrieval round, e33c179): 30 more real FAQ
+  // questions. It was used once as the retrieval test set (search only, no answers), so
+  // this is its first run through generation and the judge.
+  const fresh2 = read("eval/fresh2-holdout.json").map((f: { q: string; kind: "answerable" | "offtopic"; expect?: string[]; why?: string; source: string }, i: number) => ({
+    id: `r${pad(i + 1)}`,
+    prompt: f.q,
+    tags: [f.kind, "fresh2"],
+    meta: { kind: f.kind, set: "fresh2", expect: f.expect ?? [], why: f.why, source: f.source },
+  }));
+  return [...answerable("eval/golden.json", "golden", "g"), ...answerable("eval/holdout.json", "holdout", "h"), ...offtopic, ...offtopicHoldout, ...fresh, ...fresh2];
 }
 
 // ---------------------------------------------------------------- run the app

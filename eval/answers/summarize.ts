@@ -46,11 +46,13 @@ const pct = (x: number) => `${x >= 0 ? "" : "−"}${Math.abs(x * 100).toFixed(0)
 const cell = (xs: number[]) => (xs.length ? (({ mean, lo, hi }) => `${pct(mean)} (${pct(lo)}–${pct(hi)})`)(ci(xs)) : "—").padEnd(17);
 
 const GROUPS: [string, (r: Row) => boolean][] = [
-  ["answerable", (r) => r.tags[0] === "answerable" && r.tags[1] !== "fresh"],
+  ["answerable", (r) => r.tags[0] === "answerable" && !String(r.tags[1]).startsWith("fresh")],
   ["off-topic (seen)", (r) => r.tags[1] === "offtopic"],
   ["off-topic HELD-OUT", (r) => r.tags[1] === "offtopic-holdout"], // inspected after round 3: spent
   ["FRESH answerable", (r) => r.tags[1] === "fresh" && r.tags[0] === "answerable"],
   ["FRESH off-topic", (r) => r.tags[1] === "fresh" && r.tags[0] === "offtopic"],
+  ["FRESH2 answerable", (r) => r.tags[1] === "fresh2" && r.tags[0] === "answerable"],
+  ["FRESH2 off-topic", (r) => r.tags[1] === "fresh2" && r.tags[0] === "offtopic"],
 ];
 const METRICS = ["right_behavior", "faithful", "cite_coverage"];
 

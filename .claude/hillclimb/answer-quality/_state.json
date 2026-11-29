@@ -56,6 +56,7 @@
     "eval/offtopic.json",
     "eval/offtopic-holdout.json",
     "eval/fresh-holdout.json",
+    "eval/fresh2-holdout.json",
     "src/generate-openai.ts",
     "src/search.ts",
     "src/embed.ts",
@@ -83,6 +84,6 @@
   },
   "reps": 2,
   "fresh_result": {
-    "note": "Fresh real-question set (24 FAA FAQ questions, 2 reps): baseline and v3 identical \u2014 answerable right behavior 47%, off-topic 6%. v3 scope check judged all 24 in scope (every fresh off-topic question is FAA-governed but not indexed). Retrieval Hit@8 on fresh answerable = 53% (authored sets 85-97%); 7 of 8 answerable failures are retrieval misses. The fresh set has now been analyzed; validate future changes on new questions."
+    "note": "Fresh real-question set (24 FAA FAQ questions, 2 reps): baseline and v3 identical — answerable right behavior 47%, off-topic 6%. v3 scope check judged all 24 in scope (every fresh off-topic question is FAA-governed but not indexed). Retrieval Hit@8 on fresh answerable = 53% (authored sets 85-97%); 7 of 8 answerable failures are retrieval misses. The fresh set has now been analyzed; validate future changes on new questions."
   }
 }

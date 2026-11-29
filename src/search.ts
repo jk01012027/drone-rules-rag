@@ -94,28 +94,52 @@ export interface SearchConfig {
   candidates?: number; // how many each retriever contributes before fusion
   rrfK?: number;
   bm25Weight?: number; // weighted RRF: how much the keyword list counts vs the vector list (1.0)
+  docQBm25?: boolean; // doc2query: keyword-match the chunk's generated questions too
+  docQDense?: boolean; // doc2query: a chunk's vector score = best of its own vector and its questions' vectors
 }
 // The deployed configuration (chosen by eval/retrieval.ts — see docs/RAG-GUIDE.md).
 export const DEFAULT_CONFIG: SearchConfig = { bm25: true, dense: true, expand: true, bm25Weight: 0.5, rerank: false, bindingQuota: 3, k: 8 };
 
 export class SearchEngine {
   private bm25: BM25;
+  private bm25Q?: BM25; // same, with each chunk's doc2query questions appended
+  private qvecs?: number[][][]; // per chunk: vectors of its doc2query questions
   chunks: Chunk[];
-  constructor(chunks: Chunk[]) {
+  questions?: Record<string, string[]>;
+  constructor(chunks: Chunk[], questions?: Record<string, string[]>) {
     this.chunks = chunks;
     this.bm25 = new BM25(chunks.map(indexText));
+    if (questions) {
+      this.questions = questions;
+      this.bm25Q = new BM25(chunks.map((c) => [indexText(c), ...(questions[c.id] ?? [])].join("\n")));
+    }
+  }
+
+  // Embeds the doc2query questions once (about 1,400 short texts: ~1 min on CPU).
+  private async questionVectors() {
+    if (this.qvecs || !this.questions) return this.qvecs;
+    const flat = this.chunks.flatMap((c, i) => (this.questions![c.id] ?? []).map((q) => [i, q] as const));
+    const vecs: number[][] = [];
+    for (let b = 0; b < flat.length; b += 64) vecs.push(...(await embed(flat.slice(b, b + 64).map(([, q]) => q))));
+    this.qvecs = this.chunks.map(() => []);
+    flat.forEach(([i], j) => this.qvecs![i].push(vecs[j]));
+    return this.qvecs;
   }
 
   async search(query: string, cfg: SearchConfig = DEFAULT_CONFIG): Promise<Hit[]> {
-    const { bm25 = true, dense = true, expand = false, rerank: doRerank = false, bindingQuota = 0, k = 8, candidates = 40, rrfK = 60, bm25Weight = 1 } = cfg;
+    const { bm25 = true, dense = true, expand = false, rerank: doRerank = false, bindingQuota = 0, k = 8, candidates = 40, rrfK = 60, bm25Weight = 1, docQBm25 = false, docQDense = false } = cfg;
     const q = expand ? expandQuery(query) : query;
 
     // 1) Two independent retrievers, each returns a ranked list of candidates.
-    const bmOrder = bm25 ? rankOrder(this.bm25.scores(q), candidates) : [];
+    const keyword = docQBm25 && this.bm25Q ? this.bm25Q : this.bm25;
+    const bmOrder = bm25 ? rankOrder(keyword.scores(q), candidates) : [];
     let denseOrder: number[] = [];
     if (dense) {
       const [qv] = await embed([q]);
-      denseOrder = rankOrder(this.chunks.map((c) => dot(qv, c.embedding!)), candidates);
+      const qvecs = docQDense ? await this.questionVectors() : undefined;
+      // doc2query multi-vector: a chunk matches if its text OR any question written for it matches.
+      const score = (c: Chunk, i: number) => Math.max(dot(qv, c.embedding!), ...(qvecs?.[i] ?? []).map((v) => dot(qv, v)));
+      denseOrder = rankOrder(this.chunks.map(score), candidates);
     }
 
     // 2) Reciprocal Rank Fusion: score = sum of 1/(rrfK + rank). It only uses *ranks*,
@@ -148,6 +172,24 @@ export class SearchEngine {
     //    corpus and paraphrases the rules in friendlier words, so it often outranks the
     //    binding text. For a compliance answer we *must* show the actual rule, so we
     //    guarantee the best N regulation/statute chunks a seat in the final top-k.
+    return bindingQuota ? applyQuota(ranked, k, bindingQuota) : ranked.slice(0, k);
+  }
+
+  // Multi-query / HyDE: search each query (the user's question plus LLM-written
+  // variants), then fuse the ranked lists with RRF, so a chunk found by several
+  // queries rises. The authority quota is applied once, after fusion.
+  async searchMulti(queries: string[], cfg: SearchConfig = DEFAULT_CONFIG, weights: number[] = []): Promise<Hit[]> {
+    const { bindingQuota = 0, k = 8, candidates = 40, rrfK = 60 } = cfg;
+    const lists = await Promise.all(queries.map((q) => this.search(q, { ...cfg, bindingQuota: 0, k: candidates })));
+    const fused = new Map<string, Hit>();
+    lists.forEach((list, li) =>
+      list.forEach((h, r) => {
+        const f = fused.get(h.chunk.id) ?? { chunk: h.chunk, score: 0, ranks: {} };
+        f.score += (weights[li] ?? 1) / (rrfK + r + 1);
+        fused.set(h.chunk.id, f);
+      }),
+    );
+    const ranked = [...fused.values()].sort((a, b) => b.score - a.score);
     return bindingQuota ? applyQuota(ranked, k, bindingQuota) : ranked.slice(0, k);
   }
 }

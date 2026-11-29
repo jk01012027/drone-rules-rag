@@ -1,0 +1,2156 @@
+{
+ "14cfr107:107.1": [
+  "What kinds of drone operations are covered by Part 107?",
+  "When doesn't Part 107 apply to my drone?",
+  "Do I need to follow Part 107 if I'm flying a drone for fun?",
+  "Which drone activities are exempt from Part 107 rules?"
+ ],
+ "14cfr107:107.2": [
+  "Do I need to follow part 21 rules if I'm flying a drone under Part 107?",
+  "When do the part 21 regulations apply to my drone operations?",
+  "What part 21 rules apply to drones flying over people under Part 107?",
+  "Are there any exceptions to part 21 rules for drones under Part 107?"
+ ],
+ "14cfr107:107.3": [
+  "What is considered a small drone according to the rules?",
+  "What does the term 'control station' mean in drone regulations?",
+  "Who is a visual observer and what do they do?",
+  "What is the definition of a small unmanned aircraft system?"
+ ],
+ "14cfr107:107.7": [
+  "Do I need to show my drone pilot certificate to someone if they ask?",
+  "What do I have to do if the FAA asks to check my drone equipment?",
+  "Can the police or FAA look at my drone records if they want to?",
+  "What happens if someone asks to test my drone or check my pilot license?"
+ ],
+ "14cfr107:107.9": [
+  "What do I need to do if my drone causes damage or someone gets hurt?",
+  "How soon do I have to report a drone incident to the FAA?",
+  "What happens if my drone crashes and breaks something?",
+  "Do I have to tell the FAA if my drone causes a crash or injury?"
+ ],
+ "14cfr107:107.11": [
+  "What drones does Part 107 apply to?",
+  "Which unmanned aircraft systems are covered by 107.11?",
+  "Do I need to follow Part 107 if I fly a small drone?",
+  "What rules apply to all small drones under Part 107?"
+ ],
+ "14cfr107:107.12": [
+  "Do I need a pilot certificate to fly a drone?",
+  "Can I fly a drone without a remote pilot certificate?",
+  "What's the rule about needing a pilot's license for drones?",
+  "When am I allowed to fly a drone without a certificate?"
+ ],
+ "14cfr107:107.13": [
+  "Do I need to register my drone before flying it?",
+  "What's the process for registering a drone according to the FAA?",
+  "Is registration required for all types of drone operations?",
+  "What does the FAA mean by civil small unmanned aircraft systems?"
+ ],
+ "14cfr107:107.15": [
+  "What does it mean for a drone to be in a condition for safe operation?",
+  "Do I have to check my drone before every flight?",
+  "What should I do if my drone isn't working properly during a flight?",
+  "Can I keep flying my drone if it's not in good working condition?"
+ ],
+ "14cfr107:107.17": [
+  "Can I fly a drone if I have a medical condition?",
+  "What happens if I'm not healthy enough to fly a drone?",
+  "Do I need to be in good health to operate a drone?",
+  "Is it illegal to fly a drone if I have a medical issue?"
+ ],
+ "14cfr107:107.19": [
+  "Who is in charge of the drone during a flight?",
+  "What responsibilities does the person flying the drone have?",
+  "Can someone else control the drone during a flight?",
+  "Who is responsible for making sure the drone follows all the rules?"
+ ],
+ "14cfr107:107.21": [
+  "Can I break the drone rules if my drone is in an emergency?",
+  "What do I do if my drone has an emergency situation?",
+  "Do I need to report if my drone breaks a rule during an emergency?",
+  "What happens if my drone is in an emergency and I break a rule?"
+ ],
+ "14cfr107:107.23": [
+  "Can I fly my drone in a way that could hurt someone or damage property?",
+  "What are the rules about flying a drone dangerously near people?",
+  "Is it allowed to drop anything from my drone?",
+  "What happens if I fly my drone in a reckless way?"
+ ],
+ "14cfr107:107.25": [
+  "Can I fly my drone from a moving car?",
+  "Is it allowed to operate a drone from a moving vehicle?",
+  "What are the rules for flying a drone from a moving vehicle?",
+  "Can I fly my drone from a boat or truck?"
+ ],
+ "14cfr107:107.27": [
+  "Can I fly my drone if I've been drinking?",
+  "What happens if I operate a drone while under the influence?",
+  "Are you allowed to fly a drone if you've had alcohol?",
+  "Do I need to be sober to fly a drone?"
+ ],
+ "14cfr107:107.29": [
+  "Do I need special training to fly my drone at night?",
+  "What lights do I need on my drone if I fly it at night?",
+  "Can I fly my drone during dawn or dusk?",
+  "What happens if I have a waiver for night flying?"
+ ],
+ "14cfr107:107.31": [
+  "Do I need to keep my drone in sight at all times?",
+  "Can someone else help me keep my drone visible during a flight?",
+  "What does it mean to maintain visual contact with my drone?",
+  "Do I have to see my drone the whole time it's flying?"
+ ],
+ "14cfr107:107.33": [
+  "What do I need to know about having someone watch my drone?",
+  "Do I have to have a visual observer when flying my drone?",
+  "How does the visual observer help keep my drone safe?",
+  "What are the rules for using a visual observer with my drone?"
+ ],
+ "14cfr107:107.35": [
+  "Can I fly two drones at the same time?",
+  "Is it allowed to control more than one drone during a flight?",
+  "Do I need separate licenses for each drone I fly?",
+  "Can I operate two drones simultaneously under Part 107 rules?"
+ ],
+ "14cfr107:107.36": [
+  "Can my drone carry batteries or other dangerous items?",
+  "Is it allowed to fly a drone with hazardous materials on it?",
+  "What items are not allowed on a drone according to the rules?",
+  "Are there any restrictions on what I can put in my drone?"
+ ],
+ "14cfr107:107.37": [
+  "Can I fly my drone near a plane and what rules do I need to follow?",
+  "What should I do if there's a plane nearby when flying my drone?",
+  "Do I have to let planes go before my drone can pass through the air?",
+  "How close can I fly my drone to another aircraft without breaking the rules?"
+ ],
+ "14cfr107:107.39": [
+  "Can I fly my drone over people?",
+  "What are the rules for flying a drone over people?",
+  "Do I need permission to fly my drone over people?",
+  "When is it allowed to fly a drone over people?"
+ ],
+ "14cfr107:107.41": [
+  "Can I fly my drone near an airport?",
+  "Do I need permission to fly my drone in controlled airspace?",
+  "What do I need to fly my drone near an airport?",
+  "Can I fly my drone in airspace around an airport without approval?"
+ ],
+ "14cfr107:107.43": [
+  "Can I fly my drone near an airport?",
+  "What are the rules about flying drones around airports?",
+  "Do I need to avoid airports when flying my drone?",
+  "Is it illegal to fly a drone near an airport?"
+ ],
+ "14cfr107:107.45": [
+  "Can I fly my drone in a restricted area?",
+  "What do I need to fly my drone in a restricted zone?",
+  "Do I need permission to fly a drone in a restricted area?",
+  "How do I legally fly my drone in a restricted area?"
+ ],
+ "14cfr107:107.47": [
+  "What do I need to do if I'm flying near an area that's been marked by a notice to airmen?",
+  "Do I have to follow specific rules when flying near areas with a notice to airmen?",
+  "What are the rules for flying my drone near areas that have a notice to airmen?",
+  "What should I do if I'm flying near a restricted area that's been announced by a notice to airmen?"
+ ],
+ "14cfr107:107.49": [
+  "What do I need to check before flying my drone?",
+  "What should I do before taking off my drone?",
+  "What steps must I follow before flying my unmanned aircraft?",
+  "What do I need to do to prepare my drone for a flight?"
+ ],
+ "14cfr107:107.51": [
+  "What's the maximum speed I can fly my drone?",
+  "How high can my drone go when flying over a building?",
+  "Do I need to keep my drone away from clouds?",
+  "What visibility do I need to maintain while flying my drone?"
+ ],
+ "14cfr107:107.52": [
+  "Can I use a drone with a transponder?",
+  "Do I need a transponder for my drone?",
+  "Why can't I use a transponder on my drone?",
+  "Is it allowed to have a transponder on my drone?"
+ ],
+ "14cfr107:107.53": [
+  "Can I use my drone with ADS-B Out if I'm flying under Part 107?",
+  "Do I need permission to use ADS-B Out on my drone?",
+  "What happens if my drone has ADS-B Out equipment?",
+  "Is it allowed to fly a drone with ADS-B Out without special approval?"
+ ],
+ "14cfr107:107.56": [
+  "What do I need to get a remote pilot certificate for my drone?",
+  "Do I have to get a certificate if I just fly a drone for fun?",
+  "What are the rules for getting a remote pilot certificate?",
+  "Who needs to get a remote pilot certificate for flying a drone?"
+ ],
+ "14cfr107:107.57": [
+  "Can I get my drone pilot license if I was convicted of a drug-related crime?",
+  "What happens if I use drugs while flying my drone?",
+  "Will a past drug conviction affect my ability to get a drone pilot certificate?",
+  "Do I lose my drone license if I'm caught using alcohol or drugs?"
+ ],
+ "14cfr107:107.59": [
+  "What happens if I refuse to take an alcohol test when asked by a police officer for my drone pilot license?",
+  "Can I lose my drone pilot certificate if I don't take an alcohol test?",
+  "What are the consequences of refusing to provide alcohol test results for a drone pilot license?",
+  "What happens if I refuse to take an alcohol test for my drone flying license?"
+ ],
+ "14cfr107:107.61": [
+  "What are the age requirements to get a drone pilot certificate?",
+  "Do I need to be able to speak English to get a drone pilot license?",
+  "Can I still get a drone certificate if I have a medical condition?",
+  "What are the options to show I know enough about flying drones?"
+ ],
+ "14cfr107:107.63": [
+  "How do I get my remote pilot certificate for a drone?",
+  "What do I need to show I passed the drone knowledge test?",
+  "Can I use my existing pilot certificate to get a drone pilot license?",
+  "How do I prove I met the flight review requirements for a drone certificate?"
+ ],
+ "14cfr107:107.64": [
+  "How long does a temporary drone pilot certificate last?",
+  "What happens when my temporary drone pilot certificate expires?",
+  "Can I get a permanent drone pilot certificate after my temporary one expires?",
+  "What happens if my temporary drone pilot certificate is denied or revoked?"
+ ],
+ "14cfr107:107.65": [
+  "How often do I need to take a drone knowledge test to stay certified?",
+  "Do I have to take a test again if I already passed one before?",
+  "What happens if I took training before April 2021?",
+  "Can I use old training to keep my drone pilot certificate valid?"
+ ],
+ "14cfr107:107.67": [
+  "What do I need to bring when applying for a drone knowledge test?",
+  "What documents are required to take the FAA drone knowledge test?",
+  "Do I need to show ID when I apply for the drone test?",
+  "What's the minimum score I need to pass the drone knowledge test?"
+ ],
+ "14cfr107:107.69": [
+  "What happens if I cheat on my drone knowledge test?",
+  "Can I get banned from taking another test if I cheat?",
+  "What are the consequences of cheating on a drone exam?",
+  "What should I do if someone else gives me answers during my drone test?"
+ ],
+ "14cfr107:107.71": [
+  "How long do I have to wait before retaking the drone knowledge test if I fail it?",
+  "What happens if I don't pass the FAA drone test the first time?",
+  "Can I retake the drone test right away if I fail it?",
+  "How long do I have to wait before trying again after failing the FAA drone exam?"
+ ],
+ "14cfr107:107.73": [
+  "What do I need to study to get my drone pilot certificate?",
+  "What are the topics covered in the drone pilot knowledge test?",
+  "Do I have to take a course before taking the drone pilot test?",
+  "What kind of training is required to fly a drone legally?"
+ ],
+ "14cfr107:107.74": [
+  "What do I need to learn to get my drone pilot certificate?",
+  "What topics are covered in the training for a drone pilot certificate?",
+  "Do I have to take training if I already have a regular pilot certificate?",
+  "What kind of training is required to operate a drone under Part 107?"
+ ],
+ "14cfr107:107.77": [
+  "How do I update my name on my drone pilot certificate if I got married?",
+  "What do I need to do if my address changes and I fly a drone for work?",
+  "Can I still fly my drone if I don't update my address with the FAA?",
+  "What documents are needed to change my name on a drone pilot certificate?"
+ ],
+ "14cfr107:107.79": [
+  "How do I get rid of my drone pilot certificate if I no longer want it?",
+  "Can I just throw away my remote pilot certificate?",
+  "What do I need to do if I want to cancel my drone license?",
+  "How do I officially give up my drone pilot certification?"
+ ],
+ "14cfr107:107.100": [
+  "What do I need to fly my drone over people?",
+  "Can I fly my drone over a crowd?",
+  "What rules apply if I want to fly my drone over people?",
+  "Do I need special permission to fly my drone over people?"
+ ],
+ "14cfr107:107.105": [
+  "Can I fly my drone over people without any special permission?",
+  "What do I need to do if I want to fly my drone over a crowd?",
+  "Are there different rules for flying drones over people depending on the type of operation?",
+  "How can I legally operate my drone over people according to FAA regulations?"
+ ],
+ "14cfr107:107.110": [
+  "What are the rules for flying a drone over a crowd?",
+  "Can I fly my drone over people if it's under a certain weight?",
+  "What do I need to do if I want to fly my drone over a group of people?",
+  "Are there any restrictions on flying drones over crowds?"
+ ],
+ "14cfr107:107.115": [
+  "What do I need to fly my drone over a crowd?",
+  "Can I fly my drone over people and what rules apply?",
+  "What are the requirements for flying a drone over a group of people?",
+  "How do I legally operate a drone over a crowd?"
+ ],
+ "14cfr107:107.120": [
+  "What do I need to do if I want to fly my drone over people?",
+  "How can I make sure my drone is safe enough to fly over people?",
+  "What labels do I need on my drone if I want to fly it over people?",
+  "What steps do I have to take to get my drone approved for flying over people?"
+ ],
+ "14cfr107:107.120#2": [
+  "What do I need to check if my drone has a safety issue?",
+  "What happens if my drone has a defect that affects safety?",
+  "Do I need to report any safety issues with my drone?",
+  "What are the requirements if my drone has a safety defect?"
+ ],
+ "14cfr107:107.125": [
+  "What do I need to do if I want to fly my drone over people?",
+  "Can I fly my drone over a crowd of people?",
+  "What are the rules for flying a drone over people?",
+  "How do I legally fly my drone over people?"
+ ],
+ "14cfr107:107.130": [
+  "What do I need to do to fly my drone over people?",
+  "How can I make sure my drone is safe for flying over crowds?",
+  "What steps do I need to take if I want to fly my drone over people?",
+  "What requirements must my drone meet to be allowed to fly over people?"
+ ],
+ "14cfr107:107.130#2": [
+  "What happens if my drone has a safety issue that could cause a fatality?",
+  "Can I still fly my drone if it has a defect that makes it unsafe?",
+  "What are the rules about flying drones that have safety defects?",
+  "Do I need to stop flying my drone if it has a safety problem?"
+ ],
+ "14cfr107:107.135": [
+  "What do I do if my drone's label gets damaged and I need to fly over people?",
+  "What should I do if my drone's label is missing when flying over people?",
+  "What happens if my drone's label is destroyed and I need to fly over people?",
+  "How do I label my drone properly if I'm flying over people and my label is damaged?"
+ ],
+ "14cfr107:107.140": [
+  "What do I need to do to fly my drone over a crowd?",
+  "Can I fly my drone over people without any special permissions?",
+  "What are the requirements for flying a drone over a group of people?",
+  "Do I need any special equipment to fly my drone over people?"
+ ],
+ "14cfr107:107.140#2": [
+  "How long do I need to keep my drone's maintenance records?",
+  "What records do I need to keep for my drone's maintenance?",
+  "Do I have to keep track of airworthiness directives for my drone?",
+  "What happens to my drone's maintenance records if I sell my drone?"
+ ],
+ "14cfr107:107.140#3": [
+  "What do I need to do if someone from the FAA or NTSB asks to see my drone records?",
+  "Do I have to keep records of my drone flights if I'm flying over people?",
+  "What happens if the FAA wants to check my drone logs?",
+  "How do I prepare for an inspection of my drone operation records?"
+ ],
+ "14cfr107:107.145": [
+  "Can I fly my drone over a moving car?",
+  "What are the rules for flying a drone over vehicles?",
+  "Do I need a waiver to fly over moving vehicles?",
+  "How do I legally fly my drone over a moving car?"
+ ],
+ "14cfr107:107.150": [
+  "Can my drone fly over people if it can't switch modes accidentally?",
+  "What rules apply if my drone might change settings while flying over people?",
+  "How do I make sure my drone is allowed to fly over crowds?",
+  "What do I need to do to fly my drone over people safely?"
+ ],
+ "14cfr107:107.155": [
+  "How do I prove my drone is safe to fly over people?",
+  "What do I need to show the FAA my drone is okay to fly over crowds?",
+  "How can I get the FAA to accept my method for flying a drone over people?",
+  "What steps do I need to take to demonstrate my drone is compliant with flying over people?"
+ ],
+ "14cfr107:107.160": [
+  "What do I need to include in my compliance declaration for flying over people?",
+  "How do I submit a compliance declaration to the FAA for flying drones over people?",
+  "What information is required when applying for a waiver to fly over people?",
+  "What steps do I need to take to prove my drone is safe for flying over people?"
+ ],
+ "14cfr107:107.160#2": [
+  "What happens if the FAA finds my drone's compliance declaration is no longer valid?",
+  "Can the FAA take away my drone's compliance approval and why?",
+  "What steps does the FAA take if they want to revoke my drone's compliance status?",
+  "How can I keep my drone's compliance declaration if the FAA wants to rescind it?"
+ ],
+ "14cfr107:107.160#3": [
+  "If the FAA cancels my drone operation approval, how can I get it back?",
+  "What do I do if the FAA takes away my drone compliance declaration?",
+  "Can I challenge the FAA's decision to revoke my drone operation approval?",
+  "How long do I have to appeal if the FAA cancels my drone compliance?"
+ ],
+ "14cfr107:107.165": [
+  "How long do I need to keep records if I get a waiver for flying over people?",
+  "What documents do I need to keep if I get a waiver for flying over people?",
+  "How long should I keep my records if I apply for a waiver to fly over people?",
+  "What information do I need to save if I get a waiver for flying over people?"
+ ],
+ "14cfr107:107.200": [
+  "How do I get permission to fly my drone in a way that's not allowed by the rules?",
+  "What do I need to include in my request to fly my drone differently than the usual rules?",
+  "Can the FAA add extra rules if I get a waiver for my drone flight?",
+  "What happens if I get a waiver for my drone operation?"
+ ],
+ "14cfr107:107.205": [
+  "What rules can I ask the FAA to waive when flying my drone?",
+  "Can I get permission to fly my drone without a visual observer?",
+  "Which drone rules can I request a waiver for?",
+  "What are the rules that the FAA might allow me to skip with a waiver?"
+ ],
+ "14cfr89:89.1": [
+  "What is a declaration of compliance for drones?",
+  "What does home-built drone mean?",
+  "What is the definition of a declaration of compliance in drone rules?",
+  "What is considered a home-built drone?"
+ ],
+ "14cfr89:89.101": [
+  "Do I need to follow Remote ID rules if I'm flying a registered drone?",
+  "What drones are required to follow Remote ID regulations?",
+  "Are there any exceptions to the Remote ID rules?",
+  "Do I have to follow Remote ID if I'm flying a drone under Part 91?"
+ ],
+ "14cfr89:89.105": [
+  "Do I need to have remote ID on my drone after September 2023?",
+  "What happens if I don't have remote ID on my drone after September 16, 2023?",
+  "When did the remote ID requirement for drones go into effect?",
+  "What are the rules about having remote ID on my drone?"
+ ],
+ "14cfr89:89.110": [
+  "What do I need to do to make my drone broadcast its ID?",
+  "How can I make sure my drone is compliant with the remote ID rules?",
+  "What happens if my drone stops sending its remote ID signal?",
+  "Do I need to register my drone's serial number with the FAA?"
+ ],
+ "14cfr89:89.115": [
+  "How do I get my drone to show its ID on the remote ID broadcast module?",
+  "What do I need to do if my drone isn't a standard remote ID drone?",
+  "Can I still fly my drone without a standard remote ID?",
+  "What happens if my drone stops sending its remote ID signal?"
+ ],
+ "14cfr89:89.115#2": [
+  "Can I fly my drone without remote ID if I'm in a recognized area?",
+  "Do I need remote ID equipment if I'm flying in a FAA-recognized area?",
+  "What are the rules for flying without remote ID?",
+  "How can I fly my drone without remote identification?"
+ ],
+ "14cfr89:89.120": [
+  "Can I fly my drone without remote ID if I'm just testing new drone tech?",
+  "Do I need to register my drone if I'm doing research flights?",
+  "What are the rules for flying drones without remote identification?",
+  "Under what circumstances can I fly a drone without remote ID?"
+ ],
+ "14cfr89:89.125": [
+  "Can I use ADS-B Out to show my drone's ID?",
+  "Is ADS-B Out allowed for drone identification?",
+  "Do I need ADS-B Out for my drone's remote ID?",
+  "What are the rules about using ADS-B Out for drones?"
+ ],
+ "14cfr89:89.130": [
+  "What do I need to do to get a confirmation of identification for my drone?",
+  "How do I notify the FAA that I'm operating a foreign registered drone in the US?",
+  "What information do I need to provide to get my drone's identification confirmed?",
+  "Do I have to submit any documents before flying a foreign registered drone in the US?"
+ ],
+ "14cfr89:89.130#2": [
+  "Do I need to show my drone's ID if a cop asks?",
+  "What do I do if the FAA asks to see my drone's ID?",
+  "How do I prove my drone is registered?",
+  "What happens if my drone's info isn't up to date?"
+ ],
+ "14cfr89:89.201": [
+  "How do I set up a recognized area for my drone to be identified by the FAA?",
+  "What steps do I need to take to create an FAA-recognized identification zone for my drone?",
+  "Can I get a special area designated by the FAA for my drone operations?",
+  "What are the rules for making an FAA-recognized identification area for my drone?"
+ ],
+ "14cfr89:89.205": [
+  "Who can apply to create a recognized drone identification area?",
+  "Who is allowed to set up an FAA-recognized identification zone?",
+  "What groups are eligible to request an FAA-recognized identification area?",
+  "Which organizations can apply for an FAA-recognized identification area?"
+ ],
+ "14cfr89:89.210": [
+  "How do I apply to create a recognized drone identification area?",
+  "What do I need to include in my request for a drone identification area?",
+  "Can I get a drone identification area for my community or school?",
+  "What information is required when asking the FAA to set up a drone identification area?"
+ ],
+ "14cfr89:89.215": [
+  "What do I need to do if I want to get an FAA-recognized identification area for my drone operations?",
+  "How does the FAA decide if my area can be an FAA-recognized identification area?",
+  "What factors does the FAA consider when approving an FAA-recognized identification area?",
+  "What happens if my proposed area overlaps with restricted airspace when applying for an FAA-recognized identification area?"
+ ],
+ "14cfr89:89.220": [
+  "How do I update my FAA-recognized identification area info if something changes?",
+  "What happens if I want to change the area covered by my FAA-recognized identification area?",
+  "Do I have to notify the FAA if there's a change to my identification area details?",
+  "Can the FAA change my identification area boundaries without my approval?"
+ ],
+ "14cfr89:89.225": [
+  "How long does an FAA-recognized identification area stay active?",
+  "What happens when an FAA-recognized identification area is about to expire?",
+  "When can I apply to renew my FAA-recognized identification area?",
+  "How long do I have to request a renewal for my FAA-recognized identification area?"
+ ],
+ "14cfr89:89.230": [
+  "How long does an FAA-recognized identification area stay active if I don't renew it?",
+  "What happens if I want to stop using my FAA-recognized identification area before it expires?",
+  "Can the FAA shut down my identification area and why would they do that?",
+  "If the FAA closes my identification area, can I ask them to reconsider their decision?"
+ ],
+ "14cfr89:89.230#2": [
+  "What happens when my drone's remote ID expires?",
+  "Do I need to follow Part 13 rules for remote ID?",
+  "How does remote ID expiration affect my drone operations?",
+  "What rules apply when my drone's remote ID is no longer valid?"
+ ],
+ "14cfr89:89.301": [
+  "What do the remote ID rules require for my drone?",
+  "What are the basic requirements for remote ID on drones?",
+  "Do all drones need to have remote ID?",
+  "What does the FAA mean by standard remote identification for drones?"
+ ],
+ "14cfr89:89.305": [
+  "What info does my drone need to broadcast for remote ID?",
+  "What are the key details my drone must share when flying?",
+  "What data does my drone have to send out for identification purposes?",
+  "What information must my drone broadcast to comply with remote ID rules?"
+ ],
+ "14cfr89:89.310": [
+  "How do I make sure my drone's remote ID works properly before flying?",
+  "What do I need to check on my drone to ensure it meets the remote ID requirements?",
+  "Does my drone have to do a self-test before I can take off?",
+  "What happens if my drone's remote ID system fails while I'm flying?"
+ ],
+ "14cfr89:89.310#2": [
+  "What do the accuracy requirements for drone location and altitude mean?",
+  "How often does a drone have to send its location and altitude information?",
+  "What happens if a drone can't broadcast its location before taking off?",
+  "What are the rules about how often a drone must share its position and height?"
+ ],
+ "14cfr89:89.315": [
+  "What info does my drone need to broadcast for remote ID?",
+  "What details must my drone send out for remote identification?",
+  "What are the minimum requirements for remote ID broadcast on drones?",
+  "What data does my drone have to share for remote identification?"
+ ],
+ "14cfr89:89.320": [
+  "How do I make sure my drone's remote ID works properly before flying?",
+  "What do I need to check on my drone's remote ID module before takeoff?",
+  "Can my drone's remote ID module be hacked or tampered with?",
+  "What kind of signal strength do I need for my drone's remote ID to work?"
+ ],
+ "14cfr89:89.320#2": [
+  "How accurate does my drone's location have to be for remote ID?",
+  "What's the required accuracy for my drone's altitude when using remote ID?",
+  "How often does my drone need to send its location information for remote ID?",
+  "Does my drone need to send its takeoff location with remote ID?"
+ ],
+ "14cfr89:89.401": [
+  "What do I need to do to make sure my drone meets the remote ID requirements?",
+  "How do I get my drone's remote ID system approved by the FAA?",
+  "What are the steps to submit my drone's remote ID setup for FAA review?",
+  "What rules apply if I want to use a remote ID broadcast module on my drone?"
+ ],
+ "14cfr89:89.405": [
+  "How do I submit a new remote ID method for the FAA to approve?",
+  "What do I need to include when applying for FAA approval of a remote ID system?",
+  "Can anyone propose a new way for drones to identify themselves to the FAA?",
+  "What steps do I take to test and prove my remote ID system works for the FAA?"
+ ],
+ "14cfr89:89.410": [
+  "How do I get my drone's remote ID system approved by the FAA?",
+  "What do I need to show the FAA to get my remote ID method accepted?",
+  "Can I create my own remote ID system and have it approved?",
+  "What steps do I take to submit a remote ID solution for FAA approval?"
+ ],
+ "14cfr89:89.415": [
+  "What happens if the FAA decides to revoke my drone's remote ID method?",
+  "Can the FAA take away my approved remote ID system and why?",
+  "Why would the FAA stop accepting my drone's remote identification method?",
+  "What does it mean when the FAA says they might rescind a remote ID method?"
+ ],
+ "14cfr89:89.420": [
+  "How long do I need to keep records for my drone's remote ID compliance?",
+  "What documents do I have to save if I get remote ID approval from the FAA?",
+  "Do I need to keep test records for my drone's remote identification system?",
+  "How long should I keep my remote ID compliance paperwork after it's approved?"
+ ],
+ "14cfr89:89.501": [
+  "What drones are required to follow the remote ID design rules?",
+  "Which drones are exempt from the remote ID design requirements?",
+  "Do small drones need to meet remote ID design standards?",
+  "What types of drones don't have to follow the remote ID design rules?"
+ ],
+ "14cfr89:89.505": [
+  "What is the serial number requirement for drones under Remote ID rules?",
+  "How do I get a serial number for my drone that meets FAA standards?",
+  "What standards must my drone's serial number follow according to the FAA?",
+  "Where can I find the rules about assigning serial numbers to my drone?"
+ ],
+ "14cfr89:89.510": [
+  "Do I need to add remote ID to my drone if I'm making it after September 2022?",
+  "What do I need to do to make my drone legal after September 16, 2022?",
+  "How can I make sure my drone meets the new remote ID rules?",
+  "What are the requirements for producing a drone that can fly in the US after 2022?"
+ ],
+ "14cfr89:89.515": [
+  "What do I need to do if I'm making drones after September 2022?",
+  "Do I have to get approval to make drones that fly in the US?",
+  "What rules apply if I'm producing drones for commercial use?",
+  "How do I make sure my drones meet the FAA's remote ID requirements?"
+ ],
+ "14cfr89:89.520": [
+  "What do I need to do if I make remote ID modules for drones?",
+  "How do I get permission to make remote ID modules for drones?",
+  "What rules must I follow if I produce remote ID modules for drones?",
+  "What are the requirements for making remote ID modules for drones?"
+ ],
+ "14cfr89:89.525": [
+  "Do I need to put a label on my drone to show it meets the remote ID rules?",
+  "What does the FAA require for labeling my drone's remote ID equipment?",
+  "How do I know if my drone has the proper remote ID label?",
+  "What happens if my drone doesn't have a remote ID label?"
+ ],
+ "14cfr89:89.530": [
+  "What do I need to include in my compliance declaration for remote ID?",
+  "How do I submit a compliance declaration for my drone's remote ID?",
+  "What information is required when applying for FAA acceptance of my drone's remote ID?",
+  "What steps do I need to take to get my drone's remote ID approved by the FAA?"
+ ],
+ "14cfr89:89.530#2": [
+  "What do I need to include when submitting a compliance declaration for a remote ID module?",
+  "How do I properly declare compliance for my remote ID drone module?",
+  "What information must I provide when applying for FAA acceptance of my remote ID module?",
+  "What are the requirements for submitting a declaration of compliance for a remote ID broadcast module?"
+ ],
+ "14cfr89:89.535": [
+  "How do I get my drone's remote ID approved by the FAA?",
+  "What do I need to do to show the FAA my drone meets remote ID rules?",
+  "Can the FAA reject my remote ID compliance declaration and why?",
+  "What happens after I submit my remote ID compliance declaration to the FAA?"
+ ],
+ "14cfr89:89.540": [
+  "What happens if the FAA decides to revoke a remote ID compliance declaration?",
+  "Can I appeal if the FAA cancels my remote ID compliance approval?",
+  "How does the FAA cancel a remote ID compliance declaration?",
+  "What steps can I take if my remote ID compliance is revoked?"
+ ],
+ "14cfr89:89.540#2": [
+  "How do I file a petition to get my drone's compliance declaration reinstated?",
+  "What do I need to show to get the FAA to reconsider their decision on my drone's compliance?",
+  "Can I challenge the FAA's decision if they rescinded my drone's compliance declaration?",
+  "What are the reasons the FAA might reinstate my drone's compliance declaration?"
+ ],
+ "14cfr89:89.545": [
+  "How long do I need to keep records for my drone's remote ID compliance?",
+  "What documents do I have to keep if my drone passes the remote ID test?",
+  "How long should I save my drone's remote ID compliance records?",
+  "What information do I need to keep for my drone's remote ID certification?"
+ ],
+ "14cfr48:48.1": [
+  "What do I need to do to register my drone with the FAA?",
+  "Why do I have to register my drone?",
+  "Do I have to register my drone if I'm flying it outside the US?",
+  "What happens if I don't register my drone?"
+ ],
+ "14cfr48:48.10": [
+  "Do I need to register my drone if I'm a U.S. citizen?",
+  "What does it mean to be a U.S. citizen for drone registration purposes?",
+  "Who needs to register their drone with the FAA?",
+  "What is the FAA's role in drone registration?"
+ ],
+ "14cfr48:48.15": [
+  "Do I need to register my drone with the FAA?",
+  "What happens if I don't register my drone?",
+  "Can I fly a small drone without registering it?",
+  "Are there any exceptions to registering my drone?"
+ ],
+ "14cfr48:48.20": [
+  "Who can register a drone with the FAA?",
+  "Can I register my drone if I'm a foreign national living in the U.S.?",
+  "What types of drone owners are allowed to register their drones?",
+  "Who is eligible to register a small unmanned aircraft with the FAA?"
+ ],
+ "14cfr48:48.25": [
+  "What do I need to do to register my drone with the FAA?",
+  "Why do I need to register my drone and who can do it?",
+  "Do I have to register my drone if I'm under 13 years old?",
+  "What happens if I don't register my drone with the FAA?"
+ ],
+ "14cfr48:48.30": [
+  "How much does it cost to register my drone with the FAA?",
+  "What is the fee to renew my drone registration?",
+  "Do I have to pay a fee every time I register my drone?",
+  "How do I pay the registration fee for my drone?"
+ ],
+ "14cfr48:48.100": [
+  "Do I need to register my drone if I'm not flying it for fun?",
+  "What happens if I don't renew my drone registration on time?",
+  "How long is my drone registration valid for?",
+  "When does my drone registration stop being valid?"
+ ],
+ "14cfr48:48.100#2": [
+  "What happens if a foreign drone owner becomes a U.S. citizen while their drone is registered?",
+  "Why would a company lose its drone registration?",
+  "What are the rules for keeping a drone registered if the owner is no longer a resident alien?",
+  "What happens if a drone was flown outside the U.S. during its registration period?"
+ ],
+ "14cfr48:48.105": [
+  "Do I need to register my drone if I only fly it for fun?",
+  "What happens if I don't renew my drone registration on time?",
+  "How long is my drone registration valid for?",
+  "What happens if I lose my U.S. citizenship or pass away?"
+ ],
+ "14cfr48:48.110": [
+  "What do I need to include when applying for a drone registration?",
+  "How do I apply for a drone registration certificate?",
+  "What information is required to register my drone with the FAA?",
+  "What details do I need to provide when registering my unmanned aircraft?"
+ ],
+ "14cfr48:48.110#2": [
+  "How do I get my drone registered with the FAA?",
+  "What do I need to do to get a drone registration certificate?",
+  "When will I receive my drone registration certificate after applying?",
+  "What happens after I finish the drone registration process?"
+ ],
+ "14cfr48:48.115": [
+  "How do I update my drone registration if my info changes?",
+  "What do I need to do if I sell my drone?",
+  "When do I have to change my drone registration details?",
+  "How long do I have to update my drone registration after a change?"
+ ],
+ "14cfr48:48.120": [
+  "What happens if I register my drone in another country?",
+  "Can someone else register my drone if I'm not available?",
+  "What makes a drone registration invalid according to the rules?",
+  "Why would my drone registration be considered invalid?"
+ ],
+ "14cfr48:48.125": [
+  "Do I need to register my drone if I'm flying it abroad?",
+  "What happens if I fly a drone in another country?",
+  "Can I get a U.S. registration for a drone I bought overseas?",
+  "Is there a way to prove ownership of a drone I'm flying outside the U.S.?"
+ ],
+ "14cfr48:48.200": [
+  "Do I need to put my drone's registration number on it?",
+  "What do I have to mark my drone with?",
+  "How do I know what to put on my drone?",
+  "What's the rule about putting numbers on my drone?"
+ ],
+ "14cfr48:48.205": [
+  "How do I properly put my drone's serial number on it?",
+  "Where should I place my drone's unique ID so it's visible?",
+  "Do I have to make sure my drone's serial number stays on it during flight?",
+  "What's the best way to show my drone's unique identifier?"
+ ],
+ "49usc44809:44809": [
+  "What are the rules for flying a drone just for fun?",
+  "Can I fly my drone without any special license if I'm just doing it for fun?",
+  "What do I need to do to fly a drone for recreation?",
+  "What are the restrictions for flying a drone as a hobby?"
+ ],
+ "49usc44809:44809#2": [
+  "Can I fly my drone from a fixed location without getting special permission?",
+  "What are the rules for flying a drone from a fixed site?",
+  "Do I need to get approval to fly my drone from a fixed site?",
+  "How high can I fly my drone from a fixed site?"
+ ],
+ "49usc44809:44809#3": [
+  "Do I need to take a test to fly a drone for fun?",
+  "What are the rules for flying drones for recreation?",
+  "Can I fly my drone without getting a license?",
+  "What tests do I need to pass to fly a drone?"
+ ],
+ "49usc44809:44809#4": [
+  "What do I need to do if I'm part of a community group that wants to fly drones for model aviation?",
+  "How can my organization get recognized by the FAA for flying drones recreationally?",
+  "What kind of group qualifies as a community-based organization for drone flying?",
+  "What steps does the FAA take to recognize drone flying groups for model aviation?"
+ ],
+ "ac107-2a:1.1": [
+  "What does the FAA Advisory Circular 107-2A cover?",
+  "What is the purpose of the FAA's AC 107-2A?",
+  "What does the AC 107-2A guide me on if I want to fly a drone?",
+  "What does the FAA's AC 107-2A help with for drone pilots?"
+ ],
+ "ac107-2a:1.1.1": [
+  "What's the difference between FAA advisory circulars and actual laws?",
+  "Does FAA guidance mean I have to follow it?",
+  "Are FAA advisory circulars legally binding?",
+  "What happens if I ignore the FAA advisory circulars?"
+ ],
+ "ac107-2a:1.1.2": [
+  "Do I have to follow all the rules in Part 107 even if they're not mentioned in this advisory circular?",
+  "What happens if I don't follow every part of Part 107?",
+  "Is this advisory circular covering all the rules in Part 107?",
+  "Why do I still need to follow Part 107 rules even if they're not in this guide?"
+ ],
+ "ac107-2a:1.1.3": [
+  "What privacy laws should I check before flying my drone?",
+  "Do I need to follow any privacy rules when flying my drone?",
+  "Where can I find information about privacy laws for drones?",
+  "What should I do to protect people's privacy when flying my drone?"
+ ],
+ "ac107-2a:1.2": [
+  "How do I find the FAA's AC 107-2A online?",
+  "Where is the FAA Advisory Circular 107-2A located on their website?",
+  "Can I access the FAA's AC 107-2A for free?",
+  "How do I get to the FAA's advisory circulars about drone rules?"
+ ],
+ "ac107-2a:1.3": [
+  "What happens to the old drone rules from 2016?",
+  "Which old FAA guidelines are no longer valid?",
+  "Why was the 2016 drone guidance replaced?",
+  "What drone regulations are being canceled now?"
+ ],
+ "ac107-2a:1.4": [
+  "How do I send feedback on the FAA's drone rules?",
+  "Where can I send suggestions for improving the FAA's drone guidelines?",
+  "What's the process for giving input on the FAA's small drone regulations?",
+  "How can I contact the FAA about changes to the drone rules?"
+ ],
+ "ac107-2a:1.5": [
+  "How do I give feedback on the FAA's AC 107-2A document?",
+  "Where can I find the feedback form for the FAA advisory circular 107-2a?",
+  "Can I suggest changes to the FAA's drone guidance document?",
+  "How do I let the FAA know if something is wrong with their AC 107-2A?"
+ ],
+ "ac107-2a:2.1": [
+  "Where can I find the FAA regulations for flying drones?",
+  "What are the main rules I need to know about flying drones?",
+  "Which FAA parts cover the rules for operating small drones?",
+  "Where do I look for the official drone regulations from the FAA?"
+ ],
+ "ac107-2a:2.1.1": [
+  "What FAA parts do I need to know before flying a drone?",
+  "Which regulations apply to my small drone operations?",
+  "Where can I find the rules for flying a drone in the US?",
+  "What parts of the FAA code are relevant for drone pilots?"
+ ],
+ "ac107-2a:2.1.3": [
+  "What do I need to do if my drone crashes or has an accident?",
+  "What happens if my drone is involved in an accident?",
+  "Do I have to report if my drone crashes?",
+  "What rules apply if my drone has an incident or crash?"
+ ],
+ "ac107-2a:2.2": [
+  "How do I get NOTAMs for my drone flight?",
+  "Where can I find information on getting NOTAMs?",
+  "What websites can I use to get NOTAMs for my drone?",
+  "How do I check NOTAMs before flying my drone?"
+ ],
+ "ac107-2a:2.3": [
+  "What other resources should I check out besides the FAA's Part 107 rules?",
+  "Where can I find more information about flying drones safely?",
+  "Are there any other guides that go along with the Part 107 rules?",
+  "What publications should I read to better understand drone operations?"
+ ],
+ "ac107-2a:2.3.1": [
+  "Where can I find the latest FAA advisory circulars related to drones?",
+  "What FAA documents do I need to know about flying drones?",
+  "How do I get the current versions of FAA guidelines for drone operations?",
+  "Which FAA publications are required for operating a small unmanned aircraft?"
+ ],
+ "ac107-2a:2.3.2": [
+  "Where can I find the FAA's UAS registration website?",
+  "How do I get a waiver for flying a drone at night?",
+  "What websites does the FAA recommend for drone pilots?",
+  "Where can I find information about flying drones near people?"
+ ],
+ "ac107-2a:2.3.3": [
+  "Where can I find the FAA manuals for drone flying?",
+  "What websites does the FAA use for drone pilot training materials?",
+  "Where do I get the official guides for flying drones?",
+  "How do I access the FAA publications for small unmanned aircraft systems?"
+ ],
+ "ac107-2a:2.3.4": [
+  "What laws govern drone operations in the US?",
+  "Which federal laws are related to flying drones?",
+  "What are the main drone regulations passed by Congress?",
+  "Which acts affect the rules for flying unmanned aircraft?"
+ ],
+ "ac107-2a:3.1": [
+  "What law let the FAA create rules for flying drones in the sky?",
+  "Why did the FAA make new rules for drones in 2016?",
+  "What act allowed the FAA to start regulating small drones?",
+  "How did Congress help the FAA make drone rules?"
+ ],
+ "ac107-2a:3.2": [
+  "What are the three main areas the FAA focuses on for drone safety?",
+  "How does the FAA make sure drone rules are safe and up-to-date?",
+  "Why does the FAA organize drone rules into different sections?",
+  "What are the key safety areas covered in Part 107 of the FAA rules?"
+ ],
+ "ac107-2a:4.1": [
+  "What kinds of drone flights are not covered by Part 107 rules?",
+  "Which drone activities don't need to follow FAA Part 107 regulations?",
+  "Are there any drone activities that are exempt from FAA rules?",
+  "What drone operations are allowed without following Part 107?"
+ ],
+ "ac107-2a:4.2": [
+  "What does 'small unmanned aircraft' mean according to the FAA rules?",
+  "How do I know if my drone is considered a small unmanned aircraft?",
+  "What is the definition of a remote pilot in the FAA guidelines?",
+  "What are the key terms I need to understand for flying a drone under Part 107?"
+ ],
+ "ac107-2a:4.2.1": [
+  "Who can apply for a Part 107 certificate?",
+  "Can I apply for a drone pilot certificate if I build my own drone?",
+  "Who is considered an applicant for a drone certificate?",
+  "Do I need to apply if I make my own drone?"
+ ],
+ "ac107-2a:4.2.2": [
+  "What is a control station for a drone?",
+  "How do I control my drone's flight path?",
+  "What equipment do I need to fly my drone?",
+  "What is the control station on my drone?"
+ ],
+ "ac107-2a:4.2.4": [
+  "What do I need to do to fly a drone for fun without getting a license?",
+  "Can I fly my drone without a permit if I follow certain rules?",
+  "What are the rules for flying a drone just for recreation?",
+  "What steps do I need to take to fly a drone as a hobbyist?"
+ ],
+ "ac107-2a:4.2.5": [
+  "How do I prove my drone won't hurt people if it crashes?",
+  "What do I need to show my drone is safe for people around?",
+  "How can I prove my drone doesn't have dangerous parts?",
+  "What steps do I take to show my drone meets safety standards for people?"
+ ],
+ "ac107-2a:4.2.6": [
+  "Can someone else fly my drone if I'm not in control?",
+  "Who can control my drone if I'm not the pilot?",
+  "Is it allowed for another person to fly my drone while I watch?",
+  "Can a friend help fly my drone as long as I'm supervising?"
+ ],
+ "ac107-2a:4.2.7": [
+  "What does it mean to be the remote pilot in command of a drone?",
+  "Who is responsible for making sure my drone flight is safe?",
+  "What qualifications do I need to be the person in charge of my drone?",
+  "Who has the final say in making decisions during a drone flight?"
+ ],
+ "ac107-2a:4.2.8": [
+  "What's the weight limit for a drone that can be flown without someone controlling it directly?",
+  "How much can a drone weigh if it doesn't need someone to control it from the aircraft?",
+  "What's the maximum weight for a drone that can operate without direct human control?",
+  "Can a drone heavier than 55 pounds still be flown without someone controlling it from the aircraft?"
+ ],
+ "ac107-2a:4.2.9": [
+  "What is considered a small unmanned aircraft system under FAA rules?",
+  "What parts of a drone are included in the definition of a small UAS?",
+  "What does the FAA mean by small unmanned aircraft system?",
+  "What components are required for a drone to operate safely according to the FAA?"
+ ],
+ "ac107-2a:4.2.10": [
+  "What is considered an unmanned aircraft according to the FAA?",
+  "How does the FAA define a drone that can't be controlled by a person?",
+  "What's the FAA's definition of an aircraft without human control?",
+  "What does the FAA mean by an unmanned aircraft that can't be piloted directly?"
+ ],
+ "ac107-2a:4.2.11": [
+  "What is a visual observer and when do I need one for my drone?",
+  "Do I have to have someone watch out for other planes while flying my drone?",
+  "Who can be a visual observer for my drone and what do they do?",
+  "What's the role of a visual observer when flying a drone according to FAA rules?"
+ ],
+ "ac107-2a:4.2.12": [
+  "What are voluntary standards organizations and why do they matter for drones?",
+  "Why do drone pilots need to know about voluntary standards groups?",
+  "What kind of groups are considered voluntary standards bodies for drones?",
+  "What is a voluntary consensus standards body and how does it affect drone flying?"
+ ],
+ "ac107-2a:4.2.12#2": [
+  "What do the abbreviations in the FAA Advisory Circular 107-2A mean?",
+  "What does AC stand for in the FAA drone rules?",
+  "What is the meaning of UAS in drone regulations?",
+  "What do the acronyms like FAA and NTSB stand for in drone flying?"
+ ],
+ "ac107-2a:4.3": [
+  "What happens if I fake my drone records or alter my flight logs?",
+  "Can the FAA punish me if I lie about my drone operations?",
+  "What are the consequences of changing my drone's flight data?",
+  "Will I get in trouble if I alter my drone registration or logs?"
+ ],
+ "ac107-2a:4.4": [
+  "If my drone crashes and breaks something worth less than $500, do I still need to report it to the FAA?",
+  "What happens if my drone causes a minor injury that doesn't require hospitalization?",
+  "How do I know if I need to report an accident involving my drone to the FAA?",
+  "What kind of injuries are considered serious enough to require reporting to the FAA?"
+ ],
+ "ac107-2a:4.4.1": [
+  "How do I report a drone accident to the FAA?",
+  "What do I need to include when reporting a drone incident?",
+  "Where can I find the FAA phone numbers to report a drone accident?",
+  "How soon do I have to report a drone accident to the FAA?"
+ ],
+ "ac107-2a:4.4.2": [
+  "Do I need to report my drone crash to the NTSB?",
+  "When should I call the NTSB after a drone accident?",
+  "What happens if my drone crashes and causes injury?",
+  "How do I know if I have to report my drone accident to the NTSB?"
+ ],
+ "ac107-2a:5.1": [
+  "Who is considered a direct participant in a drone operation?",
+  "What are the responsibilities of someone involved in flying a drone?",
+  "Who needs to be aware of the rules when operating a drone?",
+  "What does it mean to be a direct participant in a drone flight?"
+ ],
+ "ac107-2a:5.2": [
+  "Can I fly more than one drone at the same time?",
+  "Who is in charge of making sure my drone flies safely?",
+  "Can someone else help me fly my drone?",
+  "Do I have to be the only person flying my drone?"
+ ],
+ "ac107-2a:5.2.1": [
+  "Do I need a pilot's license to fly a drone?",
+  "Can two people take turns flying the same drone?",
+  "What do I need to have with me when flying my drone?",
+  "How do I transfer control of my drone to another pilot?"
+ ],
+ "ac107-2a:5.2.2": [
+  "Can I fly my drone without a pilot certificate if someone else is watching?",
+  "What are the rules for flying a drone without a valid certificate?",
+  "How can I legally operate my drone without a remote pilot certificate?",
+  "Can a friend help me fly my drone if I don't have a certificate?"
+ ],
+ "ac107-2a:5.2.3": [
+  "Can I use my drone's autopilot to fly without manual control?",
+  "What happens if my drone loses connection during an automated flight?",
+  "Do I need to stay connected to my drone when using automated flight?",
+  "Can I control multiple drones at the same time if I use automation?"
+ ],
+ "ac107-2a:5.3": [
+  "What do I need to know about working with a visual observer when flying a drone?",
+  "How do I make sure my drone flight is safe when I'm working with others?",
+  "What skills do I need to have when flying a drone with a team?",
+  "How can I stay safe when flying a drone and relying on other people to help?"
+ ],
+ "ac107-2a:5.4": [
+  "How do I register my drone with the FAA?",
+  "Do I need to register my drone before flying it?",
+  "Where can I find the FAA's drone registration website?",
+  "What are the options for registering my drone?"
+ ],
+ "ac107-2a:5.4.1": [
+  "Do I need a permit if I'm flying a drone from another country?",
+  "What do I do if I own a drone that's registered overseas?",
+  "How do I get permission to fly a foreign-owned drone in the U.S.?",
+  "What rules apply to flying drones that are owned by people from other countries?"
+ ],
+ "ac107-2a:5.6": [
+  "Do I need a medical certificate to fly a drone?",
+  "What if I have a health issue that might affect my drone flying?",
+  "Can I fly a drone if I'm not in good health?",
+  "What are the health requirements for flying a drone?"
+ ],
+ "ac107-2a:5.6.1": [
+  "What are some examples of physical or mental issues that could stop me from flying my drone safely?",
+  "If I'm taking medicine that says not to drive, can I still fly my drone?",
+  "What happens if I have a headache or body pain that makes it hard to control my drone?",
+  "Can I still fly my drone if I have a hearing problem?"
+ ],
+ "ac107-2a:5.7": [
+  "What time does night start and end for drone flying?",
+  "How do I know when it's legal to fly my drone at night?",
+  "When is it considered night time for drone regulations?",
+  "How do I find out the civil twilight times for my area?"
+ ],
+ "ac107-2a:5.7.1": [
+  "Can I use my drone at dusk and what lights do I need?",
+  "What lighting do I need for flying my drone during twilight?",
+  "Do I have to use 3 mile visibility lights on my drone at dusk?",
+  "Can I dim my drone's lights during twilight for safety?"
+ ],
+ "ac107-2a:5.7.2": [
+  "What do I need to do to fly my drone at night?",
+  "How do I get permission to fly my drone in the dark?",
+  "What training do I need to fly a drone at night?",
+  "Can I fly my drone at night without any special training?"
+ ],
+ "ac107-2a:5.7.2#2": [
+  "Can I turn down the brightness of my drone's lights at night?",
+  "How do I get permission to not use anti-collision lights on my drone?",
+  "Do I have to use bright lights on my drone when flying at night?",
+  "What should I do if the lights on my drone are too bright for me to see?"
+ ],
+ "ac107-2a:5.8": [
+  "Can I fly my drone over a crowd of people?",
+  "What are the rules for flying a drone over a group of people?",
+  "Do I need a waiver to fly my drone over a public event?",
+  "Is it allowed to fly a drone over a large gathering of people?"
+ ],
+ "ac107-2a:5.9": [
+  "What should I do if I lose sight of my drone while flying it?",
+  "Can I look away from my drone for a second during flight?",
+  "What happens if I can't see my drone anymore?",
+  "What rules apply if I briefly lose visual contact with my drone?"
+ ],
+ "ac107-2a:5.9.1": [
+  "Can I use binoculars to see my drone while flying it?",
+  "Do I have to keep my eyes on my drone the whole time?",
+  "Can I use a first-person view screen instead of looking at my drone directly?",
+  "Is it allowed to wear glasses or contacts when flying a drone?"
+ ],
+ "ac107-2a:5.9.1#2": [
+  "How do I make sure my drone pilot and visual observer can talk to each other without getting distracted?",
+  "What should I do to keep my drone pilot and visual observer in constant communication during a flight?",
+  "Do I need special equipment to let my drone pilot and visual observer stay in touch while flying?",
+  "How can I ensure my visual observer can see my drone clearly and warn me of any dangers?"
+ ],
+ "ac107-2a:5.9.3": [
+  "What do I need to do to fly my drone at night?",
+  "Can I fly my drone near an airport at night?",
+  "How do I know if I can fly my drone in certain airspace?",
+  "What rules apply when flying a drone near airports or restricted areas?"
+ ],
+ "ac107-2a:5.9.3#2": [
+  "Can the FAA say no to my drone flight even if I follow all the rules?",
+  "What happens if the FAA doesn't approve my drone operation?",
+  "Why might the FAA deny my drone flight even if it's legal?",
+  "What factors can make the FAA reject my drone operation?"
+ ],
+ "ac107-2a:5.10.1": [
+  "Do I need permission to fly my drone near an airport?",
+  "What should I do if I want to fly my drone around an airport?",
+  "Can I fly my drone near an airport without getting in trouble?",
+  "What rules apply if I'm flying my drone close to an airport?"
+ ],
+ "ac107-2a:5.10.1#2": [
+  "Can I fly my drone near an airport and how do I avoid interfering with planes?",
+  "What should I do if I need to fly my drone near an airport?",
+  "How do I make sure my drone doesn't interfere with airplane traffic patterns?",
+  "Do I need permission to fly my drone near an airport and how do I avoid collisions?"
+ ],
+ "ac107-2a:5.10.2": [
+  "Can I use extra equipment like geo-fencing to fly in controlled airspace?",
+  "What should I do if I want to fly in controlled airspace with special equipment?",
+  "Why can't the FAA approve my equipment for flying in controlled airspace?",
+  "Do I need to get permission from the FAA if I have extra drone equipment?"
+ ],
+ "ac107-2a:5.10.3": [
+  "How do I know if there's a flight restriction in my area before flying my drone?",
+  "Do I need to check for flight restrictions every time I fly my drone?",
+  "What should I do if there's a temporary flight restriction near where I want to fly?",
+  "How can I find out if there are any airspace restrictions for my drone flight?"
+ ],
+ "ac107-2a:5.10.4": [
+  "How do I know what kind of airspace I'm flying in with my drone?",
+  "Where can I find information about the airspace type for my drone flying area?",
+  "Do I need to check the airspace type before flying my drone?",
+  "What tools can I use to find out the type of airspace where I plan to fly my drone?"
+ ],
+ "ac107-2a:5.11": [
+  "What do I need to check before flying my drone?",
+  "What should I do before taking off with my drone?",
+  "Do I need to read any manuals before flying my drone?",
+  "What steps should I take to prepare my drone for a flight?"
+ ],
+ "ac107-2a:5.11.1": [
+  "What do I need to check before flying my drone?",
+  "How do I make sure my drone is safe to fly?",
+  "What should I do before every drone flight?",
+  "What steps must I take before flying my drone?"
+ ],
+ "ac107-2a:5.11.1#2": [
+  "What do I need to check before flying my drone at night?",
+  "Why is it important to check the drone's lights before flying at night?",
+  "How can I make sure my drone has enough battery to land safely?",
+  "What documents should I have ready before flying my drone?"
+ ],
+ "ac107-2a:5.11.2": [
+  "How do I check if my drone is allowed to fly over people?",
+  "What steps should I take to make sure my drone doesn't hit other planes?",
+  "What is a safety risk assessment and why do I need to do one before flying?",
+  "How can I tell if my drone is eligible to fly over people?"
+ ],
+ "ac107-2a:5.12": [
+  "What's the maximum height I can fly my drone according to FAA rules?",
+  "Can I fly my drone higher than 400 feet if I'm near a building?",
+  "What are the speed limits for flying a drone under FAA regulations?",
+  "How far do I need to stay away from clouds when flying my drone?"
+ ],
+ "ac107-2a:5.12.1": [
+  "How can I check my drone's speed to make sure it doesn't go over 87 knots?",
+  "What are some ways to keep my drone under the 87 knot speed limit?",
+  "Can I use my drone's built-in features to track its speed?",
+  "How do I calculate my drone's groundspeed if it's flying with wind?"
+ ],
+ "ac107-2a:5.12.2": [
+  "How do I figure out the altitude of my drone to stay under the FAA limit?",
+  "What are the ways to check my drone's height to follow the FAA rules?",
+  "Can I use my phone to track my drone's altitude?",
+  "How do I make sure my drone doesn't fly too high?"
+ ],
+ "ac107-2a:5.12.3": [
+  "How do I check if my drone can fly safely in the weather?",
+  "What do I need to know about seeing clearly when flying my drone?",
+  "Can I fly my drone if there's fog or clouds nearby?",
+  "How do I make sure my drone stays away from clouds?"
+ ],
+ "ac107-2a:5.13": [
+  "How do I make sure my drone doesn't hit other planes?",
+  "What does 'see and avoid' mean for drone pilots?",
+  "Do I have to keep my drone away from other aircraft?",
+  "How can I avoid collisions with other planes while flying my drone?"
+ ],
+ "ac107-2a:5.14": [
+  "Can I fly my drone from a moving car?",
+  "Is it allowed to operate a drone from a moving boat?",
+  "What are the rules about flying a drone from a moving vehicle?",
+  "Can I fly a drone from a moving vehicle if I'm charging for it?"
+ ],
+ "ac107-2a:5.14.1": [
+  "Can I fly my drone from a moving car if I get a waiver?",
+  "How do I get permission to fly a drone from a moving vehicle?",
+  "What are the rules for flying a drone from a moving car?",
+  "Do I still need to follow all the normal drone rules if I get a waiver for flying from a moving vehicle?"
+ ],
+ "ac107-2a:5.14.2": [
+  "Do I need to follow state laws when flying a drone from a moving car?",
+  "What rules apply if I'm flying my drone while driving?",
+  "Are there any extra laws I should know about when operating a drone from a vehicle?",
+  "Can I fly my drone from a moving vehicle without breaking any laws?"
+ ],
+ "ac107-2a:5.15": [
+  "Can I fly a drone to deliver packages for money?",
+  "What are the rules for flying a drone to carry things for pay?",
+  "Do I need special permission to use my drone for delivering items?",
+  "Can I use my drone to transport stuff across different states?"
+ ],
+ "ac107-2a:5.15.1": [
+  "Can I fly a drone to deliver packages and still get a waiver?",
+  "Do I have to stay within line of sight when flying a drone for business?",
+  "What are the rules for flying a drone to carry things for money?",
+  "Can I fly a drone that's carrying cargo if I'm in a moving car?"
+ ],
+ "ac107-2a:5.15.2": [
+  "Can I carry batteries on my drone?",
+  "What are the rules about carrying dangerous items on a drone?",
+  "Do I need a special permit to transport hazardous materials with my drone?",
+  "What happens if I put something dangerous in my drone?"
+ ],
+ "ac107-2a:5.16": [
+  "Can I fly my drone if I'm taking medicine that makes me sleepy?",
+  "What happens if I'm on medication that affects my ability to fly a drone?",
+  "Are over-the-counter drugs like antihistamines allowed when flying a drone?",
+  "Is it illegal to fly a drone if I'm feeling drowsy from medication?"
+ ],
+ "ac107-2a:5.16.1": [
+  "Can I fly a drone if I have a medical condition like epilepsy?",
+  "What should I do if I have a medical condition that might affect my ability to fly a drone?",
+  "Do I need to check my health before flying a drone?",
+  "Are there any health issues that could prevent me from flying a drone safely?"
+ ],
+ "ac107-2a:5.17": [
+  "Do I need to register my drone for remote ID?",
+  "What happens if my drone is under 0.55 pounds?",
+  "How do I add my drone's serial number to my registration?",
+  "Where can I find a list of drones that have remote ID?"
+ ],
+ "ac107-2a:5.17#2": [
+  "What info does my drone need to broadcast when flying?",
+  "How does my drone send its location and ID to the FAA?",
+  "What details must my drone share with other pilots?",
+  "What does the FAA require my drone to broadcast while flying?"
+ ],
+ "ac107-2a:5.17.3": [
+  "What do I need to do if my drone doesn't have remote ID?",
+  "Can I fly my drone without remote ID if I'm in a FRIA?",
+  "How do I get remote ID for my drone?",
+  "What areas are considered FAA-recognized identification areas?"
+ ],
+ "ac107-2a:5.18": [
+  "What should I do if my drone has an emergency in the air?",
+  "Can I break the rules if my drone is in an emergency?",
+  "What happens if my drone has a problem while flying?",
+  "Do I need to report if my drone has an emergency?"
+ ],
+ "ac107-2a:5.19": [
+  "What does 'careless or reckless operation' mean for drone pilots?",
+  "Can flying my drone near trees or buildings ever be considered reckless?",
+  "What are examples of reckless drone flying according to the FAA?",
+  "How can flying in a populated area be considered careless with a drone?"
+ ],
+ "ac107-2a:5.20": [
+  "What are the rules for getting a waiver to fly a drone at night?",
+  "Can I fly my drone at night without the anti-collision light?",
+  "How do I get permission to fly my drone over people?",
+  "What are the different things I can waiver when flying my drone?"
+ ],
+ "ac107-2a:5.20.1": [
+  "How do I apply for a waiver from the FAA?",
+  "Where can I find the process to request a waiver?",
+  "What is the website to apply for a special waiver?",
+  "How do I get a waiver from the FAA rules?"
+ ],
+ "ac107-2a:5.20.2": [
+  "How do I apply for a waiver to fly my drone in a busy city?",
+  "Why does the FAA need so much information when I apply for a drone waiver?",
+  "What happens if I don't wait 60 days before applying for a drone waiver?",
+  "How long does it take the FAA to decide on a drone waiver request?"
+ ],
+ "ac107-2a:5.21": [
+  "What should I consider before flying my drone under Part 107?",
+  "What are some extra things I need to know before operating my drone?",
+  "What additional information is available in the FAA advisory circular about drone operations?",
+  "What are the key points I should review before flying my small unmanned aircraft?"
+ ],
+ "ac107-2a:6.1": [
+  "What do I need to do to get certified to fly a drone?",
+  "How do I become a certified remote pilot for my drone?",
+  "What is the process for getting a drone pilot certificate?",
+  "Do I need a license to fly a drone according to the FAA?"
+ ],
+ "ac107-2a:6.2": [
+  "What do I need to get before I can fly a drone?",
+  "Do I have to get a certificate to fly a drone?",
+  "What's a remote pilot certificate and do I need one?",
+  "How do I become a certified drone pilot?"
+ ],
+ "ac107-2a:6.3": [
+  "Do I need to take a test to get my drone pilot certificate?",
+  "What are the requirements to become a certified drone pilot?",
+  "Can I get my drone certificate if I already have a pilot's license?",
+  "What do I need to do if I want to fly a drone for work?"
+ ],
+ "ac107-2a:6.4": [
+  "How do I apply for a remote pilot certificate?",
+  "What's the process to get my drone pilot license?",
+  "Can I apply for a remote pilot certificate online?",
+  "How do I start the process to become a certified drone pilot?"
+ ],
+ "ac107-2a:6.4.1": [
+  "How do I get a remote pilot certificate if I don't have a regular pilot license?",
+  "What do I need to do if I want to get a drone pilot certificate without a Part 61 certificate?",
+  "Can I apply for a remote pilot certificate online without a flight review?",
+  "How do I apply for a remote pilot certificate if I already passed the knowledge test?"
+ ],
+ "ac107-2a:6.4.1#2": [
+  "How do I get a temporary pilot certificate if I apply online?",
+  "What happens if I don't have a Part 61 certificate when applying for a remote pilot license?",
+  "Do I get a temporary certificate if I apply by mail?",
+  "What's the process for getting a permanent remote pilot certificate after applying?"
+ ],
+ "ac107-2a:6.4.2": [
+  "How do I get a remote pilot certificate if I already have a Part 61 pilot certificate?",
+  "Can I use my existing pilot certificate to get a remote pilot certificate faster?",
+  "What do I need to do if I have a Part 61 certificate to apply for a remote pilot certificate?",
+  "How do I apply for a remote pilot certificate if I already have a pilot certificate?"
+ ],
+ "ac107-2a:6.4.2#2": [
+  "How do I get my remote pilot certificate after completing the training?",
+  "What do I need to bring to validate my identity for the remote pilot certificate?",
+  "Can I get a temporary certificate before my permanent one arrives?",
+  "Who can help me get my remote pilot certificate validated?"
+ ],
+ "ac107-2a:6.5": [
+  "What happens if I get disqualified from getting my drone pilot certificate?",
+  "Can I appeal if I think I was unfairly denied a drone pilot certificate?",
+  "What is the process for getting a drone pilot certificate after a security check?",
+  "What happens if my application for a drone pilot certificate is rejected?"
+ ],
+ "ac107-2a:6.6": [
+  "How do I get my FAA Tracking Number before taking my drone test?",
+  "Where can I find the FAA Tracking Number for my drone pilot test?",
+  "What is the process to get an FAA Tracking Number for my drone certification?",
+  "Do I need an FAA Tracking Number before taking my drone knowledge test?"
+ ],
+ "ac107-2a:6.7": [
+  "Where can I find study materials for the drone pilot knowledge test?",
+  "What do I need to study for the FAA drone pilot test?",
+  "How do I prepare for the remote pilot certification exam?",
+  "What resources are available to help me pass the drone knowledge test?"
+ ],
+ "ac107-2a:6.7.1": [
+  "How do I schedule a test to get my drone pilot certificate?",
+  "What do I need to bring on the day of my drone pilot test?",
+  "Where can I find the nearest place to take my drone pilot knowledge test?",
+  "What topics are covered in the drone pilot knowledge test?"
+ ],
+ "ac107-2a:6.7.2": [
+  "How often do I need to take drone training again after getting my certificate?",
+  "What happens if I don't finish my drone training on time?",
+  "Can I still fly my drone if I haven't completed my recurrent training?",
+  "How long do I have to complete my drone training after getting my certificate?"
+ ],
+ "ac107-2a:6.8": [
+  "Do I need to take a training course if I already have a pilot certificate?",
+  "What training do I need to get a remote pilot certificate?",
+  "Can I use my existing pilot certificate to qualify for a remote pilot license?",
+  "What kind of training is required to become a remote drone pilot?"
+ ],
+ "ac107-2a:6.8.1": [
+  "Can I take an online course instead of taking the drone test?",
+  "What are my options if I already have a pilot certificate?",
+  "Are there any special training programs for drone pilots?",
+  "How can I get training without taking the initial knowledge test?"
+ ],
+ "ac107-2a:7.1": [
+  "Do I need to check my drone before every flight?",
+  "What should I do to make sure my drone is safe to fly?",
+  "How often should I inspect my drone?",
+  "What are the best practices for keeping my drone in good condition?"
+ ],
+ "ac107-2a:7.2": [
+  "How do I know when to maintain my drone?",
+  "What should I do if my drone needs repairs?",
+  "Do I have to follow the manufacturer's maintenance guidelines?",
+  "What are the rules for keeping maintenance records for my drone?"
+ ],
+ "ac107-2a:7.2.1": [
+  "What should I do if the drone manufacturer doesn't provide maintenance schedules?",
+  "How often should I check my drone's parts for maintenance?",
+  "Do I need to follow the manufacturer's maintenance schedule for my drone?",
+  "What should I do if my drone doesn't have a maintenance schedule from the manufacturer?"
+ ],
+ "ac107-2a:7.2.2": [
+  "What should I do if I find a problem with my drone during a preflight check?",
+  "Why can't I fly my drone if I notice something wrong with it before taking off?",
+  "What happens if my drone needs repairs that aren't part of the regular maintenance schedule?",
+  "Do I have to fix my drone right away if I find an issue during inspection?"
+ ],
+ "ac107-2a:7.2.3": [
+  "What should I do if I can't fix my drone or its parts myself?",
+  "Can I use someone else to fix my drone if the manufacturer doesn't recommend them?",
+  "What should I do if I can't repair my drone to make it safe to fly again?",
+  "What are my options if I can't perform the required maintenance on my drone?"
+ ],
+ "ac107-2a:7.3": [
+  "How do I check my drone before each flight to make sure it's safe?",
+  "What should I look for when inspecting my drone before flying?",
+  "Do I need to follow specific steps to check my drone before each flight?",
+  "What's the best way to inspect my drone to ensure it's in good working condition?"
+ ],
+ "ac107-2a:7.3.1": [
+  "What do I need to know about creating a drone inspection program?",
+  "How can I set up a maintenance schedule for my drone?",
+  "What are some examples of drone inspection programs I can follow?",
+  "Why would I need an inspection program for my drone?"
+ ],
+ "ac107-2a:7.3.2": [
+  "What should I check before every drone flight to make sure it's safe?",
+  "Why is it important to do a preflight check on my drone?",
+  "What does a proper preflight inspection for my drone include?",
+  "How can I make sure my drone is safe to fly each time?"
+ ],
+ "ac107-2a:7.3.3": [
+  "How do I inspect my drone for safety before flying it?",
+  "What's the best way to check my drone before each flight?",
+  "Do I need to follow specific steps to inspect my drone?",
+  "What should I look for when checking my drone before flying?"
+ ],
+ "ac107-2a:7.3.4": [
+  "What should I check before every drone flight to make sure it's safe?",
+  "What are the key things I need to look at before flying my drone?",
+  "What do I need to inspect on my drone before taking off?",
+  "What should I do to make sure my drone is ready for a safe flight?"
+ ],
+ "ac107-2a:7.3.4#2": [
+  "What should I check before flying my drone to make sure it's safe?",
+  "What are the steps I need to follow before taking off my drone?",
+  "Do I need to check my drone's controls before every flight?",
+  "What should I do to make sure my drone is working properly before flying?"
+ ],
+ "ac107-2a:7.3.5": [
+  "What are the benefits of keeping a log of my drone's maintenance and repairs?",
+  "Why should I keep track of my drone's maintenance history?",
+  "How does recordkeeping help ensure my drone is safe to fly?",
+  "What should I include in my drone's maintenance log?"
+ ],
+ "ac107-2a:8.1": [
+  "What do I need to do if I want to fly my drone over people?",
+  "Do I have to get a waiver to fly my drone over crowds?",
+  "What rules apply when flying a drone near people?",
+  "What are the requirements for flying a drone over people?"
+ ],
+ "ac107-2a:8.2": [
+  "What are the rules for flying a drone over people?",
+  "What weight limit is allowed for drones flying over people?",
+  "What types of drones can fly over people according to the FAA?",
+  "What safety requirements must drones meet to fly over people?"
+ ],
+ "ac107-2a:8.3": [
+  "How can I fly my drone over people without breaking the rules?",
+  "What are the rules for flying a drone over people?",
+  "Can I fly my drone over people if I have a safe plan?",
+  "What do I need to do to fly my drone over people safely?"
+ ],
+ "ac107-2a:8.3.1": [
+  "How far do I need to keep my drone away from people?",
+  "What's the minimum distance my drone should be from people?",
+  "Do I have to keep a specific distance from people when flying my drone?",
+  "How do I know how far to keep my drone from people?"
+ ],
+ "ac107-2a:8.3.2": [
+  "Can I fly my drone over a crowd if I get a waiver?",
+  "What rules apply if I want to fly my drone over a group of people?",
+  "Do I need a waiver to fly my drone over a gathering of people?",
+  "Is it allowed to fly my drone over a crowd if it's just passing through?"
+ ],
+ "ac107-2a:8.3.3": [
+  "Can I fly my drone over a moving car if I'm not in a restricted area?",
+  "What are the rules for flying a drone over moving vehicles?",
+  "Do I need to warn people inside a moving vehicle if I'm flying my drone over them?",
+  "Can I fly my drone over a moving vehicle if it's not in a closed or restricted area?"
+ ],
+ "ac107-2a:8.3.4": [
+  "Can I fly my drone over a crowd if it's under 250 grams?",
+  "What are the rules for flying a small drone over people?",
+  "Do I need a waiver to fly my drone over a group of people?",
+  "What size drone can I fly over people without a waiver?"
+ ],
+ "ac107-2a:8.3.5": [
+  "How do I check if my drone is approved for flying over people?",
+  "What do I need to do to fly my drone over crowds?",
+  "How can I confirm my drone is eligible for operations over people?",
+  "What steps should I take to ensure my drone is allowed to fly over people?"
+ ],
+ "ac107-2a:8.3.6": [
+  "How do I know if my drone is approved to fly over people?",
+  "What do I need to do to fly my drone over people safely?",
+  "Where can I check if my drone is eligible for flying over people?",
+  "What steps do I need to take to ensure my drone can operate over people?"
+ ],
+ "ac107-2a:8.3.6.3": [
+  "What are the rules for flying a drone over people?",
+  "Can I fly my drone over people if I'm not in a restricted area?",
+  "What do I need to do if I want to fly my drone over people?",
+  "What are the requirements for flying a drone over people according to the FAA?"
+ ],
+ "ac107-2a:8.3.6.4": [
+  "Can I fly my drone over a crowd of people at a concert?",
+  "What are examples of places where I can't fly my drone?",
+  "When is it not allowed to fly a drone over people?",
+  "How do I know if a place is considered an open-air assembly for drone flying?"
+ ],
+ "ac107-2a:8.3.6.5": [
+  "What happens if I modify my drone in a way that's not allowed by the instructions?",
+  "Do I need to update my drone's label if I make changes to it?",
+  "What should I do if I sell my drone or let someone else use it?",
+  "Can I still fly my drone over people if I make modifications to it?"
+ ],
+ "ac107-2a:8.3.6.6": [
+  "Can I fly my drone over a closed area if people are warned?",
+  "What do I need to do if I want to fly my drone over a restricted site?",
+  "How can I make sure no one gets into the area where my drone is flying?",
+  "Do I need to put up signs if I'm flying a drone over a restricted area?"
+ ],
+ "ac107-2a:8.3.6.7": [
+  "Can I fly my drone over people as long as it's not hovering?",
+  "What does 'sustained flight over people' mean for drone pilots?",
+  "How do I know if my drone flight is considered sustained over people?",
+  "When am I allowed to fly my drone over people without getting in trouble?"
+ ],
+ "ac107-2a:8.3.7": [
+  "What do I need to fly a drone over people?",
+  "Can I fly my drone over a crowd?",
+  "What rules apply when flying a drone over people?",
+  "How do I get permission to fly a drone over people?"
+ ],
+ "ac107-2a:8.3.7.3": [
+  "What maintenance do I need to do if I fly my drone over people?",
+  "How often should I inspect my drone if I want to fly it over people?",
+  "Do I need to keep records of my drone's maintenance if I'm flying it over people?",
+  "What kind of parts can I use when repairing my drone if I'm flying it over people?"
+ ],
+ "ac107-2a:8.3.7.4": [
+  "Can I still follow regular maintenance rules if I fly my drone under Part 107?",
+  "What happens if I want to switch between flying my drone under different FAA rules?",
+  "Do I have to follow the same maintenance rules as regular airplanes when flying a drone?",
+  "How can I make sure my drone meets all the rules if I fly it under Part 107?"
+ ],
+ "ac107-2a:8.3.7.4#2": [
+  "Who is responsible for maintaining my drone if I hire someone else to fly it?",
+  "If I lease my drone to another person, who keeps track of the maintenance records?",
+  "What happens if the agreement between me and the drone operator isn't valid?",
+  "Do I still have to take care of my drone's maintenance if I let someone else operate it?"
+ ],
+ "ac107-2a:8.3.7.4#3": [
+  "Can I fly my drone over a crowd if I get a waiver?",
+  "What are the rules for flying a drone over people?",
+  "Do I need a waiver to fly over a public event?",
+  "What are the restrictions for flying drones over crowds?"
+ ],
+ "ac107-2a:8.3.7.4#4": [
+  "Can I fly my drone over a crowd if I get a waiver?",
+  "What are the rules for flying a drone over people?",
+  "Do I need a waiver to fly over a group of people?",
+  "What happens if I fly my drone over a crowd without a waiver?"
+ ],
+ "ac107-2a:8.4": [
+  "What do I need to do if I make a drone kit that can be flown over people?",
+  "Do I have to follow specific rules if I sell a complete drone kit?",
+  "What are the requirements for selling a drone kit that can operate over people?",
+  "If I sell a drone kit, do I need to prove it's safe for flying over people?"
+ ],
+ "ac107-2a:8.4#2": [
+  "Do I need to submit a new DOC if I modify my drone after buying it?",
+  "What happens if I change my drone in a way that makes it ineligible for flying over people?",
+  "Can I make changes to my drone after I already own it and still fly over people?",
+  "If I build my drone from separate parts, do I need to get a DOC?"
+ ],
+ "ac107-2a:8.4#3": [
+  "Do I need to submit a new DOC if I change my drone's propellers?",
+  "What happens if I modify my drone and want to fly over people?",
+  "Can I still fly over people if I make changes to my drone?",
+  "If I replace propellers on my drone, do I need to get a new DOC?"
+ ],
+ "ac107-2a:8.5": [
+  "How do I prove my drone is safe to fly over people?",
+  "What steps do I need to take to get my drone approved for flying over people?",
+  "Can I use existing safety standards to show my drone is safe for flying over people?",
+  "What do I need to include in my safety plan to get FAA approval for flying over people?"
+ ],
+ "ac107-2a:8.5#2": [
+  "What happens if the FAA decides a MOC isn't safe anymore?",
+  "Can I use a MOC created by someone else instead of the FAA's?",
+  "How do I know if a MOC is still approved by the FAA?",
+  "What should I do if the FAA cancels a MOC I was using?"
+ ],
+ "ac107-2a:8.6": [
+  "How do I show my drone is safe to fly over people?",
+  "What's the easiest way to prove my drone meets FAA safety rules for flying over people?",
+  "Can I use a specific formula to show my drone is safe for flying over crowds?",
+  "What steps do I need to take to demonstrate my drone is safe for flying over people?"
+ ],
+ "ac107-2a:8.6.1": [
+  "How do I test if my drone's impact energy is safe for people below?",
+  "What's the best way to measure my drone's maximum speed for FAA requirements?",
+  "Can I use a GPS to check my drone's speed for the FAA impact test?",
+  "What should I do if I can't drop test my drone from its highest altitude?"
+ ],
+ "ac107-2a:8.6.1#2": [
+  "How do I calculate the impact energy for my drone if it crashes?",
+  "What's the formula to find out the kinetic energy of a drone crash?",
+  "How do I figure out the maximum speed my drone could hit the ground at?",
+  "What should I do if my drone might crash faster than normal?"
+ ],
+ "ac107-2a:8.6.1#3": [
+  "How do I calculate the kinetic energy of my drone if it weighs 2 pounds and flies at 30 feet per second?",
+  "What's the formula for figuring out the impact energy of my drone?",
+  "Can you explain how the FAA calculates the energy a drone might transfer during a collision?",
+  "How do the FAA's tables help determine safe drone speeds around people?"
+ ],
+ "ac107-2a:8.6.1#4": [
+  "How do I know what speed my drone can go if it's flying over people?",
+  "What speeds are allowed for my drone when flying near people?",
+  "Do I need to limit my drone's speed if it's flying over people?",
+  "How does the FAA determine the maximum speed for drones flying over people?"
+ ],
+ "ac107-2a:8.6.1#5": [
+  "Can I use a parachute on my drone to make it safer when flying over people?",
+  "How do I prove my drone is safe enough to fly over people if it has special features like a parachute?",
+  "What can I do if my drone has materials that absorb impact energy when it hits someone?",
+  "Do I need to follow special rules if my drone has a design that reduces the force of a crash?"
+ ],
+ "ac107-2a:8.6.1.10": [
+  "What does the FAA mean by MOC when talking about drones flying over people?",
+  "How can I show my drone meets the safety requirements for flying over people?",
+  "Why is the FAA using a specific MOC for drones over people?",
+  "What are the alternatives to the FAA's MOC for drone operations over people?"
+ ],
+ "ac107-2a:8.6.2": [
+  "How can I make sure my drone doesn't have exposed spinning parts that could hurt people?",
+  "What are some ways to avoid having exposed rotating parts on my drone?",
+  "Do I need to worry about exposed propellers if my drone has a ducted fan design?",
+  "What should I do if my drone's propellers might come out during a crash?"
+ ],
+ "ac107-2a:8.7": [
+  "How can I prove my drone's propellers won't hurt people if they hit someone?",
+  "What tests do I need to do if my drone doesn't have propeller guards?",
+  "Can I use my own safety tests instead of FAA-approved methods?",
+  "What standards should I follow to show my drone is safe around people?"
+ ],
+ "ac107-2a:8.7#2": [
+  "Do I need to test my drone's propellers if they're made of flexible material?",
+  "What kind of testing do I need to do for my drone's propellers?",
+  "Can I avoid testing if my drone's propellers are made of soft material?",
+  "How do I know if my drone's propellers are safe enough without testing?"
+ ],
+ "ac107-2a:8.7#3": [
+  "What does the FAA consider a laceration when it comes to drone safety?",
+  "How does the FAA define a typical human encounter for drones?",
+  "What kind of injuries does the FAA worry about with drone parts?",
+  "Why is the FAA concerned about rotating parts on drones?"
+ ],
+ "ac107-2a:8.8": [
+  "How do I get the FAA to accept my drone's safety plan for flying over people?",
+  "What steps do I need to take to submit a safety plan to the FAA for flying over crowds?",
+  "Can I create my own safety plan for my drone if I want to fly it over people?",
+  "What should I consider before asking the FAA to approve my drone's safety plan?"
+ ],
+ "ac107-2a:8.8#2": [
+  "How do I submit a safety plan to the FAA for flying my drone over people?",
+  "What do I need to include in my safety plan when applying to fly over people?",
+  "Can I use tests or analysis to show my drone is safe for flying over people?",
+  "What criteria does the FAA use to approve a safety plan for flying over people?"
+ ],
+ "ac107-2a:8.8#3": [
+  "How do I know if the FAA approved my drone operation plan?",
+  "What happens if the FAA doesn't accept my proposed drone operation method?",
+  "How will the FAA let me know if they accept my drone operation plan?",
+  "What should I do if the FAA rejects my drone operation plan?"
+ ],
+ "ac107-2a:8.9": [
+  "How do I get my drone approved to fly over people?",
+  "What do I need to do to get my drone certified for flying over people?",
+  "What is a Declaration of Compliance and how do I submit it?",
+  "What steps do I need to take to show my drone is safe for flying over people?"
+ ],
+ "ac107-2a:8.9.1": [
+  "How do I submit a document to the FAA to show my drone is safe to fly over people?",
+  "What information do I need to include when applying for a drone to fly over people?",
+  "What is a DOC and how do I get one approved by the FAA?",
+  "What steps do I take to prove my drone meets the safety requirements for flying over people?"
+ ],
+ "ac107-2a:8.9.1#2": [
+  "What do I need to include if I resubmit a DOC to the FAA?",
+  "Why would I need to amend my FAA-accepted DOC?",
+  "How does the FAA keep track of which drones are approved for flying over people?",
+  "What should I do if my drone no longer meets the safety requirements for flying over people?"
+ ],
+ "ac107-2a:8.9.1#3": [
+  "What do I need to do if the FAA wants to check my drone manufacturing process?",
+  "How does the FAA inspect drone companies for safety issues?",
+  "What happens if a drone has a safety defect and the manufacturer fixes it?",
+  "What documents does the FAA require from drone manufacturers during an inspection?"
+ ],
+ "ac107-2a:8.9.4": [
+  "How do I know if the FAA approved my DOC?",
+  "What happens after the FAA accepts my DOC?",
+  "How can I check if my DOC was accepted by the FAA?",
+  "Where can I find the FAA's accepted DOCs online?"
+ ],
+ "ac107-2a:8.9.5": [
+  "What happens if the FAA finds a safety issue with my drone that flies over people?",
+  "Can the FAA take away my drone's permission to fly over people if there's a problem?",
+  "What should I do if the FAA says my drone isn't safe to fly over people?",
+  "How does the FAA decide to take away my drone's over people authorization?"
+ ],
+ "ac107-2a:8.9.5#2": [
+  "What do I do if the FAA takes away my drone's approval because of a safety problem?",
+  "Can I fix my drone after the FAA cancels my DOC and get it approved again?",
+  "How do I know if the FAA has canceled my drone's certification?",
+  "What happens if the FAA cancels my drone's DOC and I fix the issue?"
+ ],
+ "ac107-2a:8.9.6": [
+  "What happens if the FAA needs to cancel my drone operation certificate right away?",
+  "Can the FAA cancel my drone permit without telling me first if there's an emergency?",
+  "What should I do if the FAA suddenly cancels my drone operation without warning?",
+  "Under what circumstances can the FAA immediately revoke a drone operation certificate?"
+ ],
+ "ac107-2a:8.9.7": [
+  "What do I do if the FAA cancels my drone's approval for flying over people?",
+  "Can I get my drone's permission to fly over people restored if the FAA takes it away?",
+  "What happens if the FAA revokes my drone's authorization to fly over people?",
+  "How can I challenge if the FAA removes my drone's permission to fly over people?"
+ ],
+ "ac107-2a:8.10": [
+  "What do I need to do if I have a DOC approved by the FAA?",
+  "How does the FAA check if I'm following the rules with my approved DOC?",
+  "What happens if the FAA finds a safety problem with my drone?",
+  "Do I have to let the FAA look at my drone's records and facilities?"
+ ],
+ "ac107-2a:8.10.1": [
+  "What do I need to do if my drone has a safety issue that affects flying over people?",
+  "If my drone has a defect, how do I fix it so I can still fly over people?",
+  "What happens if I don't fix a safety defect on my drone that affects flying over people?",
+  "Can someone else fix a safety defect on my drone and still let me fly over people?"
+ ],
+ "ac107-2a:8.10.1.1": [
+  "What happens if a drone has a safety issue that makes it unsafe to fly over people?",
+  "How do I know if my drone is no longer allowed to fly over people?",
+  "What should I do if my drone's documentation is revoked because of a safety defect?",
+  "Can a drone still work if its operator certificate is revoked due to a safety problem?"
+ ],
+ "ac107-2a:8.10.2": [
+  "What do I need to do if my drone has a safety issue that affects flying over people?",
+  "How do I inform the public if my drone is no longer safe to fly over people?",
+  "What should I do if my drone's safety defect is fixed and it's okay to fly over people again?",
+  "Do I have to tell the FAA if my drone has a safety problem?"
+ ],
+ "ac107-2a:8.10.2#2": [
+  "What do I need to do if my drone has a safety issue that could affect flying over people?",
+  "How do I report a problem with my drone to the FAA if it might affect flying over people?",
+  "What happens if my drone has a safety issue that could prevent it from flying over people?",
+  "If my drone has a problem, how do I get it approved to fly over people again?"
+ ],
+ "ac107-2a:8.10.2#3": [
+  "How do I check if my drone is approved to fly over people?",
+  "What do I need to do if my drone has a safety issue that needs fixing?",
+  "Can I use the same drone approval for multiple drones of the same model?",
+  "How do I know if my drone meets the FAA's safety requirements for flying over people?"
+ ],
+ "ac107-2a:8.10.2#4": [
+  "How do I know if my drone is allowed to fly over people?",
+  "What should I do if I find a safety issue with my drone?",
+  "Can the FAA take away my drone's permission to fly over people?",
+  "How do I report a problem with my drone to the FAA?"
+ ],
+ "ac107-2a:8.10.2#5": [
+  "What do I do if my drone has a safety issue that needs fixing?",
+  "How can I get information if my drone has a safety problem?",
+  "What steps do I need to take if my drone's safety issue is fixed?",
+  "What happens after a drone's safety issue is corrected?"
+ ],
+ "ac107-2a:8.10.4": [
+  "How long do I need to keep records for my drone's design and operation documents?",
+  "What documents do I need to keep if I modify my drone for commercial use?",
+  "How long should I save my drone's safety records if I'm a hobbyist?",
+  "What happens if the FAA checks my drone records and finds something wrong?"
+ ],
+ "ac107-2a:8.10.4.1": [
+  "What happens if the FAA finds a safety problem with my drone design?",
+  "Do I need to resubmit my drone design if the FAA asks for more information?",
+  "Can the FAA take away my drone's approval to fly over people?",
+  "What should I do if my drone's design changes and the FAA wants to check it again?"
+ ],
+ "ac107-2a:8.11.1": [
+  "Do I need to label my drone if it's under 0.55 pounds?",
+  "What do I need to know about flying a small drone over people?",
+  "How do I know if my drone is allowed to fly over people?",
+  "What should I check before flying a drone in Category 1 operations?"
+ ],
+ "ac107-2a:8.11.2": [
+  "How do I label my drone to show it's allowed to fly over people?",
+  "What are the rules for putting a label on my drone when flying over people?",
+  "Can I use any type of label for my drone when flying over people?",
+  "Do I have to put a label on my drone if I want to fly over people?"
+ ],
+ "ac107-2a:8.11.2#2": [
+  "What do I do if my drone's label gets damaged and I want to fly over people?",
+  "What happens if my drone's label is missing or not legible?",
+  "Do I need to label my drone again if the original label is no longer clear?",
+  "How do I know if my drone is allowed to fly over people?"
+ ],
+ "ac107-2a:8.11.2#3": [
+  "What do I do if I change my drone to fly in a different category?",
+  "Do I need to update my drone's label if I modify it for a new category?",
+  "How do I change the category label on my drone after making modifications?",
+  "What happens if my drone is no longer eligible for its original category after modifications?"
+ ],
+ "ac107-2a:8.12": [
+  "What do I need to include in the remote pilot instructions for my drone if I want to fly it over people?",
+  "Do I have to update my drone's operating instructions if I make changes to it?",
+  "What happens if I modify my drone in a way that affects flying it over people?",
+  "If I sell my drone, do I have to provide operating instructions to the new owner?"
+ ],
+ "ac107-2a:8.12#2": [
+  "How do I make sure my drone is in the right mode when flying over people?",
+  "Do I need to change my drone's settings if I'm flying over people?",
+  "Can I include my drone's operating instructions with the drone itself?",
+  "What are the rules for making sure my drone's instructions are up to date when flying over people?"
+ ],
+ "ac107-2a:8.12#3": [
+  "What do I need to know about flying my drone over people?",
+  "How do I make sure my drone is safe to fly over people?",
+  "What should I check in the manual to fly my drone over people?",
+  "What are the requirements for flying my drone over people according to the FAA?"
+ ],
+ "ac107-2a:8.12#4": [
+  "How do I set the flight mode on my drone to fly over people?",
+  "What do the different flight modes on my drone mean?",
+  "Do I need to change my drone's flight mode before flying over people?",
+  "How do I know which flight mode my drone is in?"
+ ],
+ "ac107-2a:8.12#5": [
+  "What equipment do I need to fly my drone over people?",
+  "What components are required for my drone to fly over people?",
+  "Can I use my own camera on my drone when flying over people?",
+  "What happens if I don't use the approved components for flying over people?"
+ ],
+ "ac107-2a:8.12.2.3": [
+  "What should I check before flying my drone over people?",
+  "Do I need to do anything extra when flying my drone over people?",
+  "What factors should I consider before flying my drone over people?",
+  "What additional steps should I take when flying my drone over people?"
+ ],
+ "ac107-2a:8.12.2.3#2": [
+  "What do I need to check before flying my drone over people?",
+  "What are the rules for flying a drone in bad weather?",
+  "What kind of weather conditions can I fly my drone over people?",
+  "What are the safety limits I need to know when flying a drone over people?"
+ ],
+ "ac107-2a:8.12.2.5.3": [
+  "What do I need to check about the weight and balance of my drone?",
+  "How do I make sure my drone is properly balanced?",
+  "What are the weight and balance requirements for my drone?",
+  "Do I need to worry about weight and balance when flying my drone?"
+ ],
+ "ac107-2a:8.13": [
+  "What do I need to check before flying my drone over people?",
+  "What are the rules for flying a drone over people?",
+  "Do I need special training to fly a drone over people?",
+  "What steps should I take before flying my drone over people?"
+ ],
+ "ac107-2a:8.14": [
+  "Can I fly my drone over people at night?",
+  "What do I need to do to fly my drone over people at night?",
+  "Do the rules for flying over people change at night?",
+  "How do I know if my drone is allowed to fly over people at night?"
+ ],
+ "ac107-2a:A.2.1": [
+  "What are some common mistakes drone pilots make that can be dangerous?",
+  "How can my mindset affect my drone flying safety?",
+  "What should I watch out for when flying my drone to stay safe?",
+  "What are the risks of not being aware of my own habits when flying a drone?"
+ ],
+ "ac107-2a:A.2.2": [
+  "What are some techniques to change my risky drone flying habits?",
+  "How can I assess if I'm acting dangerously when flying my drone?",
+  "What tools can help me avoid making mistakes while flying my drone?",
+  "Why is it important to check my mindset before flying a drone?"
+ ],
+ "ac107-2a:A.2.3": [
+  "What can cause stress when flying a drone?",
+  "How can I handle stress while flying a drone?",
+  "What are common stress factors for drone pilots?",
+  "What should I do to avoid stress when operating a drone?"
+ ],
+ "ac107-2a:A.2.4": [
+  "How do I assess the risks of flying my drone safely?",
+  "What steps can I take to make my drone flight safer?",
+  "What tools does the FAA recommend for checking drone risks?",
+  "How do I know if my drone flight is risky?"
+ ],
+ "ac107-2a:A.2.5": [
+  "How can having more people help when flying a drone?",
+  "What are some ways to stay safe when flying a drone with a team?",
+  "Can I use extra people to help me fly my drone safely?",
+  "What should I do if I'm flying a drone with others?"
+ ],
+ "ac107-2a:A.2.5.1": [
+  "What should I do if I can't see my drone anymore during a flight?",
+  "How do I keep my pilot in command updated about what's happening with my drone?",
+  "What happens if the visual observer can't see my drone?",
+  "Why is it important to keep my pilot in command informed during a drone flight?"
+ ],
+ "ac107-2a:A.2.5.2": [
+  "What communication tools do I need to use when flying a drone with a visual observer?",
+  "How do I choose the best way to communicate with my drone pilot and visual observer?",
+  "Do I have to use a radio when flying a drone with someone watching me?",
+  "What are some good ways to stay in touch with my drone pilot and visual observer?"
+ ],
+ "ac107-2a:A.2.5.3": [
+  "What happens if I have too many tasks for my drone team?",
+  "Why do I need extra people when flying my drone?",
+  "How do I know if my drone team is too busy?",
+  "What should I do if one of my drone team members is overworked?"
+ ],
+ "ac107-2a:A.2.5.4": [
+  "How can I get weather updates before flying my drone?",
+  "What resources can help me stay safe while flying my drone?",
+  "Where can I find information about local airspace and weather for my drone flight?",
+  "What tools can I use to make better decisions when flying my drone?"
+ ],
+ "ac107-2a:A.2.6": [
+  "What tools can I use to check if I'm ready to fly my drone safely?",
+  "How do I know if I'm making good decisions when flying my drone?",
+  "What should I look for when checking potential dangers before a drone flight?",
+  "How can I plan to stay safe when flying my drone?"
+ ],
+ "ac107-2a:A.2.6#2": [
+  "How do I assess the risk of my drone losing control over people?",
+  "Why is it important to check the control link before flying over people?",
+  "What should I do if my drone's signal is lost during a flight?",
+  "How can I reduce the risk of my drone causing harm if it loses control?"
+ ],
+ "ac107-2a:A.2.6#3": [
+  "What do I need to check about the weather when planning a drone flight?",
+  "How do I figure out the risks of flying my drone near people?",
+  "What should I consider about flying my drone at night?",
+  "What factors should I look at to assess the risks of flying my drone?"
+ ],
+ "ac107-2a:A.2.6#4": [
+  "How do I assess the risks of flying my drone safely?",
+  "What steps should I take to reduce the risks when flying my drone?",
+  "How can I prepare for emergencies while flying my drone?",
+  "What should I do if something goes wrong during a drone flight?"
+ ],
+ "ac107-2a:A.4.1": [
+  "What steps should I take to stay safe while flying my drone?",
+  "How do I make sure my drone is safe during the flight?",
+  "What should I do if something goes wrong while my drone is flying?",
+  "How can I keep my drone safe and avoid accidents during a flight?"
+ ],
+ "ac107-2a:A.4.2": [
+  "What should I do after my drone flight to review what went well and what I can improve?",
+  "What steps do I take after flying my drone to evaluate the flight?",
+  "How do I properly review my drone flight to learn from it?",
+  "What do I do after a drone flight to analyze and improve my next one?"
+ ],
+ "ac107-2a:A.4.3": [
+  "What factors should I consider when assessing the risk of flying my drone?",
+  "How do I know if my drone is safe to fly in different weather conditions?",
+  "What should I check about my drone's design before flying it?",
+  "What happens if my drone fails during a flight and how do I prepare for that?"
+ ],
+ "ac107-2a:A.4.4": [
+  "How do I make my drone flight safer according to the FAA?",
+  "What steps should I take to reduce the risks of flying my drone?",
+  "What are some examples of ways to make my drone flight safer?",
+  "How can I prepare for possible problems when flying my drone?"
+ ],
+ "ac107-2a:A.4.5": [
+  "What should I do if my drone loses connection with the remote controller?",
+  "What steps should I take if my drone starts acting erratically during a flight?",
+  "What emergency procedures are required if my drone is flying too close to people?",
+  "What do I need to do if my drone experiences a power failure mid-flight?"
+ ],
+ "ac107-2a:A.4.6": [
+  "What tools can I use to assess the risks of flying my drone?",
+  "How do I make sure my drone flight is safe for others?",
+  "Can I create my own risk assessment tools for flying my drone?",
+  "What should I check to ensure my drone operation is safe?"
+ ],
+ "ac107-2a:A.4.7": [
+  "How can I figure out the main risks when flying my drone?",
+  "What's the best way to reduce risks when flying a drone?",
+  "Why do I need to think about the root cause of drone risks?",
+  "How do I know which risks are the most important to focus on when flying my drone?"
+ ],
+ "ac107-2a:A.4.8.1": [
+  "What should I do if an EMS helicopter needs to use the same area I'm flying over and I don't have a backup landing spot?",
+  "How do I handle a situation where my drone is running low on power and there's no safe place to land?",
+  "What steps should I take to make sure my drone flight is safe when flying near an accident scene?",
+  "How can I plan for emergencies like losing power or conflicting with other aircraft while flying my drone?"
+ ],
+ "ac107-2a:A.4.8.2": [
+  "How do I figure out my personal minimums for flying a drone safely?",
+  "What's the IMSAFE checklist and how do I use it for drone flying?",
+  "How can I assess my own health and experience before flying a drone?",
+  "What steps should I take to identify hazards before a drone flight?"
+ ],
+ "ac107-2a:A.4.8.2#2": [
+  "What should I check before flying my drone to make sure I'm fit to operate?",
+  "Why is it important to check if I'm feeling sick or taking medication before flying?",
+  "How do I know if the weather conditions are safe for my drone flight?",
+  "What steps should I take to ensure my drone flight is safe around people and other aircraft?"
+ ],
+ "ac107-2a:A.4.8.2#3": [
+  "What should I consider before starting a drone flight to stay safe?",
+  "Why is it important to be honest about my drone flying skills?",
+  "Do I need to check if my drone operation is too rushed for safety?",
+  "How can I tell if my drone flying habits are unsafe?"
+ ],
+ "ac107-2a:A.4.9": [
+  "How do I reduce the risk of my drone flying into something?",
+  "What steps should I take to make my drone flight safer?",
+  "What can I do if I identify a risk with my drone operation?",
+  "How do I handle risks once I've identified them when flying my drone?"
+ ],
+ "ac107-2a:A.4.10": [
+  "What happens if the controls I use to reduce drone risk actually create new dangers?",
+  "How do I know if my drone safety measures are making things worse?",
+  "What should I do if my risk reduction plan introduces new hazards?",
+  "Can fixing one drone safety issue cause another problem?"
+ ],
+ "ac107-2a:A.4.11": [
+  "What do I need to do before starting my drone flight?",
+  "How do I know if my drone is safe to fly?",
+  "What steps should I take before flying my drone for the first time?",
+  "What do I need to check before starting a drone operation?"
+ ],
+ "ac107-2a:B.2.1": [
+  "How do I check if my drone is too heavy before flying?",
+  "What should I do if my drone is overweight?",
+  "Why is it important to check my drone's weight before flying?",
+  "What factors can affect how much my drone can weigh when flying?"
+ ],
+ "ac107-2a:B.2.1.2": [
+  "What happens to a drone's performance if it loses weight during flight?",
+  "How does losing weight affect a drone's balance and performance?",
+  "Why does a drone perform better when it loses weight mid-flight?",
+  "What should I consider if my drone is losing weight while flying?"
+ ],
+ "ac107-2a:B.2.2": [
+  "What happens if my drone's weight isn't balanced properly?",
+  "How can I check the weather before flying my drone?",
+  "What should I do if my drone's center of gravity is too far back or forward?",
+  "Where can I get weather information for flying my drone safely?"
+ ],
+ "ac107-2a:B.3.1": [
+  "Where can I find free weather information for my drone flight?",
+  "How do I check the weather before flying my drone?",
+  "What websites does the FAA recommend for checking weather and TFRs?",
+  "Do I need to register for weather services before flying my drone?"
+ ],
+ "ac107-2a:B.4.1": [
+  "How does wind affect drone flights near buildings or mountains?",
+  "What should I watch out for when flying my drone in windy areas?",
+  "Why is wind direction important when flying a drone near hills or canyons?",
+  "How does wind turbulence impact drone operations in mountainous regions?"
+ ],
+ "ac107-2a:B.4.2": [
+  "What happens if my drone's battery catches fire mid-flight?",
+  "How can heat from the ground affect my drone's flight?",
+  "Why is it important to follow battery safety guidelines for my drone?",
+  "What should I know about using radio frequencies for my drone?"
+ ],
+ "ac107-2a:B.6.1": [
+  "How can I avoid interference when flying my drone in a busy area?",
+  "What frequencies do most drones use and why is that a problem?",
+  "Why do drones sometimes lose connection in cities or crowded places?",
+  "What can I do to prevent my drone from losing control due to signal interference?"
+ ],
+ "ac107-2a:5.8~2": [
+  "What frequencies do I need to use for my drone's control and video transmission?",
+  "Do I need to use specific frequencies for flying my drone and sending video?",
+  "What frequencies are required for controlling my drone and sending video to my phone?",
+  "How do I know which frequencies to use for my drone's control and video feed?"
+ ],
+ "ac107-2a:B.6.1.2": [
+  "What happens if there's a barrier between my drone and the controller?",
+  "Can I fly my drone behind a building or tree?",
+  "Do I need a clear line of sight for my drone?",
+  "What frequencies can I use for my drone's remote control?"
+ ],
+ "ac107-2a:B.6.2": [
+  "Do I need a license to fly my drone?",
+  "What frequencies can I use for my drone's remote control?",
+  "How do I get permission to use a specific drone frequency?",
+  "Can I use my drone's remote control without getting a license?"
+ ],
+ "ac107-2a:D.5.1": [
+  "How do I know if I passed the FAA English language test for my drone certificate?",
+  "What should I do if I don't meet the eligibility requirements for a remote pilot certificate?",
+  "Do I need to send any documents by mail if I use the IACRA system?",
+  "What happens if my application is rejected for a remote pilot certificate?"
+ ],
+ "ac107-2a:D.5.1#2": [
+  "How do I apply for a remote pilot certificate using IACRA?",
+  "What do I need to do to start the remote pilot certificate application process?",
+  "How does the FAA check my identity when applying for a drone certificate?",
+  "Why do I need to provide my FAA tracking number when applying for a drone license?"
+ ],
+ "ac107-2a:D.5.1#3": [
+  "How do I apply for a remote pilot certificate by paper form?",
+  "What's the process for applying for a drone pilot certificate using a paper form?",
+  "Can I still apply for a remote pilot certificate on paper if I can't use the online system?",
+  "What steps do I need to follow to get my remote pilot certificate through the paper application process?"
+ ],
+ "ac107-2a:D.5.1#4": [
+  "What ID do I need to get my drone pilot certificate?",
+  "How do I prove my identity when applying for a drone license?",
+  "What documents are required to verify my identity for a remote pilot certificate?",
+  "Do I need to bring my ID to apply for a drone pilot certificate?"
+ ],
+ "ac107-2a:D.9.1.3": [
+  "What do I need to do if my name on my ID doesn't exactly match my drone application?",
+  "How do I handle name variations when applying for a remote pilot certificate?",
+  "What should I do if my ID has a different suffix like JR or SR than my application?",
+  "What if my ID shows a different birthdate or address than what I put on my application?"
+ ],
+ "ac107-2a:D.9.1.3#2": [
+  "What IDs can I use to prove my identity when applying for a remote pilot certificate?",
+  "Which documents are accepted as valid ID for getting a drone pilot license?",
+  "Do I need a U.S. passport to get my drone pilot certificate?",
+  "What kind of ID can I use if I'm not a U.S. citizen?"
+ ],
+ "ac107-2a:D.9.1.3#3": [
+  "What forms of ID are accepted to prove U.S. citizenship for a drone pilot certification?",
+  "Can I use my birth certificate and driver's license to show I'm a U.S. citizen for a drone license?",
+  "What documents can I use to prove I was born in the U.S. for a drone pilot certificate?",
+  "What are the valid ID options for proving U.S. citizenship when applying for a drone pilot license?"
+ ]
+}
